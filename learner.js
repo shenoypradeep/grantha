@@ -7,19 +7,24 @@
   var PAGE = JSON.parse(document.getElementById("page").textContent);
   var SH = PAGE.shlokas;
   var KEY = "vs-learner-" + PAGE.text;
-  var DEVA_DIGITS = "०१२३४५६७८९";
+  var SC = PAGE.scripts || {};
+  var LANG = {sa: "sa-Deva", iast: "sa-Latn", kn: "sa-Knda", te: "sa-Telu", ta: "sa-Taml", ml: "sa-Mlym",
+              gu: "sa-Gujr", bn: "sa-Beng", as: "sa-Beng", or: "sa-Orya", pa: "sa-Guru"};
+  var CODE = {sa: "DEV", iast: "IAST", kn: "KN", te: "TE", ta: "TA", ml: "ML", gu: "GU", bn: "BN", as: "AS", or: "OR", pa: "PA"};
   var BEAT = {slow: 430, mid: 310, fast: 210};          // ms for a laghu; a guru takes 1.6 beats
   var GURU = 1.6;
   var $ = function(id){ return document.getElementById(id); };
   var root = document.documentElement, body = document.body;
 
-  var st = {n: 1, drill: "full", reps: "3", speed: "mid", nums: true, nama: false, iast: false, lg: false, mean: false, auto: false};
+  var st = {n: 1, drill: "full", reps: "3", speed: "mid", nums: true, nama: false, script: "sa", iast: false, lg: false, mean: false, auto: false};
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in saved) if (k in st) st[k] = saved[k]; } catch(e) {}
   var fromHash = parseInt((location.hash || "").slice(1), 10);
   if (fromHash >= 1 && fromHash <= SH.length) st.n = fromHash;
   if (!(st.n >= 1 && st.n <= SH.length)) st.n = 1;
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }
-  function deva(n){ return String(n).replace(/\d/g, function(d){ return DEVA_DIGITS[+d]; }); }
+  if (!SC[st.script]) st.script = "sa";
+  function deva(n){ var dg = (SC[st.script] || SC.sa).digits; return String(n).replace(/\d/g, function(d){ return dg[+d]; }); }
+  function padaWord(){ return (SC[st.script] || SC.sa).pada; }
 
   /* ---------- drawing the shloka ---------- */
   var cellsByPada = [];         // [padaIndex] -> [ak elements]
@@ -27,7 +32,7 @@
   function draw(){
     var s = SH[st.n - 1], stage = $("stage");
     stage.innerHTML = ""; cellsByPada = []; padaEls = [];
-    var pi = 0;
+    var pi = 0, ki = 0;
     s.lines.forEach(function(line, li){
       var row = document.createElement("div");
       row.className = "line" + (li === 1 ? " low" : "");
@@ -37,7 +42,7 @@
         box.className = "pada" + (extra ? " extra" : "");
         var lab = document.createElement("div");
         lab.className = "pl";
-        lab.textContent = "पाद-" + deva(pi + 1);
+        lab._p = pi;
         var cells = document.createElement("div");
         cells.className = "cells";
         var list = [];
@@ -47,7 +52,7 @@
           ak.className = "ak g" + a.g + (a.sp && j > 0 ? " sp" : "") + (ws ? " ws" : "") + (we ? " we" : "") + (ws && j > 0 ? " wgap" : "");
           ak.innerHTML = '<i class="no"></i><span class="box"><span class="fill"></span><b class="dv"></b></span><i class="tx"></i>';
           ak.querySelector(".no").textContent = j + 1;
-          ak._g = a.g; ak._a = a;
+          ak._g = a.g; ak._a = a; ak._k = ki++;
           cells.appendChild(ak); list.push(ak);
         });
         box.appendChild(lab); box.appendChild(cells);
@@ -58,7 +63,7 @@
       var last = li === s.lines.length - 1;
       var end = document.createElement("span");
       end.className = "end";
-      end.textContent = last ? "॥ " + deva(s.n) + " ॥" : (li === 0 ? "।" : "।");
+      end._last = last;
       row.appendChild(end);
       stage.appendChild(row);
     });
@@ -74,17 +79,113 @@
   }
 
   /* akshara or nāma view: the nāma view gives a nāma back the consonants that end it (शंभुर्-आदित्यः) */
+  var splitCache = {};
+  function scriptList(s, nama){
+    var key = s.n + ":" + st.script + ":" + (nama ? 1 : 0);
+    if (!splitCache[key]) {
+      var src = nama && s.xn && s.xn[st.script] ? s.xn[st.script] : (s.x || {})[st.script];
+      splitCache[key] = src ? src.split("|") : null;
+    }
+    return splitCache[key];
+  }
   function texts(){
+    var s = SH[st.n - 1], sc = st.script, n = st.nama;
+    var list = sc === "sa" || sc === "iast" ? null : scriptList(s, n);
     document.querySelectorAll("#stage .ak").forEach(function(ak){
-      var a = ak._a, n = st.nama;
-      ak.querySelector(".dv").textContent = n && a.nt != null ? a.nt : a.t;
-      ak.querySelector(".tx").textContent = n && a.ni != null ? a.ni : a.i;
+      var a = ak._a;
+      var t = n && a.nt != null ? a.nt : a.t, i = n && a.ni != null ? a.ni : a.i;
+      ak.querySelector(".dv").textContent = sc === "iast" ? i : (list ? list[ak._k] : t);
+      ak.querySelector(".tx").textContent = i;
     });
+    document.querySelectorAll("#stage .pl").forEach(function(l){ l.textContent = padaWord() + "-" + deva(l._p + 1); });
+    document.querySelectorAll("#stage .end").forEach(function(e){ e.textContent = e._last ? "॥ " + deva(s.n) + " ॥" : "।"; });
+    inkFit();
+  }
+  /* make every box hold its whole akshara: measure the ink of each one in the font in use (a subscript
+     consonant may reach past the letter's advance, or above / below the line) and pad in em */
+  var meter = document.createElement("canvas").getContext("2d");
+  function inkFit(){
+    var stage = $("stage"), dvs = stage.querySelectorAll(".dv");
+    if (!dvs.length || !meter || !meter.measureText) return;
+    var cs = getComputedStyle(dvs[0]), fs = parseFloat(cs.fontSize) || 16;
+    meter.font = cs.fontStyle + " " + cs.fontWeight + " " + fs + "px " + cs.fontFamily;
+    var lh = parseFloat(cs.lineHeight) || fs * 1.5, top = 0, bot = 0;
+    Array.prototype.forEach.call(dvs, function(d){
+      var m = meter.measureText(d.textContent);
+      if (m.actualBoundingBoxRight == null) return;
+      var l = Math.max(0, m.actualBoundingBoxLeft), r = Math.max(0, m.actualBoundingBoxRight - m.width);
+      d.style.setProperty("--pl", l ? ((l + 1) / fs).toFixed(3) + "em" : "0");
+      d.style.setProperty("--pr", r ? ((r + 1) / fs).toFixed(3) + "em" : "0");
+      if (m.fontBoundingBoxAscent != null) {
+        var half = (lh - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+        top = Math.max(top, m.actualBoundingBoxAscent - m.fontBoundingBoxAscent - half);
+        bot = Math.max(bot, m.actualBoundingBoxDescent - m.fontBoundingBoxDescent - half);
+      }
+    });
+    stage.style.setProperty("--ptop", top > 0 ? ((top + 2) / fs).toFixed(3) + "em" : "0");
+    stage.style.setProperty("--pbot", bot > 0 ? ((bot + 2) / fs).toFixed(3) + "em" : "0");
+  }
+  /* ---------- script menu (as on Heritage IITK: a chip in the top bar, a list of scripts) ---------- */
+  var loadedFonts = {};
+  function applyScript(){
+    var c = SC[st.script] || SC.sa;
+    if (!loadedFonts[c.font] && st.script !== "sa" && st.script !== "iast") {
+      var l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=" + c.font.replace(/ /g, "+") + "&display=swap";
+      document.head.appendChild(l);
+      loadedFonts[c.font] = true;
+      if (document.fonts && document.fonts.load) document.fonts.load("1em \"" + c.font + "\"").then(relayout, function(){});
+    }
+    root.style.setProperty("--deva", st.script === "iast" ? "var(--latin)" : "\"" + c.font + "\",\"Tiro Devanagari Sanskrit\",\"Noto Serif\",serif");
+    body.classList.toggle("l-roman", st.script === "iast");
+    var lang = LANG[st.script] || "sa";
+    document.querySelectorAll("[data-sc]").forEach(function(el){ el.textContent = c[el.getAttribute("data-sc")]; el.lang = lang; });
+    $("stage").lang = lang;
+    $("lang-g").textContent = c.glyph; $("lang-c").textContent = CODE[st.script] || "";
+    $("lang-btn").title = "Script: " + c.name + (c.own ? " — " + c.own : "");
+    Array.prototype.forEach.call($("pick").options, function(o){ o.textContent = deva(o.value); });
+    document.querySelectorAll("#lang-menu [data-v]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.v === st.script ? "true" : "false"); });
+    if ($("stage").firstChild) { texts(); fit(); }
+  }
+  function buildMenu(){
+    var m = $("lang-menu");
+    var groups = [["Original", ["sa"]], ["Roman", ["iast"]],
+                  ["Indian scripts", Object.keys(SC).filter(function(c){ return c !== "sa" && c !== "iast"; })]];
+    groups.forEach(function(g){
+      var h = document.createElement("p"); h.className = "lm-h"; h.textContent = g[0]; m.appendChild(h);
+      g[1].forEach(function(code){
+        var c = SC[code], b = document.createElement("button");
+        b.type = "button"; b.setAttribute("role", "menuitemradio"); b.dataset.v = code;
+        b.innerHTML = "<span class=\"lm-n\"></span><span class=\"lm-o\"></span>";
+        b.querySelector(".lm-n").textContent = c.name;
+        if (c.own) { b.querySelector(".lm-o").textContent = c.own; b.querySelector(".lm-o").lang = LANG[code]; }
+        m.appendChild(b);
+      });
+    });
+    function open(on){
+      m.hidden = !on; $("lang-btn").setAttribute("aria-expanded", on ? "true" : "false");
+      if (on) { (m.querySelector("[aria-checked=\"true\"]") || m.querySelector("button")).focus(); }
+    }
+    $("lang-btn").addEventListener("click", function(e){ e.stopPropagation(); open(m.hidden); });
+    m.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-v]"); if (!b) return;
+      st.script = b.dataset.v; save(); applyScript(); open(false); $("lang-btn").focus();
+    });
+    m.addEventListener("keydown", function(e){
+      var items = Array.prototype.slice.call(m.querySelectorAll("button")), i = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      else if (e.key === "Escape") { e.preventDefault(); open(false); $("lang-btn").focus(); }
+      e.stopPropagation();
+    });
+    document.addEventListener("click", function(e){ if (!m.hidden && !e.target.closest("#lang")) open(false); });
   }
   /* keep every line inside the card: shrink the aksharas until the widest line fits */
-  var MAXFS = 34.4, MINFS = 15;
+  var BASEFS = 34.4, MINFS = 15;
   function fit(){
-    var stage = $("stage");
+    var stage = $("stage"), full = body.classList.contains("l-full");
+    var MAXFS = full ? Math.max(BASEFS, Math.min(96, window.innerHeight / 7.5)) : BASEFS;
     stage.style.setProperty("--akfs", MAXFS + "px");
     var avail = stage.clientWidth, need = 0;
     stage.querySelectorAll(".line").forEach(function(r){
@@ -93,11 +194,24 @@
       else need = Math.max(need, kids.reduce(function(w, p){ return w + p.getBoundingClientRect().width; }, 0)
                                  + (parseFloat(cs.columnGap) || 0) * (kids.length - 1));
     });
-    if (need > avail) stage.style.setProperty("--akfs", Math.max(MINFS, Math.floor(MAXFS * (avail - 4) / need * 10) / 10) + "px");
+    if (full) avail -= Math.min(60, avail * .05);
+    var fs = need > avail ? Math.max(MINFS, Math.floor(MAXFS * (avail - 4) / need * 10) / 10) : MAXFS;
+    stage.style.setProperty("--akfs", fs + "px");
+    if (full) {                                             // and keep the whole view on one screen
+      for (var k = 0; k < 8 && fs > MINFS; k++) {           // labels and gaps do not scale evenly: shrink until it fits
+        var over = document.documentElement.scrollHeight - window.innerHeight;
+        if (over <= 0) break;
+        var h = stage.getBoundingClientRect().height;
+        fs = Math.max(MINFS, Math.floor(fs * Math.min(.97, Math.max(.5, (h - over - 8) / h)) * 10) / 10);
+        stage.style.setProperty("--akfs", fs + "px");
+      }
+    }
   }
   var fitT;
   window.addEventListener("resize", function(){ clearTimeout(fitT); fitT = setTimeout(fit, 80); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function relayout(){ inkFit(); fit(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", relayout);
 
   /* ---------- the drill: a list of sweeps ---------- */
   function plan(){
@@ -258,6 +372,7 @@
 
   var pick = $("pick");
   SH.forEach(function(s){ var o = document.createElement("option"); o.value = s.n; o.textContent = deva(s.n); pick.appendChild(o); });
+  buildMenu();
   $("total").textContent = SH.length;
   pick.addEventListener("change", function(){ go(+pick.value, true); });
   $("prev").addEventListener("click", function(){ go(st.n - 1, true); });
@@ -274,11 +389,43 @@
     else if (e.key === "ArrowRight") { go(st.n + 1, true); }
     else if (e.key === "ArrowLeft") { go(st.n - 1, true); }
     else if (e.key === "r" || e.key === "R") { $("restart").click(); }
+    else if (e.key === "f" || e.key === "F") { toggleFull(); }
+    else if (e.key === "Escape" && body.classList.contains("l-full") && !inFs()) { setFull(false); }
   });
   window.addEventListener("hashchange", function(){
     var n = parseInt(location.hash.slice(1), 10);
     if (n && n !== st.n) go(n, false);
   });
+
+  /* ---------- full screen: only the shloka, the picker and the buttons ---------- */
+  var fsEl = document.documentElement;
+  function inFs(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function setFull(on){
+    if (on === body.classList.contains("l-full")) return;
+    body.classList.toggle("l-full", on);
+    $("full").setAttribute("aria-pressed", on ? "true" : "false");
+    $("full").setAttribute("aria-label", on ? "Leave full screen" : "Full screen");
+    if (on) { window.scrollTo(0, 0); setTimeout(fit, 60); }
+    else {                                                // back to the shloka, not the top of the page
+      fit();
+      $("stage").closest(".stage-card").scrollIntoView({block: "center"});
+    }
+  }
+  function toggleFull(){
+    var on = !body.classList.contains("l-full");
+    if (on) {
+      var req = fsEl.requestFullscreen || fsEl.webkitRequestFullscreen;
+      if (req) { try { var r = req.call(fsEl); if (r && r.catch) r.catch(function(){}); } catch(e) {} }
+      setFull(true);                                      // on phones without the API the page still focuses
+    } else {
+      if (inFs()) { var ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) ex.call(document); }
+      setFull(false);
+    }
+  }
+  function onFsChange(){ if (!inFs() && body.classList.contains("l-full")) setFull(false); else fit(); }
+  document.addEventListener("fullscreenchange", onFsChange);
+  document.addEventListener("webkitfullscreenchange", onFsChange);
+  $("full").addEventListener("click", toggleFull);
 
   /* ---------- theme switch (same as the reader page) ---------- */
   var dark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -302,5 +449,5 @@
   var tb = $("topbar");
   window.addEventListener("scroll", function(){ tb.classList.toggle("scrolled", window.scrollY > 4); }, {passive: true});
 
-  paintTheme(); applyView(); draw(); steps = plan(); phase(null); progress();
+  paintTheme(); applyView(); draw(); applyScript(); steps = plan(); phase(null); progress();
 })();

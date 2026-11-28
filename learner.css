@@ -67,14 +67,18 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 .l-nama .ak:not(.we) .box{border-right-color:transparent;border-top-right-radius:0;border-bottom-right-radius:0}
 .l-nama .ak:not(.ws) .box{border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .l-nama .ak{min-width:0}
+.l-nama .ak .fill{border-radius:0}
 .l-nama .ak .box{padding-left:.06em;padding-right:.06em}
 .ak .no{font-family:var(--latin);font-style:normal;font-size:.8rem;color:var(--red-ink);font-weight:600;height:1.2em;line-height:1.2em;visibility:hidden}
 .l-nums .ak .no{visibility:visible}
 .line.low .ak{flex-direction:column-reverse}
 .ak .box{position:relative;display:block;padding:.02em .1em .08em;border:1px solid var(--cell-line);border-radius:5px;
-  background:var(--cell);overflow:hidden;width:100%;text-align:center;box-sizing:border-box}
-.ak .dv{position:relative;z-index:1;font-family:var(--deva);line-height:1.5;white-space:nowrap;color:var(--ink)}
-.ak .fill{position:absolute;inset:0;transform:scaleX(0);transform-origin:left center;background:var(--red);
+  background:var(--cell);width:100%;text-align:center;box-sizing:border-box}
+/* no clipping: conjuncts with a subscript (ಷ್ಕ, స్వ, ത്ത) reach past the letter's own width; learner.js
+   measures each akshara's ink and pads its box (in em, set as --pl/--pr, and --pt/--pb for the page) */
+.ak .dv{position:relative;z-index:1;display:inline-block;font-family:var(--deva);line-height:1.5;white-space:nowrap;color:var(--ink);
+  padding:var(--ptop,0) var(--pr,0) var(--pbot,0) var(--pl,0)}
+.ak .fill{position:absolute;inset:0;border-radius:4px;transform:scaleX(0);transform-origin:left center;background:var(--red);
   transition-property:transform,opacity;transition-timing-function:linear;opacity:1}
 .ak.on .fill{transform:scaleX(1)}
 .ak.c-green .fill{background:var(--green)}
@@ -122,6 +126,46 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 .sw-red,.sw-green{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 5px 0 8px}
 .sw-red{background:var(--red);border:1px solid var(--red-ink)}.sw-green{background:var(--green);border:1px solid var(--green-ink)}
 .lg-k{display:block}
+
+/* script menu in the top bar */
+.lang{position:relative;margin-right:10px}
+.lang-btn{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--line);
+  background:none;color:var(--soft);cursor:pointer;font:inherit;font-size:.78rem;letter-spacing:.03em}
+.lang-btn:hover,.lang-btn[aria-expanded="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.lang-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lg-g{font-family:var(--deva);font-size:1rem;line-height:1}
+.lang-menu{position:absolute;right:0;top:36px;z-index:20;min-width:230px;max-height:min(70vh,460px);overflow:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 8px 28px rgba(40,25,10,.16)}
+.lang-menu[hidden]{display:none}
+.lm-h{margin:8px 8px 4px;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.lang-menu button{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;border:0;background:none;
+  color:var(--ink);font:inherit;font-size:.88rem;text-align:left;padding:6px 10px;border-radius:7px;cursor:pointer}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft);outline:0}
+.lang-menu button[aria-checked="true"]{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .lang-menu button[aria-checked="true"]{color:#1c1916}
+.lm-o{color:inherit;opacity:.85;font-size:.95rem}
+/* IAST in the boxes: the line under them would repeat it */
+.l-roman .ak .tx{height:0 !important}
+.l-roman .ak .dv{font-size:.8em;line-height:1.85}
+.l-roman .meter .m-i{display:none}
+
+/* full screen: the shloka alone, centred */
+#full .i-min{display:none}
+#full[aria-pressed="true"] .i-max{display:none}#full[aria-pressed="true"] .i-min{display:block}
+body.l-full{overflow-x:hidden}
+.l-full .topbar,.l-full header,.l-full .meter,.l-full .opts,.l-full .meaning,.l-full .legend,.l-full footer{display:none}
+.l-full .wrap.lw{max-width:none;min-height:100vh;box-sizing:border-box;padding:10px 2vw 12px;
+  display:flex;flex-direction:column;justify-content:center}
+.l-full .sh-nav{margin:0 0 10px}
+.l-full .stage-card{border:0;box-shadow:none;background:none;padding:6px 0}
+.l-full .stage{gap:calc(var(--akfs) * .35)}
+.l-full .line{gap:calc(var(--akfs) * .25)}
+.l-full .end{line-height:1.1}
+.l-full .pl{font-size:calc(var(--akfs) * .5)}
+.l-full .ak .no{font-size:calc(var(--akfs) * .3)}
+.l-full .ak .tx{font-size:calc(var(--akfs) * .32)}
+.l-full .phase{font-size:1rem}
+.l-full .controls{margin:12px 0 0}
 
 /* narrower screens: one pada to a row */
 @media (max-width:660px){
