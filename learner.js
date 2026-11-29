@@ -16,13 +16,19 @@
   var $ = function(id){ return document.getElementById(id); };
   var root = document.documentElement, body = document.body;
 
-  var st = {n: 1, drill: "full", reps: "3", speed: "mid", nums: true, nama: false, script: "sa", iast: false, lg: false, mean: false, auto: false};
+  var st = {n: 1, drill: "full", reps: "3", speed: "mid", nums: true, nama: false, voice: true, size: 1, script: "sa", iast: false, lg: false, mean: false, auto: false};
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in saved) if (k in st) st[k] = saved[k]; } catch(e) {}
   var fromHash = parseInt((location.hash || "").slice(1), 10);
   if (fromHash >= 1 && fromHash <= SH.length) st.n = fromHash;
   if (!(st.n >= 1 && st.n <= SH.length)) st.n = 1;
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }
   if (!SC[st.script]) st.script = "sa";
+  var SIZES = [.8, .9, 1, 1.15, 1.3, 1.5, 1.75, 2];
+  if (SIZES.indexOf(+st.size) < 0) st.size = 1;
+  (function(){
+    var slot = document.getElementById("tb-slot");
+    if (slot) document.querySelectorAll(".bar .sw, .bar .theme-btn").forEach(function(b){ slot.appendChild(b.cloneNode(true)); });
+  })();
   function deva(n){ var dg = (SC[st.script] || SC.sa).digits; return String(n).replace(/\d/g, function(d){ return dg[+d]; }); }
   function padaWord(){ return (SC[st.script] || SC.sa).pada; }
 
@@ -67,7 +73,7 @@
       row.appendChild(end);
       stage.appendChild(row);
     });
-    texts(); fit();
+    texts(); fit(); loadVoice();
     $("pick").value = String(st.n);
     $("prev").disabled = st.n <= 1;
     $("next").disabled = st.n >= SH.length;
@@ -97,7 +103,7 @@
       ak.querySelector(".dv").textContent = sc === "iast" ? i : (list ? list[ak._k] : t);
       ak.querySelector(".tx").textContent = i;
     });
-    document.querySelectorAll("#stage .pl").forEach(function(l){ l.textContent = padaWord() + "-" + deva(l._p + 1); });
+    document.querySelectorAll("#stage .pl").forEach(function(l){ l.textContent = padaWord() + " " + deva(l._p + 1); });
     document.querySelectorAll("#stage .end").forEach(function(e){ e.textContent = e._last ? "॥ " + deva(s.n) + " ॥" : "।"; });
     inkFit();
   }
@@ -183,9 +189,7 @@
   }
   /* keep every line inside the card: shrink the aksharas until the widest line fits */
   var BASEFS = 34.4, MINFS = 15;
-  function fit(){
-    var stage = $("stage"), full = body.classList.contains("l-full");
-    var MAXFS = full ? Math.max(BASEFS, Math.min(96, window.innerHeight / 7.5)) : BASEFS;
+  function widthFit(stage, MAXFS, full){
     stage.style.setProperty("--akfs", MAXFS + "px");
     var avail = stage.clientWidth, need = 0;
     stage.querySelectorAll(".line").forEach(function(r){
@@ -197,16 +201,42 @@
     if (full) avail -= Math.min(60, avail * .05);
     var fs = need > avail ? Math.max(MINFS, Math.floor(MAXFS * (avail - 4) / need * 10) / 10) : MAXFS;
     stage.style.setProperty("--akfs", fs + "px");
-    if (full) {                                             // and keep the whole view on one screen
-      for (var k = 0; k < 8 && fs > MINFS; k++) {           // labels and gaps do not scale evenly: shrink until it fits
-        var over = document.documentElement.scrollHeight - window.innerHeight;
-        if (over <= 0) break;
-        var h = stage.getBoundingClientRect().height;
-        fs = Math.max(MINFS, Math.floor(fs * Math.min(.97, Math.max(.5, (h - over - 8) / h)) * 10) / 10);
-        stage.style.setProperty("--akfs", fs + "px");
-      }
-    }
+    return fs;
   }
+  // a larger size that two padas side by side cannot reach: try one pada to a row and keep whichever is larger
+  function stackIfLarger(stage, target, full, fs){
+    var rows = stage.querySelector(".line") && getComputedStyle(stage.querySelector(".line")).flexDirection !== "column";
+    if (!rows || fs >= target * .9) return fs;
+    body.classList.add("l-stack");
+    var fs2 = widthFit(stage, target, full);
+    if (fs2 > fs * 1.08) return fs2;
+    body.classList.remove("l-stack");
+    return widthFit(stage, target, full);
+  }
+  function fit(){
+    var stage = $("stage"), full = body.classList.contains("l-full"), size = +st.size || 1;
+    body.classList.remove("l-stack");
+    if (!full) {
+      var fs = widthFit(stage, BASEFS * size, false);
+      if (size > 1) stackIfLarger(stage, BASEFS * size, false, fs);
+      return;
+    }
+    // full screen: first the size that fills one screen, then the reader's text size applied to that
+    body.style.setProperty("--tbh", (document.getElementById("topbar").offsetHeight + 1) + "px");
+    var fsFit = widthFit(stage, Math.max(BASEFS, Math.min(96, window.innerHeight / 7.5)), true);
+    for (var k = 0; k < 8 && fsFit > MINFS; k++) {          // labels and gaps do not scale evenly: shrink until it fits
+      var over = document.documentElement.scrollHeight - window.innerHeight;
+      if (over <= 0) break;
+      var h = stage.getBoundingClientRect().height;
+      fsFit = Math.max(MINFS, Math.floor(fsFit * Math.min(.97, Math.max(.5, (h - over - 8) / h)) * 10) / 10);
+      stage.style.setProperty("--akfs", fsFit + "px");
+    }
+    if (size === 1) return;
+    var target = Math.max(MINFS, Math.round(fsFit * size * 10) / 10);
+    if (size < 1) { stage.style.setProperty("--akfs", target + "px"); return; }
+    stackIfLarger(stage, target, true, widthFit(stage, target, true));   // larger than one screen: the page scrolls
+  }
+
   var fitT;
   window.addEventListener("resize", function(){ clearTimeout(fitT); fitT = setTimeout(fit, 80); });
   function relayout(){ inkFit(); fit(); }
@@ -220,7 +250,7 @@
     var line1 = [0, 1], line2 = [], all = [];
     for (var i = 2; i < nP; i++) line2.push(i);
     for (i = 0; i < nP; i++) all.push(i);
-    function pd(p){ return '<span lang="sa">पाद-' + deva(p + 1) + '</span>'; }
+    function pd(p){ return '<span lang="sa">' + padaWord() + '-' + deva(p + 1) + '</span>'; }
     function add(units, label){
       steps.push({units: units, color: "red", label: label, rep: 0, of: reps});
       for (var r = 1; r <= reps; r++) steps.push({units: units, color: "green", label: label, rep: r, of: reps});
@@ -262,6 +292,44 @@
   function sleep(ms, g){
     return new Promise(function(res, rej){ setTimeout(function(){ g === gen ? res() : rej("stop"); }, ms); });
   }
+  /* ---------- the recorded voice (red sweeps): one file per shloka, the start and end of each pada ---------- */
+  var AU = PAGE.audio, player = null, RATE = {slow: .8, mid: 1, fast: 1.2};
+  function voiceFor(n){ return AU && AU.shlokas[String(n)]; }
+  function loadVoice(){
+    var v = voiceFor(st.n);
+    if (!v) { if (player) player.removeAttribute("src"); return; }
+    if (!player) { player = new Audio(); player.preload = "auto"; }
+    var src = AU.base + v.file;
+    if (player.getAttribute("src") !== src) { player.src = src; player.load(); }
+  }
+  function stopVoice(){ if (player && !player.paused) player.pause(); }
+  // plays the units' stretch of the take and lights each akshara as the voice reaches it; false if it cannot play
+  async function voiced(x, cells, g){
+    var v = voiceFor(st.n);
+    if (!v || !st.voice || x.color !== "red" || !player) return false;
+    var segs = x.units.map(function(u){ return v.padas[u]; });
+    if (segs.some(function(p){ return !p; })) return false;
+    var plan = [];                                          // [cell, start, duration] in seconds of the take
+    x.units.forEach(function(u, k){
+      var list = cellsByPada[u], p = segs[k], w = list.map(function(c){ return c._g === 2 ? GURU : 1; });
+      var W = w.reduce(function(a, b){ return a + b; }, 0), t = p[0];
+      list.forEach(function(c, i){ var d = (p[1] - p[0]) * w[i] / W; plan.push([c, t, d]); t += d; });
+    });
+    var start = segs[0][0], end = segs[segs.length - 1][1], rate = RATE[st.speed] || 1;
+    try {
+      player.playbackRate = rate;
+      player.currentTime = start;
+      await player.play();
+    } catch(e) { return false; }
+    for (var i = 0; i < plan.length; i++) {
+      while (player.currentTime < plan[i][1] - .02 && !player.paused) await sleep(15, g);
+      plan[i][0].querySelector(".fill").style.transitionDuration = Math.round(plan[i][2] / rate * 1000) + "ms";
+      plan[i][0].classList.add("on");
+    }
+    while (player.currentTime < end && !player.paused) await sleep(15, g);
+    player.pause();
+    return true;
+  }
   async function sweep(x, g){
     var beat = BEAT[st.speed] || BEAT.mid;
     var cells = [];
@@ -272,7 +340,9 @@
       if (x.color === "green") a.classList.add("c-green");
     });
     void document.body.offsetWidth;                       // let the reset take effect before the wipe
-    for (var i = 0; i < cells.length; i++) {
+    var heard = false;
+    try { heard = await voiced(x, cells, g); } catch(e) { stopVoice(); throw e; }
+    if (!heard) for (var i = 0; i < cells.length; i++) {
       var a = cells[i], d = Math.round(beat * (a._g === 2 ? GURU : 1));
       // a short breath between padas
       if (i > 0 && cells[i - 1].parentNode !== a.parentNode) await sleep(beat * 0.9, g);
@@ -321,7 +391,7 @@
     b.setAttribute("aria-pressed", on ? "true" : "false");
     b.setAttribute("aria-label", on ? "Pause" : "Play");
   }
-  function stop(){ gen++; busy = false; setPlaying(false); clearFills(); }
+  function stop(){ gen++; busy = false; setPlaying(false); clearFills(); stopVoice(); }
   function reset(){
     stop(); steps = plan(); at = 0; phase(null); progress();
   }
@@ -390,6 +460,8 @@
     else if (e.key === "ArrowLeft") { go(st.n - 1, true); }
     else if (e.key === "r" || e.key === "R") { $("restart").click(); }
     else if (e.key === "f" || e.key === "F") { toggleFull(); }
+    else if (e.key === "+" || e.key === "=") { stepSize(1); }
+    else if (e.key === "-" || e.key === "_") { stepSize(-1); }
     else if (e.key === "Escape" && body.classList.contains("l-full") && !inFs()) { setFull(false); }
   });
   window.addEventListener("hashchange", function(){
@@ -403,8 +475,12 @@
   function setFull(on){
     if (on === body.classList.contains("l-full")) return;
     body.classList.toggle("l-full", on);
-    $("full").setAttribute("aria-pressed", on ? "true" : "false");
-    $("full").setAttribute("aria-label", on ? "Leave full screen" : "Full screen");
+    document.querySelectorAll("[data-full]").forEach(function(b){
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen");
+      b.title = on ? "Leave full screen (F or Esc)" : "Full screen: only the shloka (F)";
+    });
+    merge();
     if (on) { window.scrollTo(0, 0); setTimeout(fit, 60); }
     else {                                                // back to the shloka, not the top of the page
       fit();
@@ -425,7 +501,23 @@
   function onFsChange(){ if (!inFs() && body.classList.contains("l-full")) setFull(false); else fit(); }
   document.addEventListener("fullscreenchange", onFsChange);
   document.addEventListener("webkitfullscreenchange", onFsChange);
-  $("full").addEventListener("click", toggleFull);
+  document.addEventListener("click", function(e){ if (e.target.closest("[data-full]")) toggleFull(); });
+
+  /* ---------- text size of the shloka: the frame widens with it ---------- */
+  function applySize(){
+    body.style.setProperty("--lsize", st.size);
+    document.querySelectorAll("[data-size]").forEach(function(b){
+      var i = SIZES.indexOf(+st.size);
+      b.disabled = +b.dataset.size < 0 ? i <= 0 : i >= SIZES.length - 1;
+    });
+    if ($("stage").firstChild) { inkFit(); fit(); }
+  }
+  function stepSize(d){
+    var i = Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(+st.size) + d));
+    if (SIZES[i] === +st.size) return;
+    st.size = SIZES[i]; save(); applySize();
+  }
+  document.addEventListener("click", function(e){ var b = e.target.closest("[data-size]"); if (b) stepSize(+b.dataset.size); });
 
   /* ---------- theme switch (same as the reader page) ---------- */
   var dark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -447,7 +539,16 @@
   });
   if (dark.addEventListener) dark.addEventListener("change", paintTheme);
   var tb = $("topbar");
-  window.addEventListener("scroll", function(){ tb.classList.toggle("scrolled", window.scrollY > 4); }, {passive: true});
+  var bar = document.querySelector(".bar"), slotEl = document.getElementById("tb-slot");
+  function merge(){
+    var on = body.classList.contains("l-full") || (bar && bar.getBoundingClientRect().bottom < tb.offsetHeight);
+    tb.classList.toggle("merged", on);
+    if (slotEl) { if (on) slotEl.removeAttribute("inert"); else slotEl.setAttribute("inert", ""); }
+  }
+  window.addEventListener("scroll", function(){ tb.classList.toggle("scrolled", window.scrollY > 4); merge(); }, {passive: true});
+  window.addEventListener("resize", merge);
 
+  if (AU) document.querySelectorAll('[data-sw="voice"]').forEach(function(b){ b.hidden = false; });
+  applySize();
   paintTheme(); applyView(); draw(); applyScript(); steps = plan(); phase(null); progress();
 })();
