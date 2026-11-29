@@ -183,7 +183,7 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 .l-roman .meter .m-i{display:none}
 
 /* full screen: the shloka alone, centred */
-body.l-full{overflow-x:hidden}
+body.l-full{overflow-x:clip}   /* not hidden: that makes body a scroll box and the top bar stops sticking */
 .l-full .bar,.l-full header,.l-full .meter,.l-full .opts,.l-full .meaning,.l-full .legend,.l-full footer{display:none}
 .l-full .wrap.lw{max-width:none;min-height:calc(100vh - var(--tbh, 55px));box-sizing:border-box;padding:10px 2vw 12px;
   display:flex;flex-direction:column;justify-content:center}
@@ -205,5 +205,21 @@ body.l-full{overflow-x:hidden}
   .line .end{align-self:center}
   .learner header{padding-top:20px}.l-title{font-size:1.3rem}
 }
-@media (max-width:420px){.ak{min-width:1.4em}.pada{padding:4px 5px 7px}.ok{min-width:0;text-align:center;width:100%}}
+@media (max-width:420px){.ak{min-width:1.4em}.pada{padding:calc(.5em + 4px) 6px 7px}.ok{min-width:0;text-align:center;width:100%}}
+/* phones: a compact toolbar (switches on two rows, the buttons on their own row), and in the top bar only the
+   buttons (text size, full screen, theme), so they are always in reach, also in full screen */
+@media (max-width:600px){
+  .learner .bar{gap:8px 14px;padding:8px 12px;margin:12px -20px 0}
+  .learner .bar .sw{font-size:.84rem;gap:6px}
+  .learner .bar .sw .k{width:24px;height:14px}
+  .learner .bar .sw .k::after{width:10px;height:10px}
+  .learner .bar .sw[aria-pressed="true"] .k::after{transform:translateX(10px)}
+  .learner .bar .tb-btns{flex-basis:100%;justify-content:center;gap:14px}
+  .learner .tb-slot .sw{display:none}
+  .learner .tb-slot{gap:10px;justify-content:flex-end}
+  .learner .topbar.merged .tb-slot{margin-right:4px}
+  .l-full .wrap.lw{padding:6px 10px 10px}
+  .l-full .sh-nav{margin:0 0 4px}
+  .l-full .controls{margin:8px 0 0}
+}
 @media (prefers-reduced-motion:reduce){.ak .fill{transition-duration:0s !important}}
