@@ -22,6 +22,14 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 /* toolbar (as on the reader pages): switches, then text size, full screen and theme */
 .learner .bar{gap:16px;align-items:center}
 .learner .sw[hidden]{display:none}
+/* the speaker of a verse ("धृतराष्ट्र उवाच"), above the shloka */
+.spk{margin:2px 0 6px;text-align:center;font-family:var(--deva);color:var(--accent);font-size:1.05rem}
+.spk[hidden]{display:none}
+/* chapter picker, for a text with a page per chapter */
+.ch-pick{display:inline-flex;align-items:center;gap:8px;margin-right:6px}
+.ch-pick[hidden]{display:none}
+.ch-pick select{font:inherit;font-family:var(--deva);font-size:1.1rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+@media (max-width:600px){.sh-nav{flex-wrap:wrap;gap:10px}.ch-pick{flex-basis:100%;justify-content:center;margin:0}}
 /* Meaning mode: a nāma can be clicked for its meaning and the dictionary */
 .l-mean #stage .ak{cursor:pointer}
 .l-mean #stage .ak.hl .box{border-color:var(--accent);background:var(--accent-soft)}

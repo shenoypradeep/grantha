@@ -1,4 +1,4 @@
-/* Vedic Space Grantha · the Learner page drill (VSS Learner).
+/* Vedic Space Grantha · the Learner page drill (any text: see config/learners.json and pipeline/learner/build_learner.py).
    One shloka at a time. A "sweep" lights the aksharas of one or more padas from left to right,
    in red (listen) or green (repeat), then fades: the order follows the teaching slides
    (each pada red once and green N times, then each half, then the whole shloka). */
@@ -18,10 +18,12 @@
 
   var st = {n: 1, drill: "full", reps: "3", speed: "mid", nums: true, nama: false, voice: true, size: 1, script: "sa", iast: false, lg: false, mean: false, auto: false};
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in saved) if (k in st) st[k] = saved[k]; } catch(e) {}
+  var POSKEY = "vs-learner-pos-" + (PAGE.page || PAGE.text);
+  try { var pos = parseInt(localStorage.getItem(POSKEY), 10); if (pos >= 1 && pos <= SH.length) st.n = pos; else if (PAGE.chapters) st.n = 1; } catch(e) {}
   var fromHash = parseInt((location.hash || "").slice(1), 10);
   if (fromHash >= 1 && fromHash <= SH.length) st.n = fromHash;
   if (!(st.n >= 1 && st.n <= SH.length)) st.n = 1;
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); localStorage.setItem(POSKEY, String(st.n)); } catch(e) {} }
   if (!SC[st.script]) st.script = "sa";
   var SIZES = [.8, .9, 1, 1.15, 1.3, 1.5, 1.75, 2];
   if (SIZES.indexOf(+st.size) < 0) st.size = 1;
@@ -34,10 +36,10 @@
 
   /* ---------- drawing the shloka ---------- */
   var cellsByPada = [];         // [padaIndex] -> [ak elements]
-  var padaEls = [];
+  var padaEls = [], padaLine = [];
   function draw(){
     var s = SH[st.n - 1], stage = $("stage");
-    stage.innerHTML = ""; cellsByPada = []; padaEls = [];
+    stage.innerHTML = ""; cellsByPada = []; padaEls = []; padaLine = [];
     var pi = 0, ki = 0;
     s.lines.forEach(function(line, li){
       var row = document.createElement("div");
@@ -63,7 +65,7 @@
         });
         box.appendChild(lab); box.appendChild(cells);
         row.appendChild(box);
-        cellsByPada.push(list); padaEls.push(box);
+        cellsByPada.push(list); padaEls.push(box); padaLine.push(li);
         pi++;
       });
       var last = li === s.lines.length - 1;
@@ -81,7 +83,7 @@
     $("mn-tr").textContent = s.tr;
     $("mn-link").href = PAGE.reader + "#" + s.anchor;
     if (history.replaceState) history.replaceState(null, "", "#" + st.n);
-    document.title = "Shloka " + st.n + " · VSS (Vishnu Sahasranama Stotram) Learner · Vedic Space";
+    document.title = "Shloka " + (s.ch && PAGE.chapters ? s.ch + "." : "") + s.label + " · " + PAGE.title + " · Vedic Space";
   }
 
   /* akshara or nāma view: the nāma view gives a nāma back the consonants that end it (शंभुर्-आदित्यः) */
@@ -104,7 +106,8 @@
       ak.querySelector(".tx").textContent = i;
     });
     document.querySelectorAll("#stage .pl").forEach(function(l){ l.textContent = padaWord() + " " + deva(l._p + 1); });
-    document.querySelectorAll("#stage .end").forEach(function(e){ e.textContent = e._last ? "॥ " + deva(s.n) + " ॥" : "।"; });
+    document.querySelectorAll("#stage .end").forEach(function(e){ e.textContent = e._last ? "॥ " + deva(s.label) + " ॥" : "।"; });
+    verseInfo(s);
     inkFit();
   }
   /* make every box hold its whole akshara: measure the ink of each one in the font in use (a subscript
@@ -131,6 +134,18 @@
     stage.style.setProperty("--ptop", top > 0 ? ((top + 2) / fs).toFixed(3) + "em" : "0");
     stage.style.setProperty("--pbot", bot > 0 ? ((bot + 2) / fs).toFixed(3) + "em" : "0");
   }
+  /* the verse's metre (from its own padas) and its speaker ("धृतराष्ट्र उवाच"), in the chosen script */
+  function verseInfo(s){
+    var c = SC[st.script] || SC.sa, m = s.metre || {}, ia = SC.iast || {};
+    var name = (c.metres || {})[m.key], iname = (ia.metres || {})[m.key];
+    $("m-d").textContent = name ? name + " " + c.chandas : "";
+    $("m-d").lang = LANG[st.script] || "sa";
+    $("m-i").textContent = iname ? iname.charAt(0).toUpperCase() + iname.slice(1) + " " + ia.chandas : "";
+    $("m-n").textContent = m.n ? m.n + " pādas of " + m.len + " aksharas" +
+      (m.odd && m.odd.length ? " (here also " + m.odd.join(", ") + ")" : "") : "";
+    var spk = s.spk ? (s.spk[st.script] || s.spk.sa) : "";
+    $("spk").textContent = spk; $("spk").hidden = !spk; $("spk").lang = LANG[st.script] || "sa";
+  }
   /* ---------- script menu (as on Heritage IITK: a chip in the top bar, a list of scripts) ---------- */
   var loadedFonts = {};
   function applyScript(){
@@ -150,7 +165,8 @@
     $("stage").lang = lang;
     $("lang-g").textContent = c.glyph; $("lang-c").textContent = CODE[st.script] || "";
     $("lang-btn").title = "Script: " + c.name + (c.own ? " — " + c.own : "");
-    Array.prototype.forEach.call($("pick").options, function(o){ o.textContent = deva(o.value); });
+    Array.prototype.forEach.call($("pick").options, function(o){ o.textContent = deva(SH[+o.value - 1].label); });
+    Array.prototype.forEach.call($("chap").options, function(o){ o.textContent = deva(o.value); });
     document.querySelectorAll("#lang-menu [data-v]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.v === st.script ? "true" : "false"); });
     if ($("stage").firstChild) { texts(); fit(); }
   }
@@ -268,7 +284,7 @@
   function namaCells(w){ return Array.prototype.filter.call(document.querySelectorAll("#stage .ak"), function(a){ return a._a.w === w; }); }
   function failMsg(){
     return '<p class="none">The meanings could not be loaded. ' + (location.protocol === "file:"
-      ? "The pop-up needs the page to be opened from the website, not from a folder." : "Please check the connection and click the nāma again.") + "</p>";
+      ? "The pop-up needs the page to be opened from the website, not from a folder." : "Please check the connection and click the " + (PAGE.word || "word") + " again.") + "</p>";
   }
   function openNama(ak){
     var s = SH[st.n - 1], w = ak._a.w, key = s.n + ":" + w;
@@ -286,7 +302,7 @@
     loadWords().then(function(){
       if (dShowing !== key) return;
       var wd = (WD[s.id] || [])[w];
-      if (!wd) { $("dict-body").innerHTML = '<p class="none">No word data for this nāma.</p>'; return; }
+      if (!wd) { $("dict-body").innerHTML = '<p class="none">No word data for this ' + esc(PAGE.word || "word") + '.</p>'; return; }
       var lem = wd.lemma && wd.lemma.iast && wd.lemma.iast !== wd.pada.iast ? "  ·  " + wd.lemma.iast : "";
       if (st.script === "sa") $("dict-w").textContent = wd.pada.deva.replace(/-/g, "");
       $("dict-i").textContent = wd.pada.iast + lem;
@@ -340,7 +356,7 @@
   function meanFocus(){                                     // one tab stop per nāma while Meaning is on
     document.querySelectorAll("#stage .ak").forEach(function(a){
       var first = a.classList.contains("ws");
-      if (st.mean && first) { a.tabIndex = 0; a.setAttribute("role", "button"); a.setAttribute("aria-label", "Meaning of this nāma"); }
+      if (st.mean && first) { a.tabIndex = 0; a.setAttribute("role", "button"); a.setAttribute("aria-label", "Meaning of this " + (PAGE.word || "word")); }
       else { a.removeAttribute("tabindex"); a.removeAttribute("role"); a.removeAttribute("aria-label"); }
     });
   }
@@ -348,10 +364,14 @@
   /* ---------- the drill: a list of sweeps ---------- */
   function plan(){
     var reps = +st.reps, steps = [];
-    var nP = cellsByPada.length;                        // 4, or 5 with the closing refrain
-    var line1 = [0, 1], line2 = [], all = [];
-    for (var i = 2; i < nP; i++) line2.push(i);
-    for (i = 0; i < nP; i++) all.push(i);
+    var nP = cellsByPada.length, all = [], groups = [];
+    for (var i = 0; i < nP; i++) all.push(i);
+    padaLine.forEach(function(li, p){
+      var g = groups.length ? groups[groups.length - 1] : null;
+      var single = padaLine.filter(function(x){ return x === li; }).length === 1;
+      if (g && (g.li === li || (li >= 2 && single))) g.units.push(p); else groups.push({li: li, units: [p]});
+    });
+    var names = groups.length === 2 ? ["First half", "Second half"] : groups.map(function(g, k){ return "Line " + (k + 1); });
     function pd(p){ return '<span lang="sa">' + padaWord() + '-' + deva(p + 1) + '</span>'; }
     function add(units, label){
       steps.push({units: units, color: "red", label: label, rep: 0, of: reps});
@@ -363,9 +383,11 @@
     }
     if (st.drill === "full") {
       for (i = 0; i < nP; i++) add([i], pd(i));
-      once(line1, "First half"); once(line2, "Second half"); once(all, "Whole shloka");
+      if (groups.length > 1) groups.forEach(function(g, k){ once(g.units, names[k]); });
+      once(all, "Whole shloka");
     } else if (st.drill === "half") {
-      add(line1, "First half"); add(line2, "Second half"); once(all, "Whole shloka");
+      groups.forEach(function(g, k){ add(g.units, names[k]); });
+      if (groups.length > 1) once(all, "Whole shloka");
     } else {
       add(all, "Whole shloka");
     }
@@ -396,7 +418,7 @@
   }
   /* ---------- the recorded voice (red sweeps): one file per shloka, the start and end of each pada ---------- */
   var AU = PAGE.audio, player = null, RATE = {slow: .8, mid: 1, fast: 1.2};
-  function voiceFor(n){ return AU && AU.shlokas[String(n)]; }
+  function voiceFor(n){ return AU && SH[n - 1] && AU.shlokas[SH[n - 1].id]; }
   function loadVoice(){
     var v = voiceFor(st.n);
     if (!v) { if (player) player.removeAttribute("src"); return; }
@@ -546,7 +568,13 @@
   });
 
   var pick = $("pick");
-  SH.forEach(function(s){ var o = document.createElement("option"); o.value = s.n; o.textContent = deva(s.n); pick.appendChild(o); });
+  SH.forEach(function(s){ var o = document.createElement("option"); o.value = s.n; o.textContent = deva(s.label); pick.appendChild(o); });
+  if (PAGE.chapters && PAGE.chapters.length > 1) {         // a text with a page per chapter: the chapter picker
+    var chap = $("chap");
+    PAGE.chapters.forEach(function(c){ var o = document.createElement("option"); o.value = c.key; o.textContent = deva(c.key); o.dataset.href = c.href; chap.appendChild(o); });
+    chap.value = PAGE.chapter; $("ch-pick").hidden = false;
+    chap.addEventListener("change", function(){ var o = chap.options[chap.selectedIndex]; stop(); location.href = o.dataset.href; });
+  }
   buildMenu();
   $("total").textContent = SH.length;
   pick.addEventListener("change", function(){ go(+pick.value, true); });
