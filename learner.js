@@ -45,7 +45,7 @@
       var row = document.createElement("div");
       row.className = "line" + (li === 1 ? " low" : "");
       line.forEach(function(pada, k){
-        var extra = li > 1;
+        var extra = li > 1 && !s.perline;
         var box = document.createElement("div");
         box.className = "pada" + (extra ? " extra" : "");
         var lab = document.createElement("div");
@@ -71,7 +71,7 @@
       var last = li === s.lines.length - 1;
       var end = document.createElement("span");
       end.className = "end";
-      end._last = last;
+      end._last = last; end._li = li; end._perline = !!s.perline;
       row.appendChild(end);
       stage.appendChild(row);
     });
@@ -81,7 +81,8 @@
     $("next").disabled = st.n >= SH.length;
     $("mn-iast").textContent = s.iast.join("\n");
     $("mn-tr").textContent = s.tr;
-    $("mn-link").href = PAGE.reader + "#" + s.anchor;
+    if (PAGE.reader) $("mn-link").href = PAGE.reader + (s.anchor ? "#" + s.anchor : "");
+    $("mn-link").hidden = !PAGE.reader;
     if (history.replaceState) history.replaceState(null, "", "#" + st.n);
     document.title = "Shloka " + (s.ch && PAGE.chapters ? s.ch + "." : "") + s.label + " · " + PAGE.title + " · Vedic Space";
   }
@@ -106,7 +107,7 @@
       ak.querySelector(".tx").textContent = i;
     });
     document.querySelectorAll("#stage .pl").forEach(function(l){ l.textContent = padaWord() + " " + deva(l._p + 1); });
-    document.querySelectorAll("#stage .end").forEach(function(e){ e.textContent = e._last ? "॥ " + deva(s.label) + " ॥" : "।"; });
+    document.querySelectorAll("#stage .end").forEach(function(e){ e.textContent = e._last ? "॥ " + deva(s.label) + " ॥" : (e._perline && e._li !== 1 ? "" : "।"); });
     verseInfo(s);
     inkFit();
   }
@@ -264,6 +265,10 @@
   var WD = null, wdP = null, LEX = {}, LEXF = {}, lexChunks = {};
   function loadWords(){
     if (wdP) return wdP;
+    if (PAGE.wordData) {                                    // a page made by the Learner Page Generator carries its words
+      WD = PAGE.wordData; LEXF = PAGE.lexFiles || {};
+      return (wdP = Promise.resolve());
+    }
     wdP = fetch(PAGE.words).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(d){ WD = {}; d.verses.forEach(function(v){ WD[v.id] = v.words; }); LEXF = d.lex_files || {}; });
     wdP.catch(function(){ wdP = null; });
@@ -337,7 +342,7 @@
   }
   dback.addEventListener("click", function(e){ if (e.target === dback || e.target.closest("#dict-x")) closeNama(); });
   $("stage").addEventListener("click", function(e){
-    if (!st.mean) return;
+    if (!st.mean || PAGE.hasWords === false) return;
     var ak = e.target.closest(".ak"); if (ak) openNama(ak);
   });
   $("stage").addEventListener("keydown", function(e){
@@ -347,7 +352,7 @@
   });
   // the whole nāma lights up under the pointer
   $("stage").addEventListener("mouseover", function(e){
-    if (!st.mean) return;
+    if (!st.mean || PAGE.hasWords === false) return;
     var ak = e.target.closest(".ak");
     document.querySelectorAll("#stage .ak.hl").forEach(function(a){ a.classList.remove("hl"); });
     if (ak) namaCells(ak._a.w).forEach(function(a){ a.classList.add("hl"); });
@@ -356,7 +361,7 @@
   function meanFocus(){                                     // one tab stop per nāma while Meaning is on
     document.querySelectorAll("#stage .ak").forEach(function(a){
       var first = a.classList.contains("ws");
-      if (st.mean && first) { a.tabIndex = 0; a.setAttribute("role", "button"); a.setAttribute("aria-label", "Meaning of this " + (PAGE.word || "word")); }
+      if (st.mean && first && PAGE.hasWords !== false) { a.tabIndex = 0; a.setAttribute("role", "button"); a.setAttribute("aria-label", "Meaning of this " + (PAGE.word || "word")); }
       else { a.removeAttribute("tabindex"); a.removeAttribute("role"); a.removeAttribute("aria-label"); }
     });
   }
@@ -371,6 +376,12 @@
       var single = padaLine.filter(function(x){ return x === li; }).length === 1;
       if (g && (g.li === li || (li >= 2 && single))) g.units.push(p); else groups.push({li: li, units: [p]});
     });
+    // a verse written a pada to a line (śikhariṇī, vasantatilakā …): its halves are lines 1–2 and 3–4
+    if (groups.length >= 4 && groups.length % 2 === 0 && groups.every(function(g){ return g.units.length === 1; })) {
+      var paired = [];
+      for (var gi = 0; gi < groups.length; gi += 2) paired.push({li: groups[gi].li, units: groups[gi].units.concat(groups[gi + 1].units)});
+      groups = paired;
+    }
     var names = groups.length === 2 ? ["First half", "Second half"] : groups.map(function(g, k){ return "Line " + (k + 1); });
     function pd(p){ return '<span lang="sa">' + padaWord() + '-' + deva(p + 1) + '</span>'; }
     function add(units, label){
@@ -684,5 +695,6 @@
 
   if (AU) document.querySelectorAll('[data-sw="voice"]').forEach(function(b){ b.hidden = false; });
   applySize();
+  if (PAGE.hasWords === false) document.querySelectorAll('[data-sw="nama"]').forEach(function(b){ b.hidden = true; });
   paintTheme(); applyView(); draw(); applyScript(); steps = plan(); phase(null); progress();
 })();
