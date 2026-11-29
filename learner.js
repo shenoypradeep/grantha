@@ -73,7 +73,7 @@
       row.appendChild(end);
       stage.appendChild(row);
     });
-    texts(); fit(); loadVoice();
+    texts(); fit(); loadVoice(); meanFocus();
     $("pick").value = String(st.n);
     $("prev").disabled = st.n <= 1;
     $("next").disabled = st.n >= SH.length;
@@ -242,6 +242,108 @@
   function relayout(){ inkFit(); fit(); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", relayout);
+
+
+  /* ---------- Meaning mode: click a nāma for its meaning and the dictionary (as on the reader page) ---------- */
+  var WD = null, wdP = null, LEX = {}, LEXF = {}, lexChunks = {};
+  function loadWords(){
+    if (wdP) return wdP;
+    wdP = fetch(PAGE.words).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){ WD = {}; d.verses.forEach(function(v){ WD[v.id] = v.words; }); LEXF = d.lex_files || {}; });
+    wdP.catch(function(){ wdP = null; });
+    return wdP;
+  }
+  function loadHeads(heads){
+    var names = [];
+    heads.forEach(function(k){ if (!LEX[k] && LEXF[k] && names.indexOf(LEXF[k]) < 0) names.push(LEXF[k]); });
+    return Promise.all(names.map(function(n){
+      if (!lexChunks[n]) lexChunks[n] = fetch("lex/" + n + ".json").then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(data){ Object.keys(data).forEach(function(k){ LEX[k] = data[k]; }); })
+        .catch(function(e){ delete lexChunks[n]; throw e; });
+      return lexChunks[n];
+    }));
+  }
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  var dback = $("dict-back"), dShowing = null, dLast = null;
+  function namaCells(w){ return Array.prototype.filter.call(document.querySelectorAll("#stage .ak"), function(a){ return a._a.w === w; }); }
+  function failMsg(){
+    return '<p class="none">The meanings could not be loaded. ' + (location.protocol === "file:"
+      ? "The pop-up needs the page to be opened from the website, not from a folder." : "Please check the connection and click the nāma again.") + "</p>";
+  }
+  function openNama(ak){
+    var s = SH[st.n - 1], w = ak._a.w, key = s.n + ":" + w;
+    var cells = namaCells(w), sc = st.script, nl = sc === "sa" || sc === "iast" ? null : (scriptList(s, true) || scriptList(s, false));
+    var shown = cells.map(function(a){                      // the nāma in the chosen script, as a whole name (शंभुर्, not शंभु)
+      return sc === "iast" ? (a._a.ni || a._a.i) : nl ? nl[a._k] : (a._a.nt || a._a.t);
+    }).join("");
+    $("dict-w").textContent = shown; $("dict-w").lang = LANG[st.script] || "sa";
+    $("dict-i").textContent = (s.names || [])[w] || "";
+    $("dict-m").textContent = ""; $("dict-g").textContent = "";
+    $("dict-body").innerHTML = '<p class="none">Loading…</p>';
+    dShowing = key; dLast = ak;
+    dback.classList.add("open");
+    $("dict-x").focus();
+    loadWords().then(function(){
+      if (dShowing !== key) return;
+      var wd = (WD[s.id] || [])[w];
+      if (!wd) { $("dict-body").innerHTML = '<p class="none">No word data for this nāma.</p>'; return; }
+      var lem = wd.lemma && wd.lemma.iast && wd.lemma.iast !== wd.pada.iast ? "  ·  " + wd.lemma.iast : "";
+      if (st.script === "sa") $("dict-w").textContent = wd.pada.deva.replace(/-/g, "");
+      $("dict-i").textContent = wd.pada.iast + lem;
+      $("dict-m").textContent = wd.meaning || "";
+      var gr = wd.grammar || {};
+      $("dict-g").innerHTML = gr.sa_deva || gr.en ? '<span lang="sa">' + esc(wd.lemma.deva) + " · " + esc(gr.sa_deva || "") + "</span>" + (gr.en ? " · " + esc(gr.en) : "") : "";
+      var heads = wd.dict || [];
+      return loadHeads(heads).then(function(){ if (dShowing === key) fillDict(heads); });
+    }).catch(function(){ if (dShowing === key) $("dict-body").innerHTML = failMsg(); });
+  }
+  function fillDict(heads){
+    var out = [];
+    if (!heads.length) out.push('<p class="none">No entry in Monier-Williams or Apte for this form.</p>');
+    heads.forEach(function(k){
+      var e = LEX[k]; if (!e) return;
+      out.push('<h3><span lang="sa">' + esc(e.d) + "</span><i>" + esc(k) + "</i></h3>");
+      out.push("<h4>Monier-Williams</h4>");
+      if (e.m.length) e.m.forEach(function(r){ out.push("<p>" + (r[0] ? '<span class="lx">' + esc(r[0]) + "</span>" : "") + esc(r[1]) + "</p>"); });
+      else out.push('<p class="none">No entry.</p>');
+      out.push("<h4>Apte</h4>");
+      if (e.a.length) e.a.forEach(function(t){ out.push("<p>" + esc(t) + "</p>"); });
+      else out.push('<p class="none">No entry.</p>');
+      if (e.more) out.push('<p class="more">Long entry, shortened here.</p>');
+    });
+    $("dict-body").innerHTML = out.join(""); $("dict-body").scrollTop = 0;
+  }
+  function closeNama(){
+    if (!dback.classList.contains("open")) return false;
+    dback.classList.remove("open"); dShowing = null;
+    if (dLast && dLast.isConnected) dLast.focus();
+    return true;
+  }
+  dback.addEventListener("click", function(e){ if (e.target === dback || e.target.closest("#dict-x")) closeNama(); });
+  $("stage").addEventListener("click", function(e){
+    if (!st.mean) return;
+    var ak = e.target.closest(".ak"); if (ak) openNama(ak);
+  });
+  $("stage").addEventListener("keydown", function(e){
+    if (!st.mean || (e.key !== "Enter" && e.key !== " ")) return;
+    var ak = e.target.closest && e.target.closest(".ak"); if (!ak) return;
+    e.preventDefault(); e.stopPropagation(); openNama(ak);
+  });
+  // the whole nāma lights up under the pointer
+  $("stage").addEventListener("mouseover", function(e){
+    if (!st.mean) return;
+    var ak = e.target.closest(".ak");
+    document.querySelectorAll("#stage .ak.hl").forEach(function(a){ a.classList.remove("hl"); });
+    if (ak) namaCells(ak._a.w).forEach(function(a){ a.classList.add("hl"); });
+  });
+  $("stage").addEventListener("mouseleave", function(){ document.querySelectorAll("#stage .ak.hl").forEach(function(a){ a.classList.remove("hl"); }); });
+  function meanFocus(){                                     // one tab stop per nāma while Meaning is on
+    document.querySelectorAll("#stage .ak").forEach(function(a){
+      var first = a.classList.contains("ws");
+      if (st.mean && first) { a.tabIndex = 0; a.setAttribute("role", "button"); a.setAttribute("aria-label", "Meaning of this nāma"); }
+      else { a.removeAttribute("tabindex"); a.removeAttribute("role"); a.removeAttribute("aria-label"); }
+    });
+  }
 
   /* ---------- the drill: a list of sweeps ---------- */
   function plan(){
@@ -422,6 +524,9 @@
     body.classList.toggle("l-iast", !!st.iast);
     body.classList.toggle("l-lg", !!st.lg);
     body.classList.toggle("l-nama", !!st.nama);
+    body.classList.toggle("l-mean", !!st.mean);
+    if (st.mean) loadWords();
+    if ($("stage").firstChild) meanFocus();
     if ($("stage").firstChild) { texts(); fit(); }
     $("meaning").hidden = !st.mean;
     document.querySelectorAll(".sw[data-sw]").forEach(function(b){ b.setAttribute("aria-pressed", st[b.dataset.sw] ? "true" : "false"); });
@@ -451,6 +556,7 @@
   $("step").addEventListener("click", stepOnce);
   $("restart").addEventListener("click", function(){ var p = playing; reset(); if (p) { setPlaying(true); loop(); } });
   document.addEventListener("keydown", function(e){
+    if (dback.classList.contains("open")) { if (e.key === "Escape") { e.preventDefault(); closeNama(); } return; }
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target;
     if (t && (t.tagName === "SELECT" || t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
