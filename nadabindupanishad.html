@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- Vedic Space Grantha · the reader page. The look is in vsgh/base.css and vsgh/grantha.css, the
+     behaviour in vsgh/grantha.js (one copy for the whole site). This file is only the frame that
+     pipeline/reader.py fills with a text's markup. -->
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nādabindūpaniṣad · Vedic Space</title>
+<meta name="description" content="Nādabindu Upaniṣad: the Sanskrit text verse by verse, with transliteration, word-by-word meaning and translation.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script>try{var t=localStorage.getItem("vs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var f=JSON.parse(localStorage.getItem("vs-grantha-focus")||"{}");if(f.on||/^#(first|last)$/.test(location.hash))document.documentElement.classList.add("pre-focus");}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="grantha.css">
+</head>
+<body class="show-iast show-lg">
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="./" title="Grantha · Vedic Space">
+      <img src="assets/logo-128.png" alt="Vedic Space" width="32" height="32">
+      <span class="brand-name">Vedic Space</span>
+    </a>
+    <div class="sec-nav" id="sec-nav" hidden>
+      <button class="sec-cur" id="sec-cur" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sec-menu" title="Go to another section">
+        <span class="sec-short" id="sec-short" lang="sa" hidden></span><span id="sec-name" lang="sa"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+      </button>
+      <div class="sec-menu" id="sec-menu" role="menu" aria-label="Sections"></div>
+    </div>
+    <div class="tb-slot" id="tb-slot" aria-label="Display" inert></div>
+    <span class="tb-title" id="tb-title" lang="sa" aria-hidden="true"></span>
+  </div>
+</div>
+<div class="wrap">
+<header>
+  <p class="trail" id="trail"><a href="./">Library</a><span class="sep" aria-hidden="true">›</span><a href="./#nadabindu-upanishad">Upaniṣad — other</a></p>
+  <h1 class="deva-title" id="t-deva">नादबिन्दूपनिषत्</h1>
+  <p class="iast-title" id="t-iast">Nādabindūpaniṣad</p>
+  <p class="en-title" id="t-en">Nādabindu Upaniṣad</p>
+  <p class="author" id="t-author">Atharvaveda</p>
+  <p class="about" id="about">Om as a bird: its letters are the wings, tail and head, the worlds its body; the twelve measures of Om and the worlds reached by one who dies in each; and the yogin who, bonds dissolved, reaches supreme bliss.</p>
+</header>
+<div class="pioneer-row">
+  <a class="pioneer" href="#credits" data-thanks title="Sources and credits">
+    <span class="pn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg></span>
+    <span class="pn-tx"><span class="pn-k">Source</span><span class="pn-t">GRETIL (Tarkaratna 1872)</span></span>
+    <svg class="pn-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</div>
+<nav class="bar" aria-label="Display">
+  <button class="sw" data-pref="iast" aria-pressed="false"><span class="k"></span>IAST</button>
+  <button class="sw" data-pref="pd" aria-pressed="false"><span class="k"></span><span class="lf">Padaccheda</span><span class="ls">Pada</span></button>
+  <button class="sw" data-pref="wbw" aria-pressed="false"><span class="k"></span><span class="lf">Word by word</span><span class="ls">Words</span></button>
+  <button class="theme-btn focus-btn" type="button" data-focus-toggle aria-pressed="false" aria-label="Focus: one verse at a time" title="Focus: one verse at a time">
+    <svg class="i-max" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    <svg class="i-min" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+  </button>
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+  </button>
+  <a class="theme-btn thanks-btn" href="#credits" data-thanks aria-label="Sources and credits" title="Sources and credits">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nm" d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg>
+  </a>
+</nav>
+<div class="focus-meta" id="focus-meta" aria-live="polite"><div class="fm-sec" id="fm-sec"></div><div class="fm-n" id="fm-n"></div></div>
+<main id="verses">
+<article class="verse" id="v1" data-src="0" data-ref="0"><div class="vhead"></div><div class="sa">अकारो दक्षिणः पक्ष
+उकारस्तूत्तरः स्मृतः ।
+मकारस्तस्य पुच्छं वा
+अर्धमात्रा शिरस्तथा ॥ १ ॥</div><div class="iast">akāro dakṣiṇaḥ pakṣa
+ukārastūttaraḥ smṛtaḥ |
+makārastasya pucchaṃ vā
+ardhamātrā śirastathā || 1 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">अकारः दक्षिणः पक्षः उकारः तु उत्तरः स्मृतः मकारः तस्य पुच्छम् वा अर्ध-मात्रा शिरः तथा</div><div class="pd-i">akāraḥ dakṣiṇaḥ pakṣaḥ ukāraḥ tu uttaraḥ smṛtaḥ makāraḥ tasya puccham vā ardha-mātrā śiraḥ tathā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The letter ‘a’ is held to be its right wing, the letter ‘u’ its left; the letter ‘m’ is its tail, and the half measure its head.</div><div class="notes"><p><b>Note</b> Om is pictured as a bird (haṃsa, verse 5). The e-text opens with oṃ. vā here only joins the list.</p></div></article>
+<article class="verse" id="v2" data-src="0" data-ref="1"><div class="vhead"></div><div class="sa">पादौ रजस्तमस्तस्य
+शरीरं सत्त्वमुच्यते ।
+धर्मश्च दक्षिणं चक्षुः
+अधर्मश्चोत्तरं स्मृतम् ॥ २ ॥</div><div class="iast">pādau rajastamastasya
+śarīraṃ sattvamucyate |
+dharmaśca dakṣiṇaṃ cakṣuḥ
+adharmaścottaraṃ smṛtam || 2 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">पादौ रजः तमः तस्य शरीरम् सत्त्वम् उच्यते धर्मः च दक्षिणम् चक्षुः अधर्मः च उत्तरम् स्मृतम्</div><div class="pd-i">pādau rajaḥ tamaḥ tasya śarīram sattvam ucyate dharmaḥ ca dakṣiṇam cakṣuḥ adharmaḥ ca uttaram smṛtam</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Rajas and tamas are its feet, sattva is called its body; dharma is held to be its right eye and adharma its left.</div></article>
+<article class="verse" id="v3" data-src="0" data-ref="2"><div class="vhead"></div><div class="sa">भूर्लोकः पादयोस्तस्य
+भुवर्लोकस्तु जानुनोः ।
+स्वर्लोकः कटिदेशे तु
+नाभिदेशे महर्जगत् ॥ ३ ॥</div><div class="iast">bhūrlokaḥ pādayostasya
+bhuvarlokastu jānunoḥ |
+svarlokaḥ kaṭideśe tu
+nābhideśe maharjagat || 3 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">भूः लोकः पादयोः तस्य भुवः लोकः तु जानुनोः स्वः लोकः कटि-देशे तु नाभि-देशे महः जगत्</div><div class="pd-i">bhūḥ lokaḥ pādayoḥ tasya bhuvaḥ lokaḥ tu jānunoḥ svaḥ lokaḥ kaṭi-deśe tu nābhi-deśe mahaḥ jagat</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The world Bhūr is in its feet, Bhuvar in its knees, Svar in its hips, the world Mahar in its navel.</div></article>
+<article class="verse" id="v4" data-src="0" data-ref="3"><div class="vhead"></div><div class="sa">जनलोकस्तु हृदये
+कण्ठदेशे तपस्ततः ।
+भ्रुवोर्ललाटमध्ये तु
+सत्यलोको व्यवस्थितः ॥ ४ ॥</div><div class="iast">janalokastu hṛdaye
+kaṇṭhadeśe tapastataḥ |
+bhruvorlalāṭamadhye tu
+satyaloko vyavasthitaḥ || 4 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">जन-लोकः तु हृदये कण्ठ-देशे तपः ततः भ्रुवोः ललाट-मध्ये तु सत्य-लोकः व्यवस्थितः</div><div class="pd-i">jana-lokaḥ tu hṛdaye kaṇṭha-deśe tapaḥ tataḥ bhruvoḥ lalāṭa-madhye tu satya-lokaḥ vyavasthitaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The world Jana is in its heart, then Tapas in its throat; the world Satya is set between the brows, in the middle of the forehead.</div></article>
+<article class="verse" id="v5" data-src="0" data-ref="4"><div class="vhead"></div><div class="sa">सहस्रमिति चात्र
+मन्त्र एव प्रदर्शितः ।
+एवमेनं समारूढः
+हंसं योगविचक्षणः ॥ ५ ॥</div><div class="iast">sahasramiti cātra
+mantra eva pradarśitaḥ |
+evamenaṃ samārūḍhaḥ
+haṃsaṃ yogavicakṣaṇaḥ || 5 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सहस्रम् इति च अत्र मन्त्रः एव प्रदर्शितः एवम् एनम् समारूढः हंसम् योग-विचक्षणः</div><div class="pd-i">sahasram iti ca atra mantraḥ eva pradarśitaḥ evam enam samārūḍhaḥ haṃsam yoga-vicakṣaṇaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">‘A thousand’: so the mantra is shown here. One skilled in yoga, having thus mounted this swan,</div><div class="notes"><p><b>Note</b> The first line is a syllable short and obscure in the e-text; other texts read sahasrārṇam … mantra eṣa. The sentence runs on to verse 6.</p></div></article>
+<article class="verse" id="v6" data-src="0" data-ref="5"><div class="vhead"></div><div class="sa">न बध्यते कर्मचारी
+पापकोटिशतैरपि ।
+आग्नेयी प्रथमा मात्रा
+वायव्यैषा वशानुगा ॥ ६ ॥</div><div class="iast">na badhyate karmacārī
+pāpakoṭiśatairapi |
+āgneyī prathamā mātrā
+vāyavyaiṣā vaśānugā || 6 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">न बध्यते कर्म-चारी पाप-कोटि-शतैः अपि आग्नेयी प्रथमा मात्रा वायव्या एषा वश-अनुगा</div><div class="pd-i">na badhyate karma-cārī pāpa-koṭi-śataiḥ api āgneyī prathamā mātrā vāyavyā eṣā vaśa-anugā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">is not bound, though doing works, even by hundreds of millions of sins. The first measure belongs to Agni; this next one belongs to Vāyu.</div></article>
+<article class="verse" id="v7" data-src="0" data-ref="6"><div class="vhead"></div><div class="sa">भानुमण्डलसंकाशा
+भवेन्मात्रा तथोत्तरा ।
+परमा चार्धमात्रा च
+वारुणीं तां विदुर्बुधाः ॥ ७ ॥</div><div class="iast">bhānumaṇḍalasaṃkāśā
+bhavenmātrā tathottarā |
+paramā cārdhamātrā ca
+vāruṇīṃ tāṃ vidurbudhāḥ || 7 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">भानु-मण्डल-संकाशा भवेत् मात्रा तथा उत्तरा परमा च अर्ध-मात्रा च वारुणीम् ताम् विदुः बुधाः</div><div class="pd-i">bhānu-maṇḍala-saṃkāśā bhavet mātrā tathā uttarā paramā ca ardha-mātrā ca vāruṇīm tām viduḥ budhāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The next measure is like the disc of the sun; and the half measure, the highest, the wise know as belonging to Varuṇa.</div></article>
+<article class="verse" id="v8" data-src="0" data-ref="7"><div class="vhead"></div><div class="sa">कलात्रयानना वापि
+तासां मात्राप्रतिष्ठिता ।
+एष ओंकार आख्यातः
+धारणाभिर्निबोधत ॥ ८ ॥</div><div class="iast">kalātrayānanā vāpi
+tāsāṃ mātrāpratiṣṭhitā |
+eṣa oṃkāra ākhyātaḥ
+dhāraṇābhirnibodhata || 8 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">कला-त्रय-आनना वा अपि तासाम् मात्रा प्रतिष्ठिता एषः ओंकारः आख्यातः धारणाभिः निबोधत</div><div class="pd-i">kalā-traya-ānanā vā api tāsām mātrā pratiṣṭhitā eṣaḥ oṃkāraḥ ākhyātaḥ dhāraṇābhiḥ nibodhata</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Each of them, the measure established among them, has three digits for its faces. This is declared to be Om: understand it by holdings of the mind.</div><div class="notes"><p><b>Note</b> The first line is obscure; the e-text reads kalātrayānanā vāpi tāsāṃ mātrāpratiṣṭhitā. With three digits each, the four measures give the twelve of verses 9–11.</p></div></article>
+<article class="verse" id="v9" data-src="0" data-ref="8"><div class="vhead"></div><div class="sa">योषिणी प्रथमा मात्रा
+विद्युन्माला तथापरा ।
+पतंगी च तृतीया स्याच्
+चतुर्थी वायुवेगिनी ॥ ९ ॥</div><div class="iast">yoṣiṇī prathamā mātrā
+vidyunmālā tathāparā |
+pataṃgī ca tṛtīyā syāc
+caturthī vāyuveginī || 9 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">योषिणी प्रथमा मात्रा विद्युत्-माला तथा अपरा पतंगी च तृतीया स्यात् चतुर्थी वायु-वेगिनी</div><div class="pd-i">yoṣiṇī prathamā mātrā vidyut-mālā tathā aparā pataṃgī ca tṛtīyā syāt caturthī vāyu-veginī</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The first measure is Yoṣiṇī, the next Vidyunmālā, the third Pataṃgī, the fourth Vāyuveginī.</div><div class="notes"><p><b>Note</b> Other texts read ghoṣiṇī (‘the sounding’) for the e-text&#x27;s yoṣiṇī.</p></div></article>
+<article class="verse" id="v10" data-src="0" data-ref="9"><div class="vhead"></div><div class="sa">पञ्चमी नामधेया च
+षष्ठी चैन्द्री विधीयते ।
+सप्तमी वैष्णवी नाम
+शंकरी च तथाष्टमी ॥ १० ॥</div><div class="iast">pañcamī nāmadheyā ca
+ṣaṣṭhī caindrī vidhīyate |
+saptamī vaiṣṇavī nāma
+śaṃkarī ca tathāṣṭamī || 10 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">पञ्चमी नामधेया च षष्ठी च ऐन्द्री विधीयते सप्तमी वैष्णवी नाम शंकरी च तथा अष्टमी</div><div class="pd-i">pañcamī nāmadheyā ca ṣaṣṭhī ca aindrī vidhīyate saptamī vaiṣṇavī nāma śaṃkarī ca tathā aṣṭamī</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The fifth is Nāmadheyā, the sixth is named Aindrī, the seventh Vaiṣṇavī by name, and the eighth Śaṃkarī.</div><div class="notes"><p><b>Reading</b> The e-text spaces it pañcamīnām adheyā; written pañcamī nāmadheyā.</p></div></article>
+<article class="verse" id="v11" data-src="0" data-ref="10"><div class="vhead"></div><div class="sa">नवमी महती नाम
+ध्रुवेति दशमी मता ।
+एकादशी भवेन्मौनी
+ब्राह्मीति द्वादशी मता ॥ ११ ॥</div><div class="iast">navamī mahatī nāma
+dhruveti daśamī matā |
+ekādaśī bhavenmaunī
+brāhmīti dvādaśī matā || 11 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">नवमी महती नाम ध्रुवा इति दशमी मता एकादशी भवेत् मौनी ब्राह्मी इति द्वादशी मता</div><div class="pd-i">navamī mahatī nāma dhruvā iti daśamī matā ekādaśī bhavet maunī brāhmī iti dvādaśī matā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The ninth is Mahatī by name, the tenth is held to be Dhruvā; the eleventh is Maunī, the twelfth is held to be Brāhmī.</div></article>
+<article class="verse" id="v12" data-src="0" data-ref="11"><div class="vhead"></div><div class="sa">प्रथमायां तु मात्रायां
+यदि प्राणैर्वियुज्यते ।
+स राजा भारते वर्षे
+सार्वभौमः प्रजायते ॥ १२ ॥</div><div class="iast">prathamāyāṃ tu mātrāyāṃ
+yadi prāṇairviyujyate |
+sa rājā bhārate varṣe
+sārvabhaumaḥ prajāyate || 12 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">प्रथमायाम् तु मात्रायाम् यदि प्राणैः वियुज्यते सः राजा भारते वर्षे सार्वभौमः प्रजायते</div><div class="pd-i">prathamāyām tu mātrāyām yadi prāṇaiḥ viyujyate saḥ rājā bhārate varṣe sārvabhaumaḥ prajāyate</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">If one is parted from the breaths in the first measure, he is born a king in the land of Bhārata, ruling all the earth.</div></article>
+<article class="verse" id="v13" data-src="0" data-ref="12"><div class="vhead"></div><div class="sa">द्वितीयायां समुत्क्रान्तः
+भवेद्यक्षो महात्मवान् ।
+विद्याधरस्तृतीयायां
+गन्धर्वस्तु चतुर्थिकाम् ॥ १३ ॥</div><div class="iast">dvitīyāyāṃ samutkrāntaḥ
+bhavedyakṣo mahātmavān |
+vidyādharastṛtīyāyāṃ
+gandharvastu caturthikām || 13 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">द्वितीयायाम् समुत्क्रान्तः भवेत् यक्षः महात्मवान् विद्याधरः तृतीयायाम् गन्धर्वः तु चतुर्थिकाम्</div><div class="pd-i">dvitīyāyām samutkrāntaḥ bhavet yakṣaḥ mahātmavān vidyādharaḥ tṛtīyāyām gandharvaḥ tu caturthikām</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Departing in the second, one becomes a great-souled yakṣa; in the third a vidyādhara; in the fourth a gandharva.</div><div class="notes"><p><b>Note</b> caturthikām: so the e-text (accusative), for the locative.</p></div></article>
+<article class="verse" id="v14" data-src="0" data-ref="13"><div class="vhead"></div><div class="sa">पञ्चम्यामथ मात्रायां
+यदि प्राणैर्वियुज्यते ।
+उषितः सहदेवत्वं
+सोमलोके महीयते ॥ १४ ॥</div><div class="iast">pañcamyāmatha mātrāyāṃ
+yadi prāṇairviyujyate |
+uṣitaḥ sahadevatvaṃ
+somaloke mahīyate || 14 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">पञ्चम्याम् अथ मात्रायाम् यदि प्राणैः वियुज्यते उषितः सह-देवत्वम् सोम-लोके महीयते</div><div class="pd-i">pañcamyām atha mātrāyām yadi prāṇaiḥ viyujyate uṣitaḥ saha-devatvam soma-loke mahīyate</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">If one is parted from the breaths in the fifth measure, dwelling in fellowship with the gods, he is honoured in the world of Soma.</div></article>
+<article class="verse" id="v15" data-src="0" data-ref="14"><div class="vhead"></div><div class="sa">षष्ठ्यामिन्द्रस्य सायुज्यं
+सप्तम्यां वैष्णवं पदम् ।
+अष्टम्यां व्रजते रुद्रं
+पशूनां च पतिं तथा ॥ १५ ॥</div><div class="iast">ṣaṣṭhyāmindrasya sāyujyaṃ
+saptamyāṃ vaiṣṇavaṃ padam |
+aṣṭamyāṃ vrajate rudraṃ
+paśūnāṃ ca patiṃ tathā || 15 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">षष्ठ्याम् इन्द्रस्य सायुज्यम् सप्तम्याम् वैष्णवम् पदम् अष्टम्याम् व्रजते रुद्रम् पशूनाम् च पतिम् तथा</div><div class="pd-i">ṣaṣṭhyām indrasya sāyujyam saptamyām vaiṣṇavam padam aṣṭamyām vrajate rudram paśūnām ca patim tathā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">In the sixth, union with Indra; in the seventh, the abode of Viṣṇu; in the eighth one goes to Rudra, the lord of creatures.</div></article>
+<article class="verse" id="v16" data-src="0" data-ref="15"><div class="vhead"></div><div class="sa">नवम्यां च महर्लोकं
+दशम्यां च ध्रुवं व्रजेत् ।
+एकादश्यां तपोलोकं
+द्वादश्यां ब्रह्म शाश्वतम् ॥ १६ ॥</div><div class="iast">navamyāṃ ca maharlokaṃ
+daśamyāṃ ca dhruvaṃ vrajet |
+ekādaśyāṃ tapolokaṃ
+dvādaśyāṃ brahma śāśvatam || 16 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">नवम्याम् च महः-लोकम् दशम्याम् च ध्रुवम् व्रजेत् एकादश्याम् तपः-लोकम् द्वादश्याम् ब्रह्म शाश्वतम्</div><div class="pd-i">navamyām ca mahaḥ-lokam daśamyām ca dhruvam vrajet ekādaśyām tapaḥ-lokam dvādaśyām brahma śāśvatam</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">In the ninth one goes to the world Mahar, in the tenth to Dhruva, in the eleventh to the world Tapas, in the twelfth to the eternal Brahman.</div></article>
+<article class="verse" id="v17" data-src="0" data-ref="16"><div class="vhead"></div><div class="sa">ततः परं शुद्धं
+व्यापकं निष्कलं शिवम् ।
+सदोदितं परं ब्रह्म
+ज्योतिषामुदयो यतः ॥ १७ ॥</div><div class="iast">tataḥ paraṃ śuddhaṃ
+vyāpakaṃ niṣkalaṃ śivam |
+sadoditaṃ paraṃ brahma
+jyotiṣāmudayo yataḥ || 17 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः परम् शुद्धम् व्यापकम् निष्कलम् शिवम् सदा-उदितम् परम् ब्रह्म ज्योतिषाम् उदयः यतः</div><div class="pd-i">tataḥ param śuddham vyāpakam niṣkalam śivam sadā-uditam param brahma jyotiṣām udayaḥ yataḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Higher than that is the supreme Brahman, pure, all-pervading, without parts, auspicious, ever risen, from which the lights rise.</div><div class="notes"><p><b>Note</b> The first line has seven syllables in the e-text.</p></div></article>
+<article class="verse" id="v18" data-src="0" data-ref="17"><div class="vhead"></div><div class="sa">अतीन्द्रियं गुणातीतं
+मनो लीनं यदा भवेत् ।
+अनौपम्यमभावं च
+योगयुक्तं तदादिशेत् ॥ १८ ॥</div><div class="iast">atīndriyaṃ guṇātītaṃ
+mano līnaṃ yadā bhavet |
+anaupamyamabhāvaṃ ca
+yogayuktaṃ tadādiśet || 18 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">अतीन्द्रियम् गुण-अतीतम् मनः लीनम् यदा भवेत् अनौपम्यम् अभावम् च योग-युक्तम् तदा आदिशेत्</div><div class="pd-i">atīndriyam guṇa-atītam manaḥ līnam yadā bhavet anaupamyam abhāvam ca yoga-yuktam tadā ādiśet</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">When the mind is dissolved in what is beyond the senses, beyond the guṇas, without compare and without becoming, then one should call him joined in yoga.</div></article>
+<article class="verse" id="v19" data-src="0" data-ref="18"><div class="vhead"></div><div class="sa">तद्भक्तस्तत्समासक्तः
+शनैर्मुञ्चेत्कलेवरम् ।
+सुस्थितो योगचारेण
+सर्वसङ्गविवर्जितः ॥ १९ ॥</div><div class="iast">tadbhaktastatsamāsaktaḥ
+śanairmuñcetkalevaram |
+susthito yogacāreṇa
+sarvasaṅgavivarjitaḥ || 19 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">तत्-भक्तः तत्-समासक्तः शनैः मुञ्चेत् कलेवरम् सुस्थितः योग-चारेण सर्व-सङ्ग-विवर्जितः</div><div class="pd-i">tat-bhaktaḥ tat-samāsaktaḥ śanaiḥ muñcet kalevaram susthitaḥ yoga-cāreṇa sarva-saṅga-vivarjitaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Devoted to that, wholly given to that, firmly set in the practice of yoga, free of all attachment, he should slowly leave the body.</div></article>
+<article class="verse" id="v20" data-src="0" data-ref="19"><div class="vhead"></div><div class="sa">ततो विलीनपाशोऽसौ
+विमलः केवलः प्रभुः ।
+तेनैव ब्रह्मभावेन
+परमानन्दमश्नुते ॥ २० ॥</div><div class="iast">tato vilīnapāśo&#x27;sau
+vimalaḥ kevalaḥ prabhuḥ |
+tenaiva brahmabhāvena
+paramānandamaśnute || 20 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः विलीन-पाशः असौ विमलः केवलः प्रभुः तेन एव ब्रह्म-भावेन परम-आनन्दम् अश्नुते</div><div class="pd-i">tataḥ vilīna-pāśaḥ asau vimalaḥ kevalaḥ prabhuḥ tena eva brahma-bhāvena parama-ānandam aśnute</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then, his bonds dissolved, stainless, alone, master, by that very state of Brahman he reaches supreme bliss.</div></article>
+</main>
+
+<footer id="credits">
+<div class="cr-list"><p><b>Sanskrit text:</b> Text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_nAdabindUpaniSad.xml" target="_blank" rel="noopener">GRETIL</a>, input by Oliver Hellwig, after Ramamaya Tarkaratna, <i>The Atharvana Upanishads</i> (Calcutta, 1872); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p><p><b>Word analysis, meanings and translation:</b> Vedic Space, draft prepared with Claude; awaiting review.</p><p><b>Licence:</b> Vedic Space's additions to this page (Devanāgarī and IAST transcription, padaccheda, word-by-word meanings and the English translation) are released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, for non-commercial use only.</p><p><b>Fonts:</b> Tiro Devanagari Sanskrit, Noto Serif Devanagari and Noto Serif (SIL Open Font License).</p><p><b>Dictionary entries</b> (shown when a word is clicked): Monier-Williams, <i>A Sanskrit-English Dictionary</i>, 1899, and V. S. Apte, <i>The Practical Sanskrit-English Dictionary</i>, 1890; Cologne Digital Sanskrit Dictionaries, © 2014 The Sanskrit Library and Thomas Malten, CC BY-NC-SA 3.0.</p></div>
+</footer>
+</div>
+<div class="dict-back" id="dict-back">
+  <div class="dict" role="dialog" aria-modal="true" aria-labelledby="dict-w">
+    <div class="dict-head">
+      <div class="dh"><div class="dw" id="dict-w"></div><div class="di" id="dict-i"></div><div class="dm" id="dict-m"></div></div>
+      <button class="dict-x" id="dict-x" aria-label="Close">×</button>
+    </div>
+    <div class="dict-body" id="dict-body"></div>
+    <div class="dict-foot">Monier-Williams (1899) and Apte (1890), from the Cologne Digital Sanskrit Dictionaries, CC BY-NC-SA 3.0.</div>
+  </div>
+</div>
+<nav class="focus-nav" aria-label="Verse navigation">
+  <button class="fn-btn" id="fn-prev" type="button" aria-label="Previous verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5"/></svg>
+  </button>
+  <span class="fn-leap-tx prev" id="fn-leap-prev" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <span class="fn-mid"><span class="fn-count" id="fn-count"></span><span class="fn-hint" aria-hidden="true"><span class="h-touch">Swipe</span><span class="h-keys">← → keys</span></span></span>
+  <span class="fn-leap-tx next" id="fn-leap-next" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <button class="fn-btn" id="fn-next" type="button" aria-label="Next verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg>
+  </button>
+</nav>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" tabindex="-1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+<script id="page" type="application/json">{"files":["data/nadabindu-upanishad/01.json"],"lex":true}</script>
+<script src="grantha.js"></script>
+</body>
+</html>

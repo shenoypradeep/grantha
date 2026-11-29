@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<!-- Vedic Space Grantha · the reader page. The look is in vsgh/base.css and vsgh/grantha.css, the
+     behaviour in vsgh/grantha.js (one copy for the whole site). This file is only the frame that
+     pipeline/reader.py fills with a text's markup. -->
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adhyāya 3 · Mahiṣāsuravadha · Devīmāhātmyam · Vedic Space</title>
+<meta name="description" content="Devīmāhātmya, Adhyāya 3 · Mahiṣāsuravadha: the Sanskrit text verse by verse, with transliteration, word-by-word meaning and translation.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script>try{var t=localStorage.getItem("vs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var f=JSON.parse(localStorage.getItem("vs-grantha-focus")||"{}");if(f.on||/^#(first|last)$/.test(location.hash))document.documentElement.classList.add("pre-focus");}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="grantha.css">
+</head>
+<body class="show-iast show-lg">
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="./" title="Grantha · Vedic Space">
+      <img src="assets/logo-128.png" alt="Vedic Space" width="32" height="32">
+      <span class="brand-name">Vedic Space</span>
+    </a>
+    <div class="sec-nav" id="sec-nav" hidden>
+      <button class="sec-cur" id="sec-cur" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sec-menu" title="Go to another section">
+        <span class="sec-short" id="sec-short" lang="sa" hidden></span><span id="sec-name" lang="sa"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+      </button>
+      <div class="sec-menu" id="sec-menu" role="menu" aria-label="Sections"></div>
+    </div>
+    <div class="tb-slot" id="tb-slot" aria-label="Display" inert></div>
+    <span class="tb-title" id="tb-title" lang="sa" aria-hidden="true"></span>
+  </div>
+</div>
+<div class="wrap">
+<header>
+  <p class="trail" id="trail"><a href="./">Library</a><span class="sep" aria-hidden="true">›</span><a href="./#devi-mahatmya">Purāṇa — embedded texts</a><span class="sep" aria-hidden="true">›</span><a href="devi-mahatmya.html">Devīmāhātmya</a></p>
+  <h1 class="deva-title" id="t-deva">देवीमाहात्म्यम्</h1>
+  <p class="iast-title" id="t-iast">Devīmāhātmyam</p>
+  <p class="en-title" id="t-en">Devīmāhātmya</p>
+  <p class="author" id="t-author">Mārkaṇḍeya-Purāṇa 81–93</p>
+  <p class="about" id="about">The glory of the Goddess, told by the seer Medhas to King Suratha and the merchant Samādhi: she slays Madhu and Kaiṭabha, Mahiṣa, and Śumbha and Niśumbha with their hosts; the gods' hymns to her; her promises; and the boons she grants. The e-text is not proofread; corrections are noted.</p>
+  <nav class="ch-top" id="ch-top" aria-label="Chapters"><a href="devi-mahatmya-02.html" rel="prev">‹ Adhyāya 2</a><a class="all" href="devi-mahatmya.html">All adhyāyas</a><a href="devi-mahatmya-04.html" rel="next">Adhyāya 4 ›</a></nav>
+</header>
+<div class="pioneer-row">
+  <a class="pioneer" href="#credits" data-thanks title="Sources and credits">
+    <span class="pn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg></span>
+    <span class="pn-tx"><span class="pn-k">Source</span><span class="pn-t">GRETIL (Sansknet)</span></span>
+    <svg class="pn-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</div>
+<nav class="bar" aria-label="Display">
+  <button class="sw" data-pref="iast" aria-pressed="false"><span class="k"></span>IAST</button>
+  <button class="sw" data-pref="pd" aria-pressed="false"><span class="k"></span><span class="lf">Padaccheda</span><span class="ls">Pada</span></button>
+  <button class="sw" data-pref="wbw" aria-pressed="false"><span class="k"></span><span class="lf">Word by word</span><span class="ls">Words</span></button>
+  <button class="theme-btn focus-btn" type="button" data-focus-toggle aria-pressed="false" aria-label="Focus: one verse at a time" title="Focus: one verse at a time">
+    <svg class="i-max" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    <svg class="i-min" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+  </button>
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+  </button>
+  <a class="theme-btn thanks-btn" href="#credits" data-thanks aria-label="Sources and credits" title="Sources and credits">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nm" d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg>
+  </a>
+</nav>
+<div class="focus-meta" id="focus-meta" aria-live="polite"><div class="fm-sec" id="fm-sec"></div><div class="fm-n" id="fm-n"></div></div>
+<main id="verses">
+<article class="verse" id="v1" data-src="0" data-ref="0"><div class="vhead"></div><div class="sa">ऋषिरुवाच
+निहन्यमानं तत्सैन्य-
+मवलोक्य महासुरः ।
+सेनानीश्चिक्षुरः कोपा-
+द्ययौ योद्धुमथाम्बिकाम् ॥ १ ॥</div><div class="iast">ṛṣiruvāca
+nihanyamānaṃ tatsainya-
+mavalokya mahāsuraḥ |
+senānīścikṣuraḥ kopā-
+dyayau yoddhumathāmbikām || 1 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ऋषिः उवाच निहन्यमानम् तत् सैन्यम् अवलोक्य महा-असुरः सेनानीः चिक्षुरः कोपात् ययौ योद्धुम् अथ अम्बिकाम्</div><div class="pd-i">ṛṣiḥ uvāca nihanyamānam tat sainyam avalokya mahā-asuraḥ senānīḥ cikṣuraḥ kopāt yayau yoddhum atha ambikām</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The seer said: Seeing that army being slain, the great asura Cikṣura, the general, went in anger to fight Ambikā.</div><div class="notes"><p><b>Reading</b> The e-text reads avalākya; corrected to avalokya.</p></div></article>
+<article class="verse" id="v2" data-src="0" data-ref="1"><div class="vhead"></div><div class="sa">स देवीं शरवर्षेण
+ववर्ष समरेऽसुरः ।
+यथा मेरुगिरेः शृङ्गं
+तोयवर्षेण तोयदः ॥ २ ॥</div><div class="iast">sa devīṃ śaravarṣeṇa
+vavarṣa samare&#x27;suraḥ |
+yathā merugireḥ śṛṅgaṃ
+toyavarṣeṇa toyadaḥ || 2 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सः देवीम् शर-वर्षेण ववर्ष समरे असुरः यथा मेरु-गिरेः शृङ्गम् तोय-वर्षेण तोय-दः</div><div class="pd-i">saḥ devīm śara-varṣeṇa vavarṣa samare asuraḥ yathā meru-gireḥ śṛṅgam toya-varṣeṇa toya-daḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The asura rained on the goddess in battle with a rain of arrows, as a cloud on the peak of Mount Meru with a rain of water.</div></article>
+<article class="verse" id="v3" data-src="0" data-ref="2"><div class="vhead"></div><div class="sa">तस्य च्छित्त्वा ततो देवी
+लीलयैव शरोत्करान् ।
+जघान तुरगान्बाणै-
+र्यन्तारं चैव वाजिनाम् ॥ ३ ॥</div><div class="iast">tasya cchittvā tato devī
+līlayaiva śarotkarān |
+jaghāna turagānbāṇai-
+ryantāraṃ caiva vājinām || 3 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">तस्य छित्त्वा ततः देवी लीलया एव शर-उत्करान् जघान तुरगान् बाणैः यन्तारम् च एव वाजिनाम्</div><div class="pd-i">tasya chittvā tataḥ devī līlayā eva śara-utkarān jaghāna turagān bāṇaiḥ yantāram ca eva vājinām</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then the goddess, cutting his masses of arrows as if in play, killed his horses and their driver with arrows.</div></article>
+<article class="verse" id="v4" data-src="0" data-ref="3"><div class="vhead"></div><div class="sa">चिच्छेद च धनुः सद्यः
+ध्वजं चातिसमुच्छ्रितम् ।
+विव्याध चैव गात्रेषु
+च्छिन्नधन्वानमाशुगैः ॥ ४ ॥</div><div class="iast">ciccheda ca dhanuḥ sadyaḥ
+dhvajaṃ cātisamucchritam |
+vivyādha caiva gātreṣu
+cchinnadhanvānamāśugaiḥ || 4 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">चिच्छेद च धनुः सद्यः ध्वजम् च अति-समुच्छ्रितम् विव्याध च एव गात्रेषु छिन्न-धन्वानम् आशुगैः</div><div class="pd-i">ciccheda ca dhanuḥ sadyaḥ dhvajam ca ati-samucchritam vivyādha ca eva gātreṣu chinna-dhanvānam āśugaiḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">At once she cut his bow and his banner, raised very high, and pierced him, his bow cut, in the limbs with arrows.</div></article>
+<article class="verse" id="v5" data-src="0" data-ref="4"><div class="vhead"></div><div class="sa">स च्छिन्नधन्वा विरथः
+हताश्वो हतसारथिः ।
+अभ्यधावत तां देवीं
+खड्गचर्मधरोऽसुरः ॥ ५ ॥</div><div class="iast">sa cchinnadhanvā virathaḥ
+hatāśvo hatasārathiḥ |
+abhyadhāvata tāṃ devīṃ
+khaḍgacarmadharo&#x27;suraḥ || 5 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सः छिन्न-धन्वा विरथः हत-अश्वः हत-सारथिः अभ्यधावत ताम् देवीम् खड्ग-चर्म-धरः असुरः</div><div class="pd-i">saḥ chinna-dhanvā virathaḥ hata-aśvaḥ hata-sārathiḥ abhyadhāvata tām devīm khaḍga-carma-dharaḥ asuraḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">His bow cut, without chariot, his horses and charioteer killed, the asura ran at the goddess with sword and shield.</div></article>
+<article class="verse" id="v6" data-src="0" data-ref="5"><div class="vhead"></div><div class="sa">सिंहमाहत्य खड्गेन
+तीक्ष्णधारेण मूर्धनि ।
+आजघान भुजे सव्ये
+देवीमप्यतिवेगवान् ॥ ६ ॥</div><div class="iast">siṃhamāhatya khaḍgena
+tīkṣṇadhāreṇa mūrdhani |
+ājaghāna bhuje savye
+devīmapyativegavān || 6 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सिंहम् आहत्य खड्गेन तीक्ष्ण-धारेण मूर्धनि आजघान भुजे सव्ये देवीम् अपि अति-वेगवान्</div><div class="pd-i">siṃham āhatya khaḍgena tīkṣṇa-dhāreṇa mūrdhani ājaghāna bhuje savye devīm api ati-vegavān</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Striking the lion on the head with his sharp-edged sword, the very swift asura struck the goddess too on her left arm.</div></article>
+<article class="verse" id="v7" data-src="0" data-ref="6"><div class="vhead"></div><div class="sa">तस्याः खड्गो भुजं प्राप्य
+पफाल नृपनन्दन ।
+ततो जग्राह शूलं स
+कोपादरुणलोचनः ॥ ७ ॥</div><div class="iast">tasyāḥ khaḍgo bhujaṃ prāpya
+paphāla nṛpanandana |
+tato jagrāha śūlaṃ sa
+kopādaruṇalocanaḥ || 7 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">तस्याः खड्गः भुजम् प्राप्य पफाल नृप-नन्दन ततः जग्राह शूलम् सः कोपात् अरुण-लोचनः</div><div class="pd-i">tasyāḥ khaḍgaḥ bhujam prāpya paphāla nṛpa-nandana tataḥ jagrāha śūlam saḥ kopāt aruṇa-locanaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The sword, reaching her arm, burst to pieces, O prince. Then, his eyes reddened with anger, he seized a spear.</div></article>
+<article class="verse" id="v8" data-src="0" data-ref="7"><div class="vhead"></div><div class="sa">चिक्षेप च ततस्तत्तु
+भद्रकाल्यां महासुरः ।
+जाज्वल्यमानं तेजोभी
+रविबिम्बमिवाम्बरात् ॥ ८ ॥</div><div class="iast">cikṣepa ca tatastattu
+bhadrakālyāṃ mahāsuraḥ |
+jājvalyamānaṃ tejobhī
+ravibimbamivāmbarāt || 8 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">चिक्षेप च ततः तत् तु भद्रकाल्याम् महा-असुरः जाज्वल्यमानम् तेजोभिः रवि-बिम्बम् इव अम्बरात्</div><div class="pd-i">cikṣepa ca tataḥ tat tu bhadrakālyām mahā-asuraḥ jājvalyamānam tejobhiḥ ravi-bimbam iva ambarāt</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">And the great asura hurled it at Bhadrakālī, blazing with splendour like the disc of the sun from the sky.</div></article>
+<article class="verse" id="v9" data-src="0" data-ref="8"><div class="vhead"></div><div class="sa">दृष्ट्वा तदापतच्छूलं
+देवी शूलममुञ्चत ।
+तच्छूलं शतधा तेन
+नीतं स च महासुरः ॥ ९ ॥</div><div class="iast">dṛṣṭvā tadāpatacchūlaṃ
+devī śūlamamuñcata |
+tacchūlaṃ śatadhā tena
+nītaṃ sa ca mahāsuraḥ || 9 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">दृष्ट्वा तत् आपतत् शूलम् देवी शूलम् अमुञ्चत तत् शूलम् शतधा तेन नीतम् सः च महा-असुरः</div><div class="pd-i">dṛṣṭvā tat āpatat śūlam devī śūlam amuñcata tat śūlam śatadhā tena nītam saḥ ca mahā-asuraḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Seeing that spear coming down, the goddess let fly a spear; by it that spear was broken into a hundred pieces, and the great asura too.</div></article>
+<article class="verse" id="v10" data-src="0" data-ref="9"><div class="vhead"></div><div class="sa">हते तस्मिन्महावीर्ये
+महिषस्य चमूपतौ ।
+आजगाम गजारूढ-
+श्चामरस्त्रिदशार्दनः ॥ १० ॥</div><div class="iast">hate tasminmahāvīrye
+mahiṣasya camūpatau |
+ājagāma gajārūḍha-
+ścāmarastridaśārdanaḥ || 10 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">हते तस्मिन् महा-वीर्ये महिषस्य चमू-पतौ आजगाम गज-आरूढः चामरः त्रिदश-अर्दनः</div><div class="pd-i">hate tasmin mahā-vīrye mahiṣasya camū-patau ājagāma gaja-ārūḍhaḥ cāmaraḥ tridaśa-ardanaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">When Mahiṣa&#x27;s general of great valour was slain, Cāmara, tormentor of the gods, came mounted on an elephant.</div></article>
+<article class="verse" id="v11" data-src="0" data-ref="10"><div class="vhead"></div><div class="sa">सोऽपि शक्तिं मुमोचाथ
+देव्यास्तामम्बिका द्रुतम् ।
+हुङ्काराभिहतां भूमौ
+पातयामास निष्प्रभाम् ॥ ११ ॥</div><div class="iast">so&#x27;pi śaktiṃ mumocātha
+devyāstāmambikā drutam |
+huṅkārābhihatāṃ bhūmau
+pātayāmāsa niṣprabhām || 11 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सः अपि शक्तिम् मुमोच अथ देव्याः ताम् अम्बिका द्रुतम् हुङ्कार-अभिहताम् भूमौ पातयामास निष्प्रभाम्</div><div class="pd-i">saḥ api śaktim mumoca atha devyāḥ tām ambikā drutam huṅkāra-abhihatām bhūmau pātayāmāsa niṣprabhām</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">He too let fly a spear at the goddess; Ambikā quickly struck it with her cry ‘huṃ’ and brought it down to the ground, lustreless.</div></article>
+<article class="verse" id="v12" data-src="0" data-ref="11"><div class="vhead"></div><div class="sa">भग्नां शक्तिं निपतितां
+दृष्ट्वा क्रोधसमन्वितः ।
+चिक्षेप चामरः शूलं
+बाणैस्तदपि साच्छिनत् ॥ १२ ॥</div><div class="iast">bhagnāṃ śaktiṃ nipatitāṃ
+dṛṣṭvā krodhasamanvitaḥ |
+cikṣepa cāmaraḥ śūlaṃ
+bāṇaistadapi sācchinat || 12 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">भग्नाम् शक्तिम् निपतिताम् दृष्ट्वा क्रोध-समन्वितः चिक्षेप चामरः शूलम् बाणैः तत् अपि सा अच्छिनत्</div><div class="pd-i">bhagnām śaktim nipatitām dṛṣṭvā krodha-samanvitaḥ cikṣepa cāmaraḥ śūlam bāṇaiḥ tat api sā acchinat</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Seeing his spear broken and fallen, Cāmara, filled with anger, hurled a spear; that too she cut with arrows.</div></article>
+<article class="verse" id="v13" data-src="0" data-ref="12"><div class="vhead"></div><div class="sa">ततः सिंहः समुत्पत्य
+गजकुम्भान्तरे स्थितः ।
+बाहुयुद्धेन युयुधे
+तेनोच्चैस्त्रिदशारिणा ॥ १३ ॥</div><div class="iast">tataḥ siṃhaḥ samutpatya
+gajakumbhāntare sthitaḥ |
+bāhuyuddhena yuyudhe
+tenoccaistridaśāriṇā || 13 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः सिंहः समुत्पत्य गज-कुम्भ-अन्तरे स्थितः बाहु-युद्धेन युयुधे तेन उच्चैः त्रिदश-अरिणा</div><div class="pd-i">tataḥ siṃhaḥ samutpatya gaja-kumbha-antare sthitaḥ bāhu-yuddhena yuyudhe tena uccaiḥ tridaśa-ariṇā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then the lion leapt up and, standing between the elephant&#x27;s temples, fought fiercely hand to hand with that foe of the gods.</div></article>
+<article class="verse" id="v14" data-src="0" data-ref="13"><div class="vhead"></div><div class="sa">युध्यमानौ ततस्तौ तु
+तस्मान्नागान्महीं गतौ ।
+युयुधातेऽतिसंरब्धौ
+प्रहारैरतिदारुणैः ॥ १४ ॥</div><div class="iast">yudhyamānau tatastau tu
+tasmānnāgānmahīṃ gatau |
+yuyudhāte&#x27;tisaṃrabdhau
+prahārairatidāruṇaiḥ || 14 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">युध्यमानौ ततः तौ तु तस्मात् नागात् महीम् गतौ युयुधाते अति-संरब्धौ प्रहारैः अति-दारुणैः</div><div class="pd-i">yudhyamānau tataḥ tau tu tasmāt nāgāt mahīm gatau yuyudhāte ati-saṃrabdhau prahāraiḥ ati-dāruṇaiḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Fighting, the two came down from the elephant to the ground and fought in great fury with very fierce blows.</div><div class="notes"><p><b>Reading</b> The e-text reads yudhāyamāno; corrected to yudhyamānau.</p></div></article>
+<article class="verse" id="v15" data-src="0" data-ref="14"><div class="vhead"></div><div class="sa">ततो वेगात्खमुत्पत्य
+निपत्य च मृगारिणा ।
+करप्रहारेण शिर-
+श्चामरस्य पृथक्कृतम् ॥ १५ ॥</div><div class="iast">tato vegātkhamutpatya
+nipatya ca mṛgāriṇā |
+karaprahāreṇa śira-
+ścāmarasya pṛthakkṛtam || 15 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः वेगात् खम् उत्पत्य निपत्य च मृग-अरिणा कर-प्रहारेण शिरः चामरस्य पृथक्-कृतम्</div><div class="pd-i">tataḥ vegāt kham utpatya nipatya ca mṛga-ariṇā kara-prahāreṇa śiraḥ cāmarasya pṛthak-kṛtam</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then the lion, leaping swiftly into the air and coming down, struck off Cāmara&#x27;s head with a blow of his paw.</div></article>
+<article class="verse" id="v16" data-src="0" data-ref="15"><div class="vhead"></div><div class="sa">उदग्रश्च रणे देव्या
+शिलावृक्षादिभिर्हतः ।
+दन्तमुष्टितलैश्चैव
+करालश्च निपातितः ॥ १६ ॥</div><div class="iast">udagraśca raṇe devyā
+śilāvṛkṣādibhirhataḥ |
+dantamuṣṭitalaiścaiva
+karālaśca nipātitaḥ || 16 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">उदग्रः च रणे देव्या शिला-वृक्ष-आदिभिः हतः दन्त-मुष्टि-तलैः च एव करालः च निपातितः</div><div class="pd-i">udagraḥ ca raṇe devyā śilā-vṛkṣa-ādibhiḥ hataḥ danta-muṣṭi-talaiḥ ca eva karālaḥ ca nipātitaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Udagra was slain in battle by the goddess with rocks, trees and the like; and Karāla was felled with teeth, fists and palms.</div></article>
+<article class="verse" id="v17" data-src="0" data-ref="16"><div class="vhead"></div><div class="sa">देवी क्रुद्धा गदापातै-
+श्चूर्णयामास चोद्धतम् ।
+बाष्कलं भिन्दिपालेन
+बाणैस्ताम्रं तथान्धकम् ॥ १७ ॥</div><div class="iast">devī kruddhā gadāpātai-
+ścūrṇayāmāsa coddhatam |
+bāṣkalaṃ bhindipālena
+bāṇaistāmraṃ tathāndhakam || 17 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">देवी क्रुद्धा गदा-पातैः चूर्णयामास च उद्धतम् बाष्कलम् भिन्दिपालेन बाणैः ताम्रम् तथा अन्धकम्</div><div class="pd-i">devī kruddhā gadā-pātaiḥ cūrṇayāmāsa ca uddhatam bāṣkalam bhindipālena bāṇaiḥ tāmram tathā andhakam</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The enraged goddess crushed Uddhata with blows of the mace, Bāṣkala with the javelin, Tāmra and Andhaka with arrows.</div><div class="notes"><p><b>Reading</b> The e-text reads vāṣkalaṃ; corrected to bāṣkalaṃ.</p></div></article>
+<article class="verse" id="v18" data-src="0" data-ref="17"><div class="vhead"></div><div class="sa">उग्रास्यमुग्रवीर्यञ्च
+तथैव च महाहनुम् ।
+त्रिनेत्रा च त्रिशूलेन
+जघान परमेश्वरी ॥ १८ ॥</div><div class="iast">ugrāsyamugravīryañca
+tathaiva ca mahāhanum |
+trinetrā ca triśūlena
+jaghāna parameśvarī || 18 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">उग्र-आस्यम् उग्र-वीर्यम् च तथा एव च महा-हनुम् त्रि-नेत्रा च त्रिशूलेन जघान परम-ईश्वरी</div><div class="pd-i">ugra-āsyam ugra-vīryam ca tathā eva ca mahā-hanum tri-netrā ca triśūlena jaghāna parama-īśvarī</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">And the three-eyed supreme sovereign slew Ugrāsya, Ugravīrya and likewise Mahāhanu with the trident.</div></article>
+<article class="verse" id="v19" data-src="0" data-ref="18"><div class="vhead"></div><div class="sa">बिडालस्यासिना कायात्
+पातयामास वै शिरः ।
+दुर्धरं दुर्मुखं चोभौ
+शरैर्निन्ये यमक्षयम् ।
+कालं च कालदण्डेन
+कालरात्रिरपातयत् ॥ १९ ॥</div><div class="iast">biḍālasyāsinā kāyāt
+pātayāmāsa vai śiraḥ |
+durdharaṃ durmukhaṃ cobhau
+śarairninye yamakṣayam |
+kālaṃ ca kāladaṇḍena
+kālarātrirapātayat || 19 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">बिडालस्य असिना कायात् पातयामास वै शिरः दुर्धरम् दुर्मुखम् च उभौ शरैः निन्ये यम-क्षयम् कालम् च काल-दण्डेन काल-रात्रिः अपातयत्</div><div class="pd-i">biḍālasya asinā kāyāt pātayāmāsa vai śiraḥ durdharam durmukham ca ubhau śaraiḥ ninye yama-kṣayam kālam ca kāla-daṇḍena kāla-rātriḥ apātayat</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">With the sword she struck off Biḍāla&#x27;s head from his body; both Durdhara and Durmukha she sent with arrows to the abode of Yama; and as Kālarātri she felled Kāla with the staff of death.</div><div class="notes"><p><b>Note</b> Six pādas in the e-text.</p></div></article>
+<article class="verse" id="v20" data-src="0" data-ref="19"><div class="vhead"></div><div class="sa">उग्रदर्शनमत्युग्रैः
+खड्गपातैरताडयत् ।
+असिनैवासिलोमान-
+मच्छिदत्सा रणोत्सवे ।
+गणैः सिंहेन देव्या च
+जयक्ष्वेडाकृतोत्सवैः ॥ २० ॥</div><div class="iast">ugradarśanamatyugraiḥ
+khaḍgapātairatāḍayat |
+asinaivāsilomāna-
+macchidatsā raṇotsave |
+gaṇaiḥ siṃhena devyā ca
+jayakṣveḍākṛtotsavaiḥ || 20 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">उग्र-दर्शनम् अति-उग्रैः खड्ग-पातैः अताडयत् असिना एव असिलोमानम् अच्छिदत् सा रण-उत्सवे गणैः सिंहेन देव्या च जय-क्ष्वेडा-कृत-उत्सवैः</div><div class="pd-i">ugra-darśanam ati-ugraiḥ khaḍga-pātaiḥ atāḍayat asinā eva asilomānam acchidat sā raṇa-utsave gaṇaiḥ siṃhena devyā ca jaya-kṣveḍā-kṛta-utsavaiḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">She struck Ugradarśana with very fierce sword strokes and cut down Asiloman with the sword in that festival of battle, (fought) by the troops, the lion and the goddess, who made festival with cries of victory.</div><div class="notes"><p><b>Reading</b> The e-text reads agradarśanam; corrected to ugradarśanam.</p><p><b>Note</b> Six pādas in the e-text.</p></div></article>
+<article class="verse" id="v21" data-src="0" data-ref="20"><div class="vhead"></div><div class="sa">एवं संक्षीयमाणे तु
+स्वसैन्ये महिषासुरः ।
+माहिषेण स्वरूपेण
+त्रासयामास तान्गणान् ॥ २१ ॥</div><div class="iast">evaṃ saṃkṣīyamāṇe tu
+svasainye mahiṣāsuraḥ |
+māhiṣeṇa svarūpeṇa
+trāsayāmāsa tāngaṇān || 21 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">एवम् संक्षीयमाणे तु स्व-सैन्ये महिष-असुरः माहिषेण स्व-रूपेण त्रासयामास तान् गणान्</div><div class="pd-i">evam saṃkṣīyamāṇe tu sva-sainye mahiṣa-asuraḥ māhiṣeṇa sva-rūpeṇa trāsayāmāsa tān gaṇān</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">As his own army was thus being destroyed, the asura Mahiṣa terrified those troops in his own form, a buffalo&#x27;s.</div></article>
+<article class="verse" id="v22" data-src="0" data-ref="21"><div class="vhead"></div><div class="sa">कांश्चित्तुण्डप्रहारेण
+खुरक्षेपैस्तथापरान् ।
+लाङ्गूलताडितांश्चान्यान्
+शृङ्गाभ्याञ्च विदारितान् ॥ २२ ॥</div><div class="iast">kāṃścittuṇḍaprahāreṇa
+khurakṣepaistathāparān |
+lāṅgūlatāḍitāṃścānyān
+śṛṅgābhyāñca vidāritān || 22 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">कांश्चित् तुण्ड-प्रहारेण खुर-क्षेपैः तथा अपरान् लाङ्गूल-ताडितान् च अन्यान् शृङ्गाभ्याम् च विदारितान्</div><div class="pd-i">kāṃścit tuṇḍa-prahāreṇa khura-kṣepaiḥ tathā aparān lāṅgūla-tāḍitān ca anyān śṛṅgābhyām ca vidāritān</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Some with blows of his muzzle, others with kicks of his hooves; others lashed by his tail, and others gored with his horns,</div><div class="notes"><p><b>Reading</b> The e-text reads tuṇḍaprihāreṇa; corrected to tuṇḍaprahāreṇa.</p></div></article>
+<article class="verse" id="v23" data-src="0" data-ref="22"><div class="vhead"></div><div class="sa">वेगेन कांश्चिदपरान्
+नादेन भ्रमणेन च ।
+निश्वासपवनेनान्यान्
+पातयामास भूतले ॥ २३ ॥</div><div class="iast">vegena kāṃścidaparān
+nādena bhramaṇena ca |
+niśvāsapavanenānyān
+pātayāmāsa bhūtale || 23 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">वेगेन कांश्चित् अपरान् नादेन भ्रमणेन च निश्वास-पवनेन अन्यान् पातयामास भू-तले</div><div class="pd-i">vegena kāṃścit aparān nādena bhramaṇena ca niśvāsa-pavanena anyān pātayāmāsa bhū-tale</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">some with his speed, others with his bellow and his whirling, others with the blast of his breath, he felled to the ground.</div></article>
+<article class="verse" id="v24" data-src="0" data-ref="23"><div class="vhead"></div><div class="sa">निपात्य प्रमथानीक-
+मभ्यधावत सोऽसुरः ।
+सिंहं हन्तुं महादेव्याः
+कोपं चक्रे ततोऽम्बिका ॥ २४ ॥</div><div class="iast">nipātya pramathānīka-
+mabhyadhāvata so&#x27;suraḥ |
+siṃhaṃ hantuṃ mahādevyāḥ
+kopaṃ cakre tato&#x27;mbikā || 24 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">निपात्य प्रमथ-अनीकम् अभ्यधावत सः असुरः सिंहम् हन्तुम् महा-देव्याः कोपम् चक्रे ततः अम्बिका</div><div class="pd-i">nipātya pramatha-anīkam abhyadhāvata saḥ asuraḥ siṃham hantum mahā-devyāḥ kopam cakre tataḥ ambikā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Felling the host of her attendants, that asura rushed to kill the great goddess&#x27;s lion. Then Ambikā grew angry.</div></article>
+<article class="verse" id="v25" data-src="0" data-ref="24"><div class="vhead"></div><div class="sa">सोऽपि कोपान्महावीर्यः
+खुरक्षुण्णमहीतलः ।
+शृङ्गाभ्यां पर्वतानुच्चै-
+श्चिक्षेप च ननाद च ॥ २५ ॥</div><div class="iast">so&#x27;pi kopānmahāvīryaḥ
+khurakṣuṇṇamahītalaḥ |
+śṛṅgābhyāṃ parvatānuccai-
+ścikṣepa ca nanāda ca || 25 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सः अपि कोपात् महा-वीर्यः खुर-क्षुण्ण-मही-तलः शृङ्गाभ्याम् पर्वतान् उच्चैः चिक्षेप च ननाद च</div><div class="pd-i">saḥ api kopāt mahā-vīryaḥ khura-kṣuṇṇa-mahī-talaḥ śṛṅgābhyām parvatān uccaiḥ cikṣepa ca nanāda ca</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">He too, of great valour, pounding the ground with his hooves in anger, tossed mountains high with his horns and bellowed.</div></article>
+<article class="verse" id="v26" data-src="0" data-ref="25"><div class="vhead"></div><div class="sa">वेगभ्रमणविक्षुण्णा
+मही तस्य व्यशीर्यत ।
+लाङ्गूलेनाहतश्चाब्धिः
+प्लावयामास सर्वतः ॥ २६ ॥</div><div class="iast">vegabhramaṇavikṣuṇṇā
+mahī tasya vyaśīryata |
+lāṅgūlenāhataścābdhiḥ
+plāvayāmāsa sarvataḥ || 26 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">वेग-भ्रमण-विक्षुण्णा मही तस्य व्यशीर्यत लाङ्गूलेन आहतः च अब्धिः प्लावयामास सर्वतः</div><div class="pd-i">vega-bhramaṇa-vikṣuṇṇā mahī tasya vyaśīryata lāṅgūlena āhataḥ ca abdhiḥ plāvayāmāsa sarvataḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Trampled by his swift whirling, the earth split apart; and the ocean, lashed by his tail, flooded everywhere.</div></article>
+<article class="verse" id="v27" data-src="0" data-ref="26"><div class="vhead"></div><div class="sa">धुतशृङ्गविभिन्नाश्च
+खण्डं खण्डं ययुर्घना ।
+श्वासानिलास्ताः शतशः
+निपेतुर्नभसोऽचलाः ॥ २७ ॥</div><div class="iast">dhutaśṛṅgavibhinnāśca
+khaṇḍaṃ khaṇḍaṃ yayurghanā |
+śvāsānilāstāḥ śataśaḥ
+nipeturnabhaso&#x27;calāḥ || 27 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">धुत-शृङ्ग-विभिन्नाः च खण्डम् खण्डम् ययुः घनाः श्वास-अनिल-अस्ताः शतशः निपेतुः नभसः अचलाः</div><div class="pd-i">dhuta-śṛṅga-vibhinnāḥ ca khaṇḍam khaṇḍam yayuḥ ghanāḥ śvāsa-anila-astāḥ śataśaḥ nipetuḥ nabhasaḥ acalāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Rent by his tossing horns, the clouds went to pieces; thrown by the wind of his breath, mountains fell by hundreds from the sky.</div></article>
+<article class="verse" id="v28" data-src="0" data-ref="27"><div class="vhead"></div><div class="sa">इति क्रोधसमाध्मात-
+मापतन्तं महासुरम् ।
+दृष्ट्वा सा चण्डिका कोपं
+तद्वधाय तदाकरोत् ॥ २८ ॥</div><div class="iast">iti krodhasamādhmāta-
+māpatantaṃ mahāsuram |
+dṛṣṭvā sā caṇḍikā kopaṃ
+tadvadhāya tadākarot || 28 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">इति क्रोध-समाध्मातम् आपतन्तम् महा-असुरम् दृष्ट्वा सा चण्डिका कोपम् तत्-वधाय तदा अकरोत्</div><div class="pd-i">iti krodha-samādhmātam āpatantam mahā-asuram dṛṣṭvā sā caṇḍikā kopam tat-vadhāya tadā akarot</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Seeing the great asura thus rushing on, swollen with rage, Caṇḍikā then grew angry, to slay him.</div><div class="notes"><p><b>Reading</b> The e-text reads āpatāntaṃ; corrected to āpatantaṃ.</p></div></article>
+<article class="verse" id="v29" data-src="0" data-ref="28"><div class="vhead"></div><div class="sa">सा क्षिप्त्वा तस्य वै पाशं
+तं बबन्ध महासुरम् ।
+तत्याज माहिषं रूपं
+सोऽपि बद्धो महामृधे ॥ २९ ॥</div><div class="iast">sā kṣiptvā tasya vai pāśaṃ
+taṃ babandha mahāsuram |
+tatyāja māhiṣaṃ rūpaṃ
+so&#x27;pi baddho mahāmṛdhe || 29 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सा क्षिप्त्वा तस्य वै पाशम् तम् बबन्ध महा-असुरम् तत्याज माहिषम् रूपम् सः अपि बद्धः महा-मृधे</div><div class="pd-i">sā kṣiptvā tasya vai pāśam tam babandha mahā-asuram tatyāja māhiṣam rūpam saḥ api baddhaḥ mahā-mṛdhe</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Throwing the noose at him, she bound the great asura; and he, bound in the great battle, gave up his buffalo form.</div></article>
+<article class="verse" id="v30" data-src="0" data-ref="29"><div class="vhead"></div><div class="sa">ततः सिंहोऽभवत्सद्यः
+यावत्तस्याम्बिका शिरः ।
+छिनत्ति तावत्पुरुषः
+खड्गपाणिरदृश्यत ॥ ३० ॥</div><div class="iast">tataḥ siṃho&#x27;bhavatsadyaḥ
+yāvattasyāmbikā śiraḥ |
+chinatti tāvatpuruṣaḥ
+khaḍgapāṇiradṛśyata || 30 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः सिंहः अभवत् सद्यः यावत् तस्य अम्बिका शिरः छिनत्ति तावत् पुरुषः खड्ग-पाणिः अदृश्यत</div><div class="pd-i">tataḥ siṃhaḥ abhavat sadyaḥ yāvat tasya ambikā śiraḥ chinatti tāvat puruṣaḥ khaḍga-pāṇiḥ adṛśyata</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then at once he became a lion; while Ambikā was cutting off his head, a man was seen, sword in hand.</div></article>
+<article class="verse" id="v31" data-src="0" data-ref="30"><div class="vhead"></div><div class="sa">तत एवाशु पुरुषं
+देवी चिच्छेद सायकैः ।
+तं खड्गचर्मणा सार्धं
+ततः सोऽभून्महागजः ॥ ३१ ॥</div><div class="iast">tata evāśu puruṣaṃ
+devī ciccheda sāyakaiḥ |
+taṃ khaḍgacarmaṇā sārdhaṃ
+tataḥ so&#x27;bhūnmahāgajaḥ || 31 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः एव आशु पुरुषम् देवी चिच्छेद सायकैः तम् खड्ग-चर्मणा सार्धम् ततः सः अभूत् महा-गजः</div><div class="pd-i">tataḥ eva āśu puruṣam devī ciccheda sāyakaiḥ tam khaḍga-carmaṇā sārdham tataḥ saḥ abhūt mahā-gajaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then at once the goddess quickly cut down the man with arrows, together with his sword and shield; then he became a great elephant.</div></article>
+<article class="verse" id="v32" data-src="0" data-ref="31"><div class="vhead"></div><div class="sa">करेण च महासिंहं
+तं चकर्ष जगर्ज च ।
+कर्षतस्तु करं देवी
+खड्गेन निरकृन्तत ॥ ३२ ॥</div><div class="iast">kareṇa ca mahāsiṃhaṃ
+taṃ cakarṣa jagarja ca |
+karṣatastu karaṃ devī
+khaḍgena nirakṛntata || 32 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">करेण च महा-सिंहम् तम् चकर्ष जगर्ज च कर्षतः तु करम् देवी खड्गेन निरकृन्तत</div><div class="pd-i">kareṇa ca mahā-siṃham tam cakarṣa jagarja ca karṣataḥ tu karam devī khaḍgena nirakṛntata</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">He dragged the great lion with his trunk and roared; but as he dragged, the goddess cut off his trunk with the sword.</div></article>
+<article class="verse" id="v33" data-src="0" data-ref="32"><div class="vhead"></div><div class="sa">ततो महासुरो भूयः
+माहिषं वपुरास्थितः ।
+तथैव क्षोभयामास
+त्रैलोक्यं सचराचरम् ॥ ३३ ॥</div><div class="iast">tato mahāsuro bhūyaḥ
+māhiṣaṃ vapurāsthitaḥ |
+tathaiva kṣobhayāmāsa
+trailokyaṃ sacarācaram || 33 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः महा-असुरः भूयः माहिषम् वपुः आस्थितः तथा एव क्षोभयामास त्रैलोक्यम् स-चर-अचरम्</div><div class="pd-i">tataḥ mahā-asuraḥ bhūyaḥ māhiṣam vapuḥ āsthitaḥ tathā eva kṣobhayāmāsa trailokyam sa-cara-acaram</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then the great asura, taking on his buffalo body again, shook the three worlds as before, with all that moves and does not move.</div></article>
+<article class="verse" id="v34" data-src="0" data-ref="33"><div class="vhead"></div><div class="sa">ततः क्रुद्धा जगन्माता
+चण्डिका पानमुत्तमम् ।
+पपौ पुनः पुनश्चैव
+जहासारुणलोचना ॥ ३४ ॥</div><div class="iast">tataḥ kruddhā jaganmātā
+caṇḍikā pānamuttamam |
+papau punaḥ punaścaiva
+jahāsāruṇalocanā || 34 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः क्रुद्धा जगत्-माता चण्डिका पानम् उत्तमम् पपौ पुनः पुनः च एव जहास अरुण-लोचना</div><div class="pd-i">tataḥ kruddhā jagat-mātā caṇḍikā pānam uttamam papau punaḥ punaḥ ca eva jahāsa aruṇa-locanā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then Caṇḍikā, mother of the world, enraged, drank an excellent drink again and again, and laughed, her eyes reddened.</div></article>
+<article class="verse" id="v35" data-src="0" data-ref="34"><div class="vhead"></div><div class="sa">ननर्द चासुरः सोऽपि
+बलवीर्यमदोद्धतः ।
+विषाणाभ्याञ्च चिक्षेप
+चण्डिकां प्रति भूधरान् ॥ ३५ ॥</div><div class="iast">nanarda cāsuraḥ so&#x27;pi
+balavīryamadoddhataḥ |
+viṣāṇābhyāñca cikṣepa
+caṇḍikāṃ prati bhūdharān || 35 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ननर्द च असुरः सः अपि बल-वीर्य-मद-उद्धतः विषाणाभ्याम् च चिक्षेप चण्डिकाम् प्रति भूधरान्</div><div class="pd-i">nanarda ca asuraḥ saḥ api bala-vīrya-mada-uddhataḥ viṣāṇābhyām ca cikṣepa caṇḍikām prati bhūdharān</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">And the asura too roared, drunk with pride in his strength and valour, and hurled mountains at Caṇḍikā with his horns.</div><div class="notes"><p><b>Reading</b> The e-text reads viṣāṇābyāñ; corrected to viṣāṇābhyāñ.</p></div></article>
+<article class="verse" id="v36" data-src="0" data-ref="35"><div class="vhead"></div><div class="sa">सा च तान्प्रहितांस्तेन
+चूर्णयन्ती शरोत्करैः ।
+उवाच तं मदोद्धूत-
+मुखरागाकुलाक्षरम् ॥ ३६ ॥</div><div class="iast">sā ca tānprahitāṃstena
+cūrṇayantī śarotkaraiḥ |
+uvāca taṃ madoddhūta-
+mukharāgākulākṣaram || 36 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सा च तान् प्रहितान् तेन चूर्णयन्ती शर-उत्करैः उवाच तम् मद-उद्धूत-मुख-राग-आकुल-अक्षरम्</div><div class="pd-i">sā ca tān prahitān tena cūrṇayantī śara-utkaraiḥ uvāca tam mada-uddhūta-mukha-rāga-ākula-akṣaram</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">And crushing with masses of arrows those he hurled, she spoke to him, her face flushed with the drink and her words faltering:</div><div class="notes"><p><b>Note</b> The compound is taken adverbially, of the goddess&#x27;s speech.</p></div></article>
+<article class="verse" id="v37" data-src="0" data-ref="36"><div class="vhead"></div><div class="sa">देव्युवाच
+गर्ज गर्ज क्षणं मूढ
+मधु यावत्पिबाम्यहम् ।
+मया त्वयि हतेऽत्रैव
+गर्जिष्यन्त्याशु देवताः ॥ ३७ ॥</div><div class="iast">devyuvāca
+garja garja kṣaṇaṃ mūḍha
+madhu yāvatpibāmyaham |
+mayā tvayi hate&#x27;traiva
+garjiṣyantyāśu devatāḥ || 37 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">देवी उवाच गर्ज गर्ज क्षणम् मूढ मधु यावत् पिबामि अहम् मया त्वयि हते अत्र एव गर्जिष्यन्ति आशु देवताः</div><div class="pd-i">devī uvāca garja garja kṣaṇam mūḍha madhu yāvat pibāmi aham mayā tvayi hate atra eva garjiṣyanti āśu devatāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The goddess said: Roar, roar for a moment, fool, while I drink the honey; when you are slain by me right here, the gods will soon roar.</div></article>
+<article class="verse" id="v38" data-src="0" data-ref="37"><div class="vhead"></div><div class="sa">ऋषिरुवाच
+एवमुक्त्वा समुत्पत्य
+सारूढा तं महासुरम् ।
+पादेनाक्रम्य कण्ठे च
+शूलेनैनमताडयत् ॥ ३८ ॥</div><div class="iast">ṛṣiruvāca
+evamuktvā samutpatya
+sārūḍhā taṃ mahāsuram |
+pādenākramya kaṇṭhe ca
+śūlenainamatāḍayat || 38 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ऋषिः उवाच एवम् उक्त्वा समुत्पत्य सा आरूढा तम् महा-असुरम् पादेन आक्रम्य कण्ठे च शूलेन एनम् अताडयत्</div><div class="pd-i">ṛṣiḥ uvāca evam uktvā samutpatya sā ārūḍhā tam mahā-asuram pādena ākramya kaṇṭhe ca śūlena enam atāḍayat</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The seer said: So speaking, she leapt up, mounted that great asura, pressed him on the neck with her foot and struck him with the spear.</div></article>
+<article class="verse" id="v39" data-src="0" data-ref="38"><div class="vhead"></div><div class="sa">ततः सोऽपि पदाक्रान्त-
+स्तया निजमुखात्ततः ।
+अर्धनिष्क्रान्त एवासीत्
+देव्या वीर्येण संवृतः ॥ ३९ ॥</div><div class="iast">tataḥ so&#x27;pi padākrānta-
+stayā nijamukhāttataḥ |
+ardhaniṣkrānta evāsīt
+devyā vīryeṇa saṃvṛtaḥ || 39 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः सः अपि पद-आक्रान्तः तया निज-मुखात् ततः अर्ध-निष्क्रान्तः एव आसीत् देव्याः वीर्येण संवृतः</div><div class="pd-i">tataḥ saḥ api pada-ākrāntaḥ tayā nija-mukhāt tataḥ ardha-niṣkrāntaḥ eva āsīt devyāḥ vīryeṇa saṃvṛtaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then he, trodden underfoot by her, had only half come out of his own mouth, held fast by the goddess&#x27;s might.</div></article>
+<article class="verse" id="v40" data-src="0" data-ref="39"><div class="vhead"></div><div class="sa">अर्धनिष्क्रान्त एवासौ
+युध्यमानो महासुरः ।
+तया महासिना देव्या
+शिरश्छित्त्वा निपातितः ॥ ४० ॥</div><div class="iast">ardhaniṣkrānta evāsau
+yudhyamāno mahāsuraḥ |
+tayā mahāsinā devyā
+śiraśchittvā nipātitaḥ || 40 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">अर्ध-निष्क्रान्तः एव असौ युध्यमानः महा-असुरः तया महा-असिना देव्या शिरः छित्त्वा निपातितः</div><div class="pd-i">ardha-niṣkrāntaḥ eva asau yudhyamānaḥ mahā-asuraḥ tayā mahā-asinā devyā śiraḥ chittvā nipātitaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Half come out and still fighting, the great asura was felled by the goddess, who cut off his head with a great sword.</div></article>
+<article class="verse" id="v41" data-src="0" data-ref="40"><div class="vhead"></div><div class="sa">एवं स महिषो नाम
+ससैन्यः ससुहृद्गणः ।
+त्रैलोक्यं मोहयित्वा तु
+तया देव्या विनाशितः ॥ ४१ ॥</div><div class="iast">evaṃ sa mahiṣo nāma
+sasainyaḥ sasuhṛdgaṇaḥ |
+trailokyaṃ mohayitvā tu
+tayā devyā vināśitaḥ || 41 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">एवम् सः महिषः नाम स-सैन्यः स-सुहृत्-गणः त्रैलोक्यम् मोहयित्वा तु तया देव्या विनाशितः</div><div class="pd-i">evam saḥ mahiṣaḥ nāma sa-sainyaḥ sa-suhṛt-gaṇaḥ trailokyam mohayitvā tu tayā devyā vināśitaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Thus he named Mahiṣa, with his army and his band of friends, who had deluded the three worlds, was destroyed by that goddess.</div></article>
+<article class="verse" id="v42" data-src="0" data-ref="41"><div class="vhead"></div><div class="sa">त्रैलोक्यस्थैस्तदा भूतै-
+र्महिषे विनिपातिते ।
+जयेत्युक्तं ततः सर्वैः
+सदेवासुरमानवैः ॥ ४२ ॥</div><div class="iast">trailokyasthaistadā bhūtai-
+rmahiṣe vinipātite |
+jayetyuktaṃ tataḥ sarvaiḥ
+sadevāsuramānavaiḥ || 42 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">त्रैलोक्य-स्थैः तदा भूतैः महिषे विनिपातिते जय इति उक्तम् ततः सर्वैः स-देव-असुर-मानवैः</div><div class="pd-i">trailokya-sthaiḥ tadā bhūtaiḥ mahiṣe vinipātite jaya iti uktam tataḥ sarvaiḥ sa-deva-asura-mānavaiḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">When Mahiṣa was felled, all beings dwelling in the three worlds, gods, asuras and men, then cried ‘Victory!’</div></article>
+<article class="verse" id="v43" data-src="0" data-ref="42"><div class="vhead"></div><div class="sa">ततो हाहाकृतं सर्वं
+दैत्यसैन्यं ननाश तत् ।
+प्रहर्षञ्च परं जग्मुः
+सकला देवतागणाः ॥ ४३ ॥</div><div class="iast">tato hāhākṛtaṃ sarvaṃ
+daityasainyaṃ nanāśa tat |
+praharṣañca paraṃ jagmuḥ
+sakalā devatāgaṇāḥ || 43 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ततः हाहा-कृतम् सर्वम् दैत्य-सैन्यम् ननाश तत् प्रहर्षम् च परम् जग्मुः सकलाः देवता-गणाः</div><div class="pd-i">tataḥ hāhā-kṛtam sarvam daitya-sainyam nanāśa tat praharṣam ca param jagmuḥ sakalāḥ devatā-gaṇāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then all that daitya army, crying ‘alas’, perished; and all the hosts of gods reached supreme delight.</div></article>
+<article class="verse" id="v44" data-src="0" data-ref="43"><div class="vhead"></div><div class="sa">तुष्टुवुस्तां सुरा देवीं
+सह दिव्यैर्महर्षिभिः ।
+जगुर्गन्धर्वपतयः
+ननृतुश्चाप्सरोगणाः ॥ ४४ ॥</div><div class="iast">tuṣṭuvustāṃ surā devīṃ
+saha divyairmaharṣibhiḥ |
+jagurgandharvapatayaḥ
+nanṛtuścāpsarogaṇāḥ || 44 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">तुष्टुवुः ताम् सुराः देवीम् सह दिव्यैः महा-ऋषिभिः जगुः गन्धर्व-पतयः ननृतुः च अप्सरः-गणाः</div><div class="pd-i">tuṣṭuvuḥ tām surāḥ devīm saha divyaiḥ mahā-ṛṣibhiḥ jaguḥ gandharva-patayaḥ nanṛtuḥ ca apsaraḥ-gaṇāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The gods with the heavenly great seers praised the goddess; the lords of the gandharvas sang and the hosts of apsarases danced.</div></article>
+</main>
+<nav class="ch-flow" id="ch-flow" aria-label="Previous and next chapter"><a class="cf prev" href="devi-mahatmya-02.html" rel="prev"><span class="k">← Previous</span><span class="d" lang="sa">द्वितीयोऽध्यायः</span><span class="e">Adhyāya 2 · Mahiṣāsurasainyavadha</span></a><a class="cf next" href="devi-mahatmya-04.html" rel="next"><span class="k">Next →</span><span class="d" lang="sa">चतुर्थोऽध्यायः</span><span class="e">Adhyāya 4 · Śakrādistuti</span></a><p class="ch-all"><a href="devi-mahatmya.html">All adhyāyas of the Devīmāhātmya</a></p></nav>
+<footer id="credits">
+<div class="cr-list"><p><b>Sanskrit text:</b> Text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_mArkaNDeyapurANa1-93.xml" target="_blank" rel="noopener">GRETIL</a>, the Mārkaṇḍeya-Purāṇa, input by members of the Sansknet project (not proofread); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p><p><b>Word analysis, meanings and translation:</b> Vedic Space, draft prepared with Claude; awaiting review.</p><p><b>Licence:</b> Vedic Space's additions to this page (Devanāgarī and IAST transcription, padaccheda, word-by-word meanings and the English translation) are released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, for non-commercial use only.</p><p><b>Fonts:</b> Tiro Devanagari Sanskrit, Noto Serif Devanagari and Noto Serif (SIL Open Font License).</p><p><b>Dictionary entries</b> (shown when a word is clicked): Monier-Williams, <i>A Sanskrit-English Dictionary</i>, 1899, and V. S. Apte, <i>The Practical Sanskrit-English Dictionary</i>, 1890; Cologne Digital Sanskrit Dictionaries, © 2014 The Sanskrit Library and Thomas Malten, CC BY-NC-SA 3.0.</p></div>
+</footer>
+</div>
+<div class="dict-back" id="dict-back">
+  <div class="dict" role="dialog" aria-modal="true" aria-labelledby="dict-w">
+    <div class="dict-head">
+      <div class="dh"><div class="dw" id="dict-w"></div><div class="di" id="dict-i"></div><div class="dm" id="dict-m"></div></div>
+      <button class="dict-x" id="dict-x" aria-label="Close">×</button>
+    </div>
+    <div class="dict-body" id="dict-body"></div>
+    <div class="dict-foot">Monier-Williams (1899) and Apte (1890), from the Cologne Digital Sanskrit Dictionaries, CC BY-NC-SA 3.0.</div>
+  </div>
+</div>
+<nav class="focus-nav" aria-label="Verse navigation">
+  <button class="fn-btn" id="fn-prev" type="button" aria-label="Previous verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5"/></svg>
+  </button>
+  <span class="fn-leap-tx prev" id="fn-leap-prev" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <span class="fn-mid"><span class="fn-count" id="fn-count"></span><span class="fn-hint" aria-hidden="true"><span class="h-touch">Swipe</span><span class="h-keys">← → keys</span></span></span>
+  <span class="fn-leap-tx next" id="fn-leap-next" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <button class="fn-btn" id="fn-next" type="button" aria-label="Next verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg>
+  </button>
+</nav>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" tabindex="-1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+<script id="page" type="application/json">{"files":["data/devi-mahatmya/03.json"],"lex":true,"nav":[{"d":"प्रथमोऽध्यायः","e":"Adhyāya 1 · Madhukaiṭabhavadha","h":"devi-mahatmya-01.html","cur":false},{"d":"द्वितीयोऽध्यायः","e":"Adhyāya 2 · Mahiṣāsurasainyavadha","h":"devi-mahatmya-02.html","cur":false},{"d":"तृतीयोऽध्यायः","e":"Adhyāya 3 · Mahiṣāsuravadha","h":"devi-mahatmya-03.html","cur":true},{"d":"चतुर्थोऽध्यायः","e":"Adhyāya 4 · Śakrādistuti","h":"devi-mahatmya-04.html","cur":false},{"d":"पञ्चमोऽध्यायः","e":"Adhyāya 5 · Devīdūtasaṃvāda","h":"devi-mahatmya-05.html","cur":false},{"d":"षष्ठोऽध्यायः","e":"Adhyāya 6 · Dhūmralocanavadha","h":"devi-mahatmya-06.html","cur":false},{"d":"सप्तमोऽध्यायः","e":"Adhyāya 7 · Caṇḍamuṇḍavadha","h":"devi-mahatmya-07.html","cur":false},{"d":"अष्टमोऽध्यायः","e":"Adhyāya 8 · Raktabījavadha","h":"devi-mahatmya-08.html","cur":false},{"d":"नवमोऽध्यायः","e":"Adhyāya 9 · Niśumbhavadha","h":"devi-mahatmya-09.html","cur":false},{"d":"दशमोऽध्यायः","e":"Adhyāya 10 · Śumbhavadha","h":"devi-mahatmya-10.html","cur":false},{"d":"एकादशोऽध्यायः","e":"Adhyāya 11 · Nārāyaṇīstuti","h":"devi-mahatmya-11.html","cur":false},{"d":"द्वादशोऽध्यायः","e":"Adhyāya 12 · Devīvākya","h":"devi-mahatmya-12.html","cur":false},{"d":"त्रयोदशोऽध्यायः","e":"Adhyāya 13 · Varapradāna","h":"devi-mahatmya-13.html","cur":false}],"flow":{"prev":{"d":"द्वितीयोऽध्यायः","e":"Adhyāya 2 · Mahiṣāsurasainyavadha","h":"devi-mahatmya-02.html"},"next":{"d":"चतुर्थोऽध्यायः","e":"Adhyāya 4 · Śakrādistuti","h":"devi-mahatmya-04.html"},"toc":"devi-mahatmya.html","term":"adhyāya"}}</script>
+<script src="grantha.js"></script>
+</body>
+</html>

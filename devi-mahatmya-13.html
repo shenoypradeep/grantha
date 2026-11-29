@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- Vedic Space Grantha · the reader page. The look is in vsgh/base.css and vsgh/grantha.css, the
+     behaviour in vsgh/grantha.js (one copy for the whole site). This file is only the frame that
+     pipeline/reader.py fills with a text's markup. -->
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adhyāya 13 · Varapradāna · Devīmāhātmyam · Vedic Space</title>
+<meta name="description" content="Devīmāhātmya, Adhyāya 13 · Varapradāna: the Sanskrit text verse by verse, with transliteration, word-by-word meaning and translation.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script>try{var t=localStorage.getItem("vs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var f=JSON.parse(localStorage.getItem("vs-grantha-focus")||"{}");if(f.on||/^#(first|last)$/.test(location.hash))document.documentElement.classList.add("pre-focus");}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="grantha.css">
+</head>
+<body class="show-iast show-lg">
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="./" title="Grantha · Vedic Space">
+      <img src="assets/logo-128.png" alt="Vedic Space" width="32" height="32">
+      <span class="brand-name">Vedic Space</span>
+    </a>
+    <div class="sec-nav" id="sec-nav" hidden>
+      <button class="sec-cur" id="sec-cur" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sec-menu" title="Go to another section">
+        <span class="sec-short" id="sec-short" lang="sa" hidden></span><span id="sec-name" lang="sa"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+      </button>
+      <div class="sec-menu" id="sec-menu" role="menu" aria-label="Sections"></div>
+    </div>
+    <div class="tb-slot" id="tb-slot" aria-label="Display" inert></div>
+    <span class="tb-title" id="tb-title" lang="sa" aria-hidden="true"></span>
+  </div>
+</div>
+<div class="wrap">
+<header>
+  <p class="trail" id="trail"><a href="./">Library</a><span class="sep" aria-hidden="true">›</span><a href="./#devi-mahatmya">Purāṇa — embedded texts</a><span class="sep" aria-hidden="true">›</span><a href="devi-mahatmya.html">Devīmāhātmya</a></p>
+  <h1 class="deva-title" id="t-deva">देवीमाहात्म्यम्</h1>
+  <p class="iast-title" id="t-iast">Devīmāhātmyam</p>
+  <p class="en-title" id="t-en">Devīmāhātmya</p>
+  <p class="author" id="t-author">Mārkaṇḍeya-Purāṇa 81–93</p>
+  <p class="about" id="about">The glory of the Goddess, told by the seer Medhas to King Suratha and the merchant Samādhi: she slays Madhu and Kaiṭabha, Mahiṣa, and Śumbha and Niśumbha with their hosts; the gods' hymns to her; her promises; and the boons she grants. The e-text is not proofread; corrections are noted.</p>
+  <nav class="ch-top" id="ch-top" aria-label="Chapters"><a href="devi-mahatmya-12.html" rel="prev">‹ Adhyāya 12</a><a class="all" href="devi-mahatmya.html">All adhyāyas</a></nav>
+</header>
+<div class="pioneer-row">
+  <a class="pioneer" href="#credits" data-thanks title="Sources and credits">
+    <span class="pn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg></span>
+    <span class="pn-tx"><span class="pn-k">Source</span><span class="pn-t">GRETIL (Sansknet)</span></span>
+    <svg class="pn-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</div>
+<nav class="bar" aria-label="Display">
+  <button class="sw" data-pref="iast" aria-pressed="false"><span class="k"></span>IAST</button>
+  <button class="sw" data-pref="pd" aria-pressed="false"><span class="k"></span><span class="lf">Padaccheda</span><span class="ls">Pada</span></button>
+  <button class="sw" data-pref="wbw" aria-pressed="false"><span class="k"></span><span class="lf">Word by word</span><span class="ls">Words</span></button>
+  <button class="theme-btn focus-btn" type="button" data-focus-toggle aria-pressed="false" aria-label="Focus: one verse at a time" title="Focus: one verse at a time">
+    <svg class="i-max" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    <svg class="i-min" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+  </button>
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+  </button>
+  <a class="theme-btn thanks-btn" href="#credits" data-thanks aria-label="Sources and credits" title="Sources and credits">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nm" d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg>
+  </a>
+</nav>
+<div class="focus-meta" id="focus-meta" aria-live="polite"><div class="fm-sec" id="fm-sec"></div><div class="fm-n" id="fm-n"></div></div>
+<main id="verses">
+<article class="verse" id="v1" data-src="0" data-ref="0"><div class="vhead"></div><div class="sa">ऋषिरुवाच
+एतत्ते कथितं भूप
+देवीमाहात्म्यमुत्तमम् ।
+एवंप्रभावा सा देवी
+ययेदं धार्यते जगत् ॥ १ ॥</div><div class="iast">ṛṣiruvāca
+etatte kathitaṃ bhūpa
+devīmāhātmyamuttamam |
+evaṃprabhāvā sā devī
+yayedaṃ dhāryate jagat || 1 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ऋषिः उवाच एतत् ते कथितम् भूप देवी-माहात्म्यम् उत्तमम् एवंप्रभावा सा देवी यया इदम् धार्यते जगत्</div><div class="pd-i">ṛṣiḥ uvāca etat te kathitam bhūpa devī-māhātmyam uttamam evaṃprabhāvā sā devī yayā idam dhāryate jagat</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The seer said: This highest greatness of the goddess has been told to you, O king. Of such power is that goddess by whom this world is upheld.</div></article>
+<article class="verse" id="v2" data-src="0" data-ref="1"><div class="vhead"></div><div class="sa">विद्या तथैव क्रियते
+भगवद्विष्णुमायया ।
+तथा त्वमेष वैश्यश्च
+तथैवान्ये विवेकिनः ।
+मोह्यन्ते मोहिताश्चैव
+मोहमेष्यन्ति चापरे ॥ २ ॥</div><div class="iast">vidyā tathaiva kriyate
+bhagavadviṣṇumāyayā |
+tathā tvameṣa vaiśyaśca
+tathaivānye vivekinaḥ |
+mohyante mohitāścaiva
+mohameṣyanti cāpare || 2 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">विद्या तथा एव क्रियते भगवत्-विष्णु-मायया तथा त्वम् एषः वैश्यः च तथा एव अन्ये विवेकिनः मोह्यन्ते मोहिताः च एव मोहम् एष्यन्ति च अपरे</div><div class="pd-i">vidyā tathā eva kriyate bhagavat-viṣṇu-māyayā tathā tvam eṣaḥ vaiśyaḥ ca tathā eva anye vivekinaḥ mohyante mohitāḥ ca eva moham eṣyanti ca apare</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Knowledge too is likewise brought about by the māyā of the Lord Viṣṇu. So you, this merchant, and likewise other men of discernment are deluded by her, have been deluded, and others will come to delusion.</div></article>
+<article class="verse" id="v3" data-src="0" data-ref="2"><div class="vhead"></div><div class="sa">तामुपैहि महाराज
+शरणं परमेश्वरीम् ।
+आराधिता सैव नृणां
+भोगस्वर्गापवर्गदा ॥ ३ ॥</div><div class="iast">tāmupaihi mahārāja
+śaraṇaṃ parameśvarīm |
+ārādhitā saiva nṛṇāṃ
+bhogasvargāpavargadā || 3 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">ताम् उपैहि महा-राज शरणम् परम-ईश्वरीम् आराधिता सा एव नृणाम् भोग-स्वर्ग-अपवर्ग-दा</div><div class="pd-i">tām upaihi mahā-rāja śaraṇam parama-īśvarīm ārādhitā sā eva nṛṇām bhoga-svarga-apavarga-dā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Approach her, the supreme goddess, for refuge, great king. When worshipped, she herself gives men enjoyment, heaven and release.</div></article>
+<article class="verse" id="v4" data-src="0" data-ref="3"><div class="vhead"></div><div class="sa">मार्कण्डेय उवाच
+इति तस्य वचः श्रुत्वा
+सुरथः स नराधिपः ।
+प्रणिपत्य महाभागं
+तमृषिं शंसितव्रतम् ॥ ४ ॥</div><div class="iast">mārkaṇḍeya uvāca
+iti tasya vacaḥ śrutvā
+surathaḥ sa narādhipaḥ |
+praṇipatya mahābhāgaṃ
+tamṛṣiṃ śaṃsitavratam || 4 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">मार्कण्डेयः उवाच इति तस्य वचः श्रुत्वा सुरथः सः नर-अधिपः प्रणिपत्य महा-भागम् तम् ऋषिम् शंसित-व्रतम्</div><div class="pd-i">mārkaṇḍeyaḥ uvāca iti tasya vacaḥ śrutvā surathaḥ saḥ nara-adhipaḥ praṇipatya mahā-bhāgam tam ṛṣim śaṃsita-vratam</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Mārkaṇḍeya said: Hearing these words of his, King Suratha bowed down to that illustrious seer of strict vows,</div></article>
+<article class="verse" id="v5" data-src="0" data-ref="4"><div class="vhead"></div><div class="sa">निर्विण्णोऽतिममत्वेन
+राज्यापहरणेन च ।
+जगाम सद्यस्तपसे
+स च वैश्यो महामुने ॥ ५ ॥</div><div class="iast">nirviṇṇo&#x27;timamatvena
+rājyāpaharaṇena ca |
+jagāma sadyastapase
+sa ca vaiśyo mahāmune || 5 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">निर्विण्णः अति-ममत्वेन राज्य-अपहरणेन च जगाम सद्यः तपसे सः च वैश्यः महा-मुने</div><div class="pd-i">nirviṇṇaḥ ati-mamatvena rājya-apaharaṇena ca jagāma sadyaḥ tapase saḥ ca vaiśyaḥ mahā-mune</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">and, weary of excessive attachment and of the loss of his kingdom, went at once to austerity, and the merchant too, O great sage.</div><div class="notes"><p><b>Reading</b> The e-text reads jagama; corrected to jagāma.</p></div></article>
+<article class="verse" id="v6" data-src="0" data-ref="5"><div class="vhead"></div><div class="sa">संदर्शनार्थमम्बाया
+नदीपुलिनसंस्थितः ।
+स च वैश्यस्तपस्तेपे
+देवीसूक्तं परं जपन् ॥ ६ ॥</div><div class="iast">saṃdarśanārthamambāyā
+nadīpulinasaṃsthitaḥ |
+sa ca vaiśyastapastepe
+devīsūktaṃ paraṃ japan || 6 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">संदर्शन-अर्थम् अम्बायाः नदी-पुलिन-संस्थितः सः च वैश्यः तपः तेपे देवी-सूक्तम् परम् जपन्</div><div class="pd-i">saṃdarśana-artham ambāyāḥ nadī-pulina-saṃsthitaḥ saḥ ca vaiśyaḥ tapaḥ tepe devī-sūktam param japan</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">For the sight of the mother, he and the merchant, staying on a river bank, practised austerity, reciting the supreme Devīsūkta.</div></article>
+<article class="verse" id="v7" data-src="0" data-ref="6"><div class="vhead"></div><div class="sa">तौ तस्मिन्पुलिने देव्याः
+कृत्वा मूर्तिं महीमयीम् ।
+अर्हणां चक्रतुस्तस्याः
+पुष्पधूपाग्नितर्पणैः ॥ ७ ॥</div><div class="iast">tau tasminpuline devyāḥ
+kṛtvā mūrtiṃ mahīmayīm |
+arhaṇāṃ cakratustasyāḥ
+puṣpadhūpāgnitarpaṇaiḥ || 7 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">तौ तस्मिन् पुलिने देव्याः कृत्वा मूर्तिम् मही-मयीम् अर्हणाम् चक्रतुः तस्याः पुष्प-धूप-अग्नि-तर्पणैः</div><div class="pd-i">tau tasmin puline devyāḥ kṛtvā mūrtim mahī-mayīm arhaṇām cakratuḥ tasyāḥ puṣpa-dhūpa-agni-tarpaṇaiḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The two made an image of the goddess of earth on that bank and worshipped her with flowers, incense, fire and libations.</div><div class="notes"><p><b>Reading</b> The e-text reads piline and mūrti; corrected to puline and mūrtiṃ.</p></div></article>
+<article class="verse" id="v8" data-src="0" data-ref="7"><div class="vhead"></div><div class="sa">निराहारौ यतात्मानौ
+तन्मनस्कौ समाहितौ ।
+ददतुस्तौ बलिं चैव
+निजगात्रासृगुक्षितम् ॥ ८ ॥</div><div class="iast">nirāhārau yatātmānau
+tanmanaskau samāhitau |
+dadatustau baliṃ caiva
+nijagātrāsṛgukṣitam || 8 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">निराहारौ यत-आत्मानौ तत्-मनस्कौ समाहितौ ददतुः तौ बलिम् च एव निज-गात्र-असृक्-उक्षितम्</div><div class="pd-i">nirāhārau yata-ātmānau tat-manaskau samāhitau dadatuḥ tau balim ca eva nija-gātra-asṛk-ukṣitam</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Without food, self-restrained, their minds on her, collected, the two also gave an offering sprinkled with blood from their own bodies.</div></article>
+<article class="verse" id="v9" data-src="0" data-ref="8"><div class="vhead"></div><div class="sa">एवं समाराधयतो-
+स्त्रिभिर्वर्षैर्यतात्मनोः ।
+परितुष्टा जगद्धात्री
+प्रत्यक्षं प्राह चण्डिका ॥ ९ ॥</div><div class="iast">evaṃ samārādhayato-
+stribhirvarṣairyatātmanoḥ |
+parituṣṭā jagaddhātrī
+pratyakṣaṃ prāha caṇḍikā || 9 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">एवम् समाराधयतोः त्रिभिः वर्षैः यत-आत्मनोः परितुष्टा जगत्-धात्री प्रत्यक्षम् प्राह चण्डिका</div><div class="pd-i">evam samārādhayatoḥ tribhiḥ varṣaiḥ yata-ātmanoḥ parituṣṭā jagat-dhātrī pratyakṣam prāha caṇḍikā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">When the two, self-restrained, had worshipped her thus for three years, Caṇḍikā, the upholder of the world, well pleased, appeared and spoke:</div></article>
+<article class="verse" id="v10" data-src="0" data-ref="9"><div class="vhead"></div><div class="sa">श्रीदेव्युवाच
+यत्प्रार्थ्यते त्वया भूप
+त्वया च कुलनन्दन ।
+मत्तस्तत्प्राप्यतां सर्वं
+परितुष्टा ददामि तत् ॥ १० ॥</div><div class="iast">śrīdevyuvāca
+yatprārthyate tvayā bhūpa
+tvayā ca kulanandana |
+mattastatprāpyatāṃ sarvaṃ
+parituṣṭā dadāmi tat || 10 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">श्री-देवी उवाच यत् प्रार्थ्यते त्वया भूप त्वया च कुल-नन्दन मत्तः तत् प्राप्यताम् सर्वम् परितुष्टा ददामि तत्</div><div class="pd-i">śrī-devī uvāca yat prārthyate tvayā bhūpa tvayā ca kula-nandana mattaḥ tat prāpyatām sarvam parituṣṭā dadāmi tat</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The goddess said: What you seek, O king, and you, joy of your family, obtain all that from me: well pleased, I give it.</div></article>
+<article class="verse" id="v11" data-src="0" data-ref="10"><div class="vhead"></div><div class="sa">मार्कण्डेय उवाच
+ततो वव्रे नृपो राज्य-
+मविभ्रंश्यन्यजन्मनि ।
+अत्रैव च निजं राज्यं
+हतशत्रुबलं बलात् ॥ ११ ॥</div><div class="iast">mārkaṇḍeya uvāca
+tato vavre nṛpo rājya-
+mavibhraṃśyanyajanmani |
+atraiva ca nijaṃ rājyaṃ
+hataśatrubalaṃ balāt || 11 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">मार्कण्डेयः उवाच ततः वव्रे नृपः राज्यम् अविभ्रंशि अन्य-जन्मनि अत्र एव च निजम् राज्यम् हत-शत्रु-बलम् बलात्</div><div class="pd-i">mārkaṇḍeyaḥ uvāca tataḥ vavre nṛpaḥ rājyam avibhraṃśi anya-janmani atra eva ca nijam rājyam hata-śatru-balam balāt</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Mārkaṇḍeya said: Then the king chose a kingdom that does not fall away, in another birth, and in this very life his own kingdom, the strength of his enemies destroyed by force.</div></article>
+<article class="verse" id="v12" data-src="0" data-ref="11"><div class="vhead"></div><div class="sa">सोऽपि वैश्यस्ततो ज्ञानं
+वव्रे निर्विण्णमानसः ।
+ममेत्यहमिति प्राज्ञः
+सङ्गविच्युतिकारकम् ॥ १२ ॥</div><div class="iast">so&#x27;pi vaiśyastato jñānaṃ
+vavre nirviṇṇamānasaḥ |
+mametyahamiti prājñaḥ
+saṅgavicyutikārakam || 12 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सः अपि वैश्यः ततः ज्ञानम् वव्रे निर्विण्ण-मानसः मम इति अहम् इति प्राज्ञः सङ्ग-विच्युति-कारकम्</div><div class="pd-i">saḥ api vaiśyaḥ tataḥ jñānam vavre nirviṇṇa-mānasaḥ mama iti aham iti prājñaḥ saṅga-vicyuti-kārakam</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Then the merchant too, weary at heart, the wise one, chose knowledge that brings release from attachment to ‘mine’ and ‘I’.</div></article>
+<article class="verse" id="v13" data-src="0" data-ref="12"><div class="vhead"></div><div class="sa">श्रीदेव्युवाच
+स्वल्पैरहोभिर्नृपते
+स्वं राज्यं प्राप्स्यते भवान् ।
+हत्वा रिपूनस्खलितं
+तव तत्र भविष्यति ॥ १३ ॥</div><div class="iast">śrīdevyuvāca
+svalpairahobhirnṛpate
+svaṃ rājyaṃ prāpsyate bhavān |
+hatvā ripūnaskhalitaṃ
+tava tatra bhaviṣyati || 13 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">श्री-देवी उवाच सु-अल्पैः अहोभिः नृपते स्वम् राज्यम् प्राप्स्यते भवान् हत्वा रिपून् अस्खलितम् तव तत्र भविष्यति</div><div class="pd-i">śrī-devī uvāca su-alpaiḥ ahobhiḥ nṛpate svam rājyam prāpsyate bhavān hatvā ripūn askhalitam tava tatra bhaviṣyati</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The goddess said: In a very few days, O king, you will obtain your own kingdom; having slain your enemies, your rule there will be unshaken.</div></article>
+<article class="verse" id="v14" data-src="0" data-ref="13"><div class="vhead"></div><div class="sa">मृतश्च भूयः सम्प्राप्य
+जन्म देवाद्विवस्वतः ।
+सावर्णिको नाम मनु-
+र्भवान्भुवि भविष्यति ॥ १४ ॥</div><div class="iast">mṛtaśca bhūyaḥ samprāpya
+janma devādvivasvataḥ |
+sāvarṇiko nāma manu-
+rbhavānbhuvi bhaviṣyati || 14 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">मृतः च भूयः सम्प्राप्य जन्म देवात् विवस्वतः सावर्णिकः नाम मनुः भवान् भुवि भविष्यति</div><div class="pd-i">mṛtaḥ ca bhūyaḥ samprāpya janma devāt vivasvataḥ sāvarṇikaḥ nāma manuḥ bhavān bhuvi bhaviṣyati</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">And when you have died, obtaining birth again from the god Vivasvat, you will be a Manu on earth named Sāvarṇika.</div></article>
+<article class="verse" id="v15" data-src="0" data-ref="14"><div class="vhead"></div><div class="sa">वैश्यवर्य त्वया यश्च
+वरोऽस्मत्तोऽभिवाञ्छितः ।
+तं प्रयच्छामि संसिद्ध्यै
+तव ज्ञानं भविष्यति ॥ १५ ॥</div><div class="iast">vaiśyavarya tvayā yaśca
+varo&#x27;smatto&#x27;bhivāñchitaḥ |
+taṃ prayacchāmi saṃsiddhyai
+tava jñānaṃ bhaviṣyati || 15 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">वैश्य-वर्य त्वया यः च वरः अस्मत्तः अभिवाञ्छितः तम् प्रयच्छामि संसिद्ध्यै तव ज्ञानम् भविष्यति</div><div class="pd-i">vaiśya-varya tvayā yaḥ ca varaḥ asmattaḥ abhivāñchitaḥ tam prayacchāmi saṃsiddhyai tava jñānam bhaviṣyati</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">And the boon you desired from me, best of merchants, I grant for your perfection: you will have knowledge.</div><div class="notes"><p><b>Reading</b> The e-text reads &#x27;bhivāñchataḥ; corrected to &#x27;bhivāñchitaḥ.</p></div></article>
+<article class="verse" id="v16" data-src="0" data-ref="15"><div class="vhead"></div><div class="sa">मार्कण्डेय उवाच
+इति दत्त्वा तयोर्देवी
+यथाभिलषितं वरम् ।
+बभूवान्तर्हिता सद्यः
+भक्त्या ताभ्यामभिष्टुता ॥ १६ ॥</div><div class="iast">mārkaṇḍeya uvāca
+iti dattvā tayordevī
+yathābhilaṣitaṃ varam |
+babhūvāntarhitā sadyaḥ
+bhaktyā tābhyāmabhiṣṭutā || 16 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">मार्कण्डेयः उवाच इति दत्त्वा तयोः देवी यथा-अभिलषितम् वरम् बभूव अन्तर्हिता सद्यः भक्त्या ताभ्याम् अभिष्टुता</div><div class="pd-i">mārkaṇḍeyaḥ uvāca iti dattvā tayoḥ devī yathā-abhilaṣitam varam babhūva antarhitā sadyaḥ bhaktyā tābhyām abhiṣṭutā</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Mārkaṇḍeya said: Having thus given the two a boon as each desired, the goddess, praised by them with devotion, at once vanished.</div></article>
+<article class="verse" id="v17" data-src="0" data-ref="16"><div class="vhead"></div><div class="sa">एवं देव्या वरं लब्ध्वा
+सुरथः क्षत्रियर्षभः ।
+सूर्याज्जन्म समासाद्य
+सावर्णिर्भविता मनुः ॥ १७ ॥</div><div class="iast">evaṃ devyā varaṃ labdhvā
+surathaḥ kṣatriyarṣabhaḥ |
+sūryājjanma samāsādya
+sāvarṇirbhavitā manuḥ || 17 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">एवम् देव्याः वरम् लब्ध्वा सुरथः क्षत्रिय-ऋषभः सूर्यात् जन्म समासाद्य सावर्णिः भविता मनुः</div><div class="pd-i">evam devyāḥ varam labdhvā surathaḥ kṣatriya-ṛṣabhaḥ sūryāt janma samāsādya sāvarṇiḥ bhavitā manuḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Thus, having obtained a boon from the goddess, Suratha, the bull among kṣatriyas, obtaining birth from the Sun, will be the Manu Sāvarṇi.</div></article>
+</main>
+<nav class="ch-flow" id="ch-flow" aria-label="Previous and next chapter"><a class="cf prev" href="devi-mahatmya-12.html" rel="prev"><span class="k">← Previous</span><span class="d" lang="sa">द्वादशोऽध्यायः</span><span class="e">Adhyāya 12 · Devīvākya</span></a><p class="ch-all"><a href="devi-mahatmya.html">All adhyāyas of the Devīmāhātmya</a></p></nav>
+<footer id="credits">
+<div class="cr-list"><p><b>Sanskrit text:</b> Text from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_mArkaNDeyapurANa1-93.xml" target="_blank" rel="noopener">GRETIL</a>, the Mārkaṇḍeya-Purāṇa, input by members of the Sansknet project (not proofread); <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p><p><b>Word analysis, meanings and translation:</b> Vedic Space, draft prepared with Claude; awaiting review.</p><p><b>Licence:</b> Vedic Space's additions to this page (Devanāgarī and IAST transcription, padaccheda, word-by-word meanings and the English translation) are released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, for non-commercial use only.</p><p><b>Fonts:</b> Tiro Devanagari Sanskrit, Noto Serif Devanagari and Noto Serif (SIL Open Font License).</p><p><b>Dictionary entries</b> (shown when a word is clicked): Monier-Williams, <i>A Sanskrit-English Dictionary</i>, 1899, and V. S. Apte, <i>The Practical Sanskrit-English Dictionary</i>, 1890; Cologne Digital Sanskrit Dictionaries, © 2014 The Sanskrit Library and Thomas Malten, CC BY-NC-SA 3.0.</p></div>
+</footer>
+</div>
+<div class="dict-back" id="dict-back">
+  <div class="dict" role="dialog" aria-modal="true" aria-labelledby="dict-w">
+    <div class="dict-head">
+      <div class="dh"><div class="dw" id="dict-w"></div><div class="di" id="dict-i"></div><div class="dm" id="dict-m"></div></div>
+      <button class="dict-x" id="dict-x" aria-label="Close">×</button>
+    </div>
+    <div class="dict-body" id="dict-body"></div>
+    <div class="dict-foot">Monier-Williams (1899) and Apte (1890), from the Cologne Digital Sanskrit Dictionaries, CC BY-NC-SA 3.0.</div>
+  </div>
+</div>
+<nav class="focus-nav" aria-label="Verse navigation">
+  <button class="fn-btn" id="fn-prev" type="button" aria-label="Previous verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5"/></svg>
+  </button>
+  <span class="fn-leap-tx prev" id="fn-leap-prev" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <span class="fn-mid"><span class="fn-count" id="fn-count"></span><span class="fn-hint" aria-hidden="true"><span class="h-touch">Swipe</span><span class="h-keys">← → keys</span></span></span>
+  <span class="fn-leap-tx next" id="fn-leap-next" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <button class="fn-btn" id="fn-next" type="button" aria-label="Next verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg>
+  </button>
+</nav>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" tabindex="-1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+<script id="page" type="application/json">{"files":["data/devi-mahatmya/13.json"],"lex":true,"nav":[{"d":"प्रथमोऽध्यायः","e":"Adhyāya 1 · Madhukaiṭabhavadha","h":"devi-mahatmya-01.html","cur":false},{"d":"द्वितीयोऽध्यायः","e":"Adhyāya 2 · Mahiṣāsurasainyavadha","h":"devi-mahatmya-02.html","cur":false},{"d":"तृतीयोऽध्यायः","e":"Adhyāya 3 · Mahiṣāsuravadha","h":"devi-mahatmya-03.html","cur":false},{"d":"चतुर्थोऽध्यायः","e":"Adhyāya 4 · Śakrādistuti","h":"devi-mahatmya-04.html","cur":false},{"d":"पञ्चमोऽध्यायः","e":"Adhyāya 5 · Devīdūtasaṃvāda","h":"devi-mahatmya-05.html","cur":false},{"d":"षष्ठोऽध्यायः","e":"Adhyāya 6 · Dhūmralocanavadha","h":"devi-mahatmya-06.html","cur":false},{"d":"सप्तमोऽध्यायः","e":"Adhyāya 7 · Caṇḍamuṇḍavadha","h":"devi-mahatmya-07.html","cur":false},{"d":"अष्टमोऽध्यायः","e":"Adhyāya 8 · Raktabījavadha","h":"devi-mahatmya-08.html","cur":false},{"d":"नवमोऽध्यायः","e":"Adhyāya 9 · Niśumbhavadha","h":"devi-mahatmya-09.html","cur":false},{"d":"दशमोऽध्यायः","e":"Adhyāya 10 · Śumbhavadha","h":"devi-mahatmya-10.html","cur":false},{"d":"एकादशोऽध्यायः","e":"Adhyāya 11 · Nārāyaṇīstuti","h":"devi-mahatmya-11.html","cur":false},{"d":"द्वादशोऽध्यायः","e":"Adhyāya 12 · Devīvākya","h":"devi-mahatmya-12.html","cur":false},{"d":"त्रयोदशोऽध्यायः","e":"Adhyāya 13 · Varapradāna","h":"devi-mahatmya-13.html","cur":true}],"flow":{"prev":{"d":"द्वादशोऽध्यायः","e":"Adhyāya 12 · Devīvākya","h":"devi-mahatmya-12.html"},"next":null,"toc":"devi-mahatmya.html","term":"adhyāya"}}</script>
+<script src="grantha.js"></script>
+</body>
+</html>
