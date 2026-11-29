@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- Vedic Space Grantha · the reader page. The look is in vsgh/base.css and vsgh/grantha.css, the
+     behaviour in vsgh/grantha.js (one copy for the whole site). This file is only the frame that
+     pipeline/reader.py fills with a text's markup. -->
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rāg Jaijāvantī · aṅgs 1352–1353 · Sri Guru Granth Sāhib · Vedic Space</title>
+<meta name="description" content="Sri Guru Granth Sāhib, Rāg Jaijāvantī · aṅgs 1352–1353: the Gurbani text line by line, with transliteration, word-by-word meaning and translation.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script>try{var t=localStorage.getItem("vs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var f=JSON.parse(localStorage.getItem("vs-grantha-focus")||"{}");if(f.on||/^#(first|last)$/.test(location.hash))document.documentElement.classList.add("pre-focus");}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Gurmukhi:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="grantha.css">
+</head>
+<body class="show-iast show-lg">
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="./" title="Grantha · Vedic Space">
+      <img src="assets/logo-128.png" alt="Vedic Space" width="32" height="32">
+      <span class="brand-name">Vedic Space</span>
+    </a>
+    <div class="sec-nav" id="sec-nav" hidden>
+      <button class="sec-cur" id="sec-cur" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sec-menu" title="Go to another section">
+        <span class="sec-short" id="sec-short" lang="pa" hidden></span><span id="sec-name" lang="pa"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+      </button>
+      <div class="sec-menu" id="sec-menu" role="menu" aria-label="Sections"></div>
+    </div>
+    <div class="tb-slot" id="tb-slot" aria-label="Display" inert></div>
+    <span class="tb-title" id="tb-title" lang="pa" aria-hidden="true"></span>
+  </div>
+</div>
+<div class="wrap">
+<header>
+  <p class="trail" id="trail"><a href="./">Library</a><span class="sep" aria-hidden="true">›</span><a href="./#guru-granth-sahib">Gurbāṇī — Sri Guru Granth Sāhib</a><span class="sep" aria-hidden="true">›</span><a href="guru-granth-sahib.html">Sri Guru Granth Sāhib</a></p>
+  <h1 class="deva-title" id="t-deva">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ</h1>
+  <p class="iast-title" id="t-iast">Sri Guru Granth Sāhib</p>
+  <p class="en-title" id="t-en"></p>
+  <p class="author" id="t-author">The Gurus and the Bhagats · aṅgs 1–1430 · text with Roman and Devanāgarī transliteration</p>
+  <p class="about" id="about"></p>
+  <nav class="ch-top" id="ch-top" aria-label="Chapters"><a href="guru-granth-sahib-64.html" rel="prev">‹ Rāg Prabhātī</a><a class="all" href="guru-granth-sahib.html">All parts</a><a href="guru-granth-sahib-66.html" rel="next">Salok Sahasakritī to Salok Farīd ›</a></nav>
+</header>
+<div class="pioneer-row">
+  <a class="pioneer" href="#credits" data-thanks title="Sources and credits">
+    <span class="pn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg></span>
+    <span class="pn-tx"><span class="pn-k">Source</span><span class="pn-t">Shabad OS database (SGPC text)</span></span>
+    <svg class="pn-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</div>
+<nav class="bar" aria-label="Display">
+  <button class="sw" data-pref="iast" aria-pressed="false"><span class="k"></span>Roman</button>
+  <button class="sw" data-pref="pd" aria-pressed="false"><span class="k"></span><span class="lf">Devanāgarī</span><span class="ls">देव</span></button>
+  
+  <button class="theme-btn focus-btn" type="button" data-focus-toggle aria-pressed="false" aria-label="Focus: one verse at a time" title="Focus: one verse at a time">
+    <svg class="i-max" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    <svg class="i-min" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+  </button>
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+  </button>
+  <a class="theme-btn thanks-btn" href="#credits" data-thanks aria-label="Sources and credits" title="Sources and credits">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nm" d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg>
+  </a>
+</nav>
+<div class="focus-meta" id="focus-meta" aria-live="polite"><div class="fm-sec" id="fm-sec"></div><div class="fm-n" id="fm-n"></div></div>
+<main id="verses">
+<div class="section"><div class="sd">ਜੈਜਾਵੰਤੀ</div><div class="si">jaijāvaṃtī · Rāg Jaijāvantī</div></div>
+<article class="verse" id="v1" data-label="aṅg 1352" data-src="0" data-ref="0"><div class="vhead"><span class="tag">aṅg 1352</span></div><div class="sa">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥
+ਰਾਗੁ ਜੈਜਾਵੰਤੀ ਮਹਲਾ ੯ ॥
+ਰਾਮੁ ਸਿਮਰਿ ਰਾਮੁ ਸਿਮਰਿ ਇਹੈ ਤੇਰੈ ਕਾਜਿ ਹੈ ॥
+ਮਾਇਆ ਕੋ ਸੰਗੁ ਤਿਆਗੁ ਪ੍ਰਭ ਜੂ ਕੀ ਸਰਨਿ ਲਾਗੁ ॥
+ਜਗਤ ਸੁਖ ਮਾਨੁ ਮਿਥਿਆ ਝੂਠੋ ਸਭ ਸਾਜੁ ਹੈ ॥੧॥ ਰਹਾਉ ॥
+ਸੁਪਨੇ ਜਿਉ ਧਨੁ ਪਛਾਨੁ ਕਾਹੇ ਪਰਿ ਕਰਤ ਮਾਨੁ ॥
+ਬਾਰੂ ਕੀ ਭੀਤਿ ਜੈਸੇ ਬਸੁਧਾ ਕੋ ਰਾਜੁ ਹੈ ॥੧॥
+ਨਾਨਕੁ ਜਨੁ ਕਹਤੁ ਬਾਤ ਬਿਨਸਿ ਜੈਹੈ ਤੇਰੋ ਗਾਤੁ ॥
+ਛਿਨੁ ਛਿਨੁ ਕਰਿ ਗਇਓ ਕਾਲੁ ਤੈਸੇ ਜਾਤੁ ਆਜੁ ਹੈ ॥੨॥੧॥</div><div class="iast">ੴ sati nāmu karatā purakhu nirabhau niravairu akāl mūrati ajūnī saibhaṃ gur prasādi ||
+rāgu jaijāvaṃtī mahalā 9 ||
+rāmu simari rāmu simari ihai terai kāji hai ||
+māiā ko saṃgu tiāgu prabh jū kī sarani lāgu ||
+jagat sukh mānu mithiā jhūṭho sabh sāju hai ||1|| rahāu ||
+supane jiu dhanu pachānu kāhe pari karat mānu ||
+bārū kī bhīti jaise basudhā ko rāju hai ||1||
+nānaku janu kahatu bāt binasi jaihai tero gātu ||
+chinu chinu kari gaio kālu taise jātu āju hai ||2||1||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">ੴ सति नामु करता पुरखु निरभउ निरवैरु अकाल मूरति अजूनी सैभं गुर प्रसादि ॥<br>रागु जैजावंती महला ९ ॥<br>रामु सिमरि रामु सिमरि इहै तेरै काजि है ॥<br>माइआ को संगु तिआगु प्रभ जू की सरनि लागु ॥<br>जगत सुख मानु मिथिआ झूठो सभ साजु है ॥१॥ रहाउ ॥<br>सुपने जिउ धनु पछानु काहे परि करत मानु ॥<br>बारू की भीति जैसे बसुधा को राजु है ॥१॥<br>नानकु जनु कहतु बात बिनसि जैहै तेरो गातु ॥<br>छिनु छिनु करि गइओ कालु तैसे जातु आजु है ॥२॥१॥</div><div class="pd-i"></div></div><div class="tr">One Oṅkār, the True Name, the Creator Puruṣa, without fear, without enmity, of timeless form, unborn, self-existent, by the Guru&#x27;s grace. Rāg Jaijāvantī, Mahalā 9. Remember Rām, remember Rām: this alone serves you. Give up the company of Māyā, cling to the refuge of the Lord; know the joys of the world as false; all this display is false. Know wealth as a dream; why do you take pride? The rule of the earth is like a wall of sand. The servant Nānak says this word: your body will perish; as yesterday went moment by moment, so today is going. (2) (1)</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">3</sup>O brother! with mind and speech ever remember the Name of Rām alone. This remembrance alone will serve you. <sup class="ln">4</sup>Therefore, giving up the company of Māyā, cling to the refuge of the Lord jī. <sup class="ln">5</sup>Hold all the joys of the world as (mithiā) false, because all this display that comes into sight is false alone. (1, Pause) <sup class="ln">6</sup>O brother! know this wealth as false, like a dream. On what do you take (mānu) pride? <sup class="ln">7</sup>As a wall of (bārū) coarse sand does not stay standing, so is this rule of (basudhā) the earth; the sense is, it perishes in a moment. (1) <sup class="ln">8</sup>Śrī Guru jī says: O brother! we tell you a word of teaching: this (gātu) body of yours will (binasi) perish. <sup class="ln">9</sup>As the day of yesterday went moment by moment, so today too is going. (2) (1)</p></div></article>
+<article class="verse" id="v2" data-label="aṅg 1352" data-src="0" data-ref="1"><div class="vhead"><span class="tag">aṅg 1352</span></div><div class="sa">ਜੈਜਾਵੰਤੀ ਮਹਲਾ ੯ ॥
+ਰਾਮੁ ਭਜੁ ਰਾਮੁ ਭਜੁ ਜਨਮੁ ਸਿਰਾਤੁ ਹੈ ॥
+ਕਹਉ ਕਹਾ ਬਾਰ ਬਾਰ ਸਮਝਤ ਨਹ ਕਿਉ ਗਵਾਰ ॥
+ਬਿਨਸਤ ਨਹ ਲਗੈ ਬਾਰ ਓਰੇ ਸਮ ਗਾਤੁ ਹੈ ॥੧॥ ਰਹਾਉ ॥
+ਸਗਲ ਭਰਮ ਡਾਰਿ ਦੇਹਿ ਗੋਬਿੰਦ ਕੋ ਨਾਮੁ ਲੇਹਿ ॥
+ਅੰਤਿ ਬਾਰ ਸੰਗਿ ਤੇਰੈ ਇਹੈ ਏਕੁ ਜਾਤੁ ਹੈ ॥੧॥
+ਬਿਖਿਆ ਬਿਖੁ ਜਿਉ ਬਿਸਾਰਿ ਪ੍ਰਭ ਕੌ ਜਸੁ ਹੀਏ ਧਾਰਿ ॥
+ਨਾਨਕ ਜਨ ਕਹਿ ਪੁਕਾਰਿ ਅਉਸਰੁ ਬਿਹਾਤੁ ਹੈ ॥੨॥੨॥</div><div class="iast">jaijāvaṃtī mahalā 9 ||
+rāmu bhaju rāmu bhaju janamu sirātu hai ||
+kahau kahā bār bār samajhat nah kiu gavār ||
+binasat nah lagai bār ore sam gātu hai ||1|| rahāu ||
+sagal bharam ḍāri dehi gobiṃd ko nāmu lehi ||
+aṃti bār saṃgi terai ihai eku jātu hai ||1||
+bikhiā bikhu jiu bisāri prabh kau jasu hīe dhāri ||
+nānak jan kahi pukāri ausaru bihātu hai ||2||2||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">जैजावंती महला ९ ॥<br>रामु भजु रामु भजु जनमु सिरातु है ॥<br>कहउ कहा बार बार समझत नह किउ गवार ॥<br>बिनसत नह लगै बार ओरे सम गातु है ॥१॥ रहाउ ॥<br>सगल भरम डारि देहि गोबिंद को नामु लेहि ॥<br>अंति बार संगि तेरै इहै एकु जातु है ॥१॥<br>बिखिआ बिखु जिउ बिसारि प्रभ कौ जसु हीए धारि ॥<br>नानक जन कहि पुकारि अउसरु बिहातु है ॥२॥२॥</div><div class="pd-i"></div></div><div class="tr">Jaijāvantī, Mahalā 9. Worship Rām, worship Rām; life is passing. What shall I say again and again? Why do you not understand, fool? It takes no time to perish; the body is like hail. Cast off all doubts, take the Name of Gobind; at the last time this alone goes with you. Forget the objects like poison; hold the Lord&#x27;s praise in the heart; the servant Nānak calls aloud: the time is passing. (2) (2)</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">2</sup>O brother! at all times, again and again, remember Rām&#x27;s Name, because this human birth is (sirātu) passing. <sup class="ln">3</sup>So what shall I say to you again and again? O fool! why do you not understand? <sup class="ln">4</sup>In perishing it will take no (bār) delay, because this (gāt) body is bound to melt like (ore) hail; the sense is, it is changing. (1, Pause) <sup class="ln">5</sup>Therefore, O brother! put all doubts far from the mind; utter the Name of Gobind, <sup class="ln">6</sup>because at the time of the end this one alone is seen to go with you; that is, nothing else goes. (1) <sup class="ln">7</sup>Knowing the objects as of the form of poison, forget them, and hold the praise of the Lord in the heart. <sup class="ln">8</sup>Śrī Guru jī says to you, calling aloud, that is, crying out: O brother! the time for remembering the Name (bihātu) is passing. (2) (2) — Speaking to the mind, he gives teaching to beings:</p><p><b>Note</b> Line 4: the database text reads se praṇāmī where bhāv ih pariṇāmī, &#x27;the sense is, it is changing&#x27;, seems meant (a letter slip); rendered as changing.</p></div></article>
+<article class="verse" id="v3" data-label="aṅg 1352" data-src="0" data-ref="2"><div class="vhead"><span class="tag">aṅg 1352</span></div><div class="sa">ਜੈਜਾਵੰਤੀ ਮਹਲਾ ੯ ॥
+ਰੇ ਮਨ ਕਉਨ ਗਤਿ ਹੋਇ ਹੈ ਤੇਰੀ ॥
+ਇਹ ਜਗ ਮਹਿ ਰਾਮ ਨਾਮੁ ਸੋ ਤਉ ਨਹੀ ਸੁਨਿਓ ਕਾਨਿ ॥
+ਬਿਖਿਅਨ ਸਿਉ ਅਤਿ ਲੁਭਾਨਿ ਮਤਿ ਨਾਹਿਨ ਫੇਰੀ ॥੧॥ ਰਹਾਉ ॥
+ਮਾਨਸ ਕੋ ਜਨਮੁ ਲੀਨੁ ਸਿਮਰਨੁ ਨਹ ਨਿਮਖ ਕੀਨੁ ॥
+ਦਾਰਾ ਸੁਖ ਭਇਓ ਦੀਨੁ ਪਗਹੁ ਪਰੀ ਬੇਰੀ ॥੧॥
+ਨਾਨਕ ਜਨ ਕਹਿ ਪੁਕਾਰਿ ਸੁਪਨੈ ਜਿਉ ਜਗ ਪਸਾਰੁ ॥
+ਸਿਮਰਤ ਨਹ ਕਿਉ ਮੁਰਾਰਿ ਮਾਇਆ ਜਾ ਕੀ ਚੇਰੀ ॥੨॥੩॥</div><div class="iast">jaijāvaṃtī mahalā 9 ||
+re man kaun gati hoi hai terī ||
+ih jag mahi rām nāmu so tau nahī sunio kāni ||
+bikhian siu ati lubhāni mati nāhin pherī ||1|| rahāu ||
+mānas ko janamu līnu simaranu nah nimakh kīnu ||
+dārā sukh bhaio dīnu pagahu parī berī ||1||
+nānak jan kahi pukāri supanai jiu jag pasāru ||
+simarat nah kiu murāri māiā jā kī cerī ||2||3||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">जैजावंती महला ९ ॥<br>रे मन कउन गति होइ है तेरी ॥<br>इह जग महि राम नामु सो तउ नही सुनिओ कानि ॥<br>बिखिअन सिउ अति लुभानि मति नाहिन फेरी ॥१॥ रहाउ ॥<br>मानस को जनमु लीनु सिमरनु नह निमख कीनु ॥<br>दारा सुख भइओ दीनु पगहु परी बेरी ॥१॥<br>नानक जन कहि पुकारि सुपनै जिउ जग पसारु ॥<br>सिमरत नह किउ मुरारि माइआ जा की चेरी ॥२॥३॥</div><div class="pd-i"></div></div><div class="tr">Jaijāvantī, Mahalā 9. O mind, what will be your state? In this world, the Name of Rām you never heard with the ears; greatly greedy for the objects, you did not turn the mind. You took a human birth; you did not remember for an instant; you became abject to the joys of the wife; fetters fell on your feet. The servant Nānak calls aloud: the spread of the world is like a dream; why do you not remember Murāri, whose handmaid is Māyā? (2) (3)</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">2</sup>(re man) O dear one, or O mind! without remembering the Name, what state will be yours? <sup class="ln">3</sup>The Name of Rām, which is the essence in this world, you have not even heard with the ears. <sup class="ln">4</sup>Being exceedingly greedy among the objects, you have not turned your intellect towards the Name. (1, Pause) <sup class="ln">5</sup>You took the human birth from that Vāhigurū, and not even for one instant did you remember his Name. <sup class="ln">6</sup>Subject to the joys of (dārā) the wife you have become abject, and by that the fetter of attachment has fallen on your feet. (1) <sup class="ln">7</sup>Śrī Guru jī says: O brother! we say to you, calling aloud: know this spread of the world as false, like a dream. <sup class="ln">8</sup>Why do you not remember the Name of that (murāri) Vāhigurū whose (cerī) handmaid Māyā is? (2) (3)</p></div></article>
+<article class="verse" id="v4" data-label="aṅg 1352" data-src="0" data-ref="3"><div class="vhead"><span class="tag">aṅg 1352</span></div><div class="sa">ਜੈਜਾਵੰਤੀ ਮਹਲਾ ੯ ॥
+ਬੀਤ ਜੈਹੈ ਬੀਤ ਜੈਹੈ ਜਨਮੁ ਅਕਾਜੁ ਰੇ ॥
+ਨਿਸਿ ਦਿਨੁ ਸੁਨਿ ਕੈ ਪੁਰਾਨ ਸਮਝਤ ਨਹ ਰੇ ਅਜਾਨ ॥
+ਕਾਲੁ ਤਉ ਪਹੂਚਿਓ ਆਨਿ ਕਹਾ ਜੈਹੈ ਭਾਜਿ ਰੇ ॥੧॥ ਰਹਾਉ ॥
+ਅਸਥਿਰੁ ਜੋ ਮਾਨਿਓ ਦੇਹ ਸੋ ਤਉ ਤੇਰਉ ਹੋਇ ਹੈ ਖੇਹ ॥
+ਕਿਉ ਨ ਹਰਿ ਕੋ ਨਾਮੁ ਲੇਹਿ ਮੂਰਖ ਨਿਲਾਜ ਰੇ ॥੧॥
+ਰਾਮ ਭਗਤਿ ਹੀਏ ਆਨਿ ਛਾਡਿ ਦੇ ਤੈ ਮਨ ਕੋ ਮਾਨੁ ॥
+ਨਾਨਕ ਜਨ ਇਹ ਬਖਾਨਿ ਜਗ ਮਹਿ ਬਿਰਾਜੁ ਰੇ ॥੨॥੪॥</div><div class="iast">jaijāvaṃtī mahalā 9 ||
+bīt jaihai bīt jaihai janamu akāju re ||
+nisi dinu suni kai purān samajhat nah re ajān ||
+kālu tau pahūcio āni kahā jaihai bhāji re ||1|| rahāu ||
+asathiru jo mānio deh so tau terau hoi hai kheh ||
+kiu na hari ko nāmu lehi mūrakh nilāj re ||1||
+rām bhagati hīe āni chāḍi de tai man ko mānu ||
+nānak jan ih bakhāni jag mahi birāju re ||2||4||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">जैजावंती महला ९ ॥<br>बीत जैहै बीत जैहै जनमु अकाजु रे ॥<br>निसि दिनु सुनि कै पुरान समझत नह रे अजान ॥<br>कालु तउ पहूचिओ आनि कहा जैहै भाजि रे ॥१॥ रहाउ ॥<br>असथिरु जो मानिओ देह सो तउ तेरउ होइ है खेह ॥<br>किउ न हरि को नामु लेहि मूरख निलाज रे ॥१॥<br>राम भगति हीए आनि छाडि दे तै मन को मानु ॥<br>नानक जन इह बखानि जग महि बिराजु रे ॥२॥४॥</div><div class="pd-i"></div></div><div class="tr">Jaijāvantī, Mahalā 9. It will pass, it will pass, life in vain. Hearing the Purāṇas night and day, you do not understand, ignorant one; Time has come and reached you; where will you flee? The body you held as firm will become dust; why do you not take Hari&#x27;s Name, shameless fool? Bring Rām&#x27;s devotion into the heart; give up the pride of the mind; the servant Nānak says this: dwell in the world. (2) (4)</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">2</sup>O brother! your life is passing (akāj) in vain, and will pass. <sup class="ln">3</sup>Even having heard the Purāṇas night and day, O (ajān) ignorant one! you have not understood. <sup class="ln">4</sup>(kāl) The time that brings your death, or Yama, has come and reached you; now, fleeing from him, where will you go? That is, fleeing from him you will not be able to go anywhere. (1, Pause) — As in the word from the holy mouth of the Tenth Pātśāh: &#x27;If one could be saved by fleeing from Kāl, then say, to which quarter should one flee? Ahead too Kāl stands, sword held, thundering and resplendent, from whom one runs away.&#x27; <sup class="ln">5</sup>The body you have held as firm, that body of yours will become dust, that is, earth. <sup class="ln">6</sup>Therefore, (re) O fool, utterly shameless! why do you not take Hari&#x27;s Name? That is, utter the Name, or else this time will pass. (1) <sup class="ln">7</sup>Therefore, O brother, bring, that is, hold, Rām&#x27;s devotion in the heart; give up the false pride of this mind. <sup class="ln">8</sup>Śrī Guru jī says: I, the slave, say it in this way: then dwell in the world, free while living; that is, be ever glad. (2) (4) — When Śrī Guru Nānak Sāhib jī Mahārāj, wandering through the lands, reached Kāśī jī, there on the bank of Śrī Gaṅgā jī many paṇḍits were doing the worship of the Ṭhākur. Among them one paṇḍit named Gopāl sat with images of many gods and the worship of the Ṭhākur spread out. Then Śrī Guru jī, without washing his feet, went just as he was and stood in his place of worship. Then Gopāl Paṇḍit said in anger: you have defiled our worship. Then Śrī Guru jī spoke: by the worship of this hypocrisy your welfare will not come about. On hearing such words the paṇḍit&#x27;s heart softened; he fell in refuge and prayed: Mahārāj, now give me your teaching, by which our welfare may come. Meanwhile all the other paṇḍits too gathered. Addressing that Gopāl Paṇḍit and telling it to all, he teaches by four ślokas:</p><p><b>Note</b> Line 4: the ṭīkā quotes the Tenth Pātśāh: &#x27;If one could be saved by fleeing from Kāl…&#x27;.</p><p>Line 8: the story of Gopāl Paṇḍit at Kāśī introduces the ślokas that follow.</p></div></article>
+</main>
+<nav class="ch-flow" id="ch-flow" aria-label="Previous and next chapter"><a class="cf prev" href="guru-granth-sahib-64.html" rel="prev"><span class="k">← Previous</span><span class="d" lang="pa">ਪ੍ਰਭਾਤੀ</span><span class="e">Rāg Prabhātī · aṅgs 1327–1351</span></a><a class="cf next" href="guru-granth-sahib-66.html" rel="next"><span class="k">Next →</span><span class="d" lang="pa">ਸਲੋਕ ਸਹਸਕ੍ਰਿਤੀ … ਸਲੋਕ ਸੇਖ ਫਰੀਦ</span><span class="e">Salok Sahasakritī to Salok Farīd · aṅgs 1353–1384</span></a><p class="ch-all"><a href="guru-granth-sahib.html">All parts of the Sri Guru Granth Sāhib</a></p></nav>
+<footer id="credits">
+<div class="cr-list"><p><b>Gurbani:</b> The Gurbani text of the Sri Guru Granth Sāhib (aṅgs 1–1430) is taken from the <a href="https://github.com/shabados/database/releases/tag/v5.0.0-next.0" target="_blank" rel="noopener">Shabad OS database</a> (release v5.0.0-next.0), an open project of volunteers that represents the printed text and keeps a public log of corrections; its text follows the SGPC <i>Shabadaarth</i> (Sri Amritsar, 2009–2012). Gurbani is in the public domain; no word of it has been added, removed or altered here.</p><p><b>Word analysis, meanings and translation:</b> Vedic Space, draft prepared with Claude; awaiting review.</p><p><b>Licence:</b> Vedic Space's additions to this page (Roman and Devanāgarī transliteration and the layout) are released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, for non-commercial use only. Meanings and translation are to follow, after the Faridkot Ṭīkā, as on the Japjī Sāhib page.</p><p><b>Fonts:</b> Noto Serif Gurmukhi, Tiro Devanagari Sanskrit, Noto Serif Devanagari and Noto Serif (SIL Open Font License).</p></div>
+</footer>
+</div>
+<div class="dict-back" id="dict-back">
+  <div class="dict" role="dialog" aria-modal="true" aria-labelledby="dict-w">
+    <div class="dict-head">
+      <div class="dh"><div class="dw" id="dict-w"></div><div class="di" id="dict-i"></div><div class="dm" id="dict-m"></div></div>
+      <button class="dict-x" id="dict-x" aria-label="Close">×</button>
+    </div>
+    <div class="dict-body" id="dict-body"></div>
+    <div class="dict-foot">Monier-Williams (1899) and Apte (1890), from the Cologne Digital Sanskrit Dictionaries, CC BY-NC-SA 3.0.</div>
+  </div>
+</div>
+<nav class="focus-nav" aria-label="Verse navigation">
+  <button class="fn-btn" id="fn-prev" type="button" aria-label="Previous verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5"/></svg>
+  </button>
+  <span class="fn-leap-tx prev" id="fn-leap-prev" hidden><span class="k"></span><span class="d" lang="pa"></span></span>
+  <span class="fn-mid"><span class="fn-count" id="fn-count"></span><span class="fn-hint" aria-hidden="true"><span class="h-touch">Swipe</span><span class="h-keys">← → keys</span></span></span>
+  <span class="fn-leap-tx next" id="fn-leap-next" hidden><span class="k"></span><span class="d" lang="pa"></span></span>
+  <button class="fn-btn" id="fn-next" type="button" aria-label="Next verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg>
+  </button>
+</nav>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" tabindex="-1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+<script id="page" type="application/json">{"files":[],"lex":false,"nav":[{"d":"ਜਪੁ · ਸੋ ਦਰੁ · ਸੋ ਪੁਰਖੁ · ਸੋਹਿਲਾ","e":"Jap, So Dar, So Purakh, Sohilā · aṅgs 1–13","h":"guru-granth-sahib-01.html","cur":false},{"d":"ਸਿਰੀਰਾਗੁ","e":"Sirī Rāg, part 1 of 3 · aṅgs 14–40","h":"guru-granth-sahib-02.html","cur":false},{"d":"ਸਿਰੀਰਾਗੁ","e":"Sirī Rāg, part 2 of 3 · aṅgs 40–66","h":"guru-granth-sahib-03.html","cur":false},{"d":"ਸਿਰੀਰਾਗੁ","e":"Sirī Rāg, part 3 of 3 · aṅgs 66–93","h":"guru-granth-sahib-04.html","cur":false},{"d":"ਮਾਝ","e":"Rāg Mājh, part 1 of 2 · aṅgs 94–122","h":"guru-granth-sahib-05.html","cur":false},{"d":"ਮਾਝ","e":"Rāg Mājh, part 2 of 2 · aṅgs 122–150","h":"guru-granth-sahib-06.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 1 of 8 · aṅgs 151–178","h":"guru-granth-sahib-07.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 2 of 8 · aṅgs 178–200","h":"guru-granth-sahib-08.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 3 of 8 · aṅgs 200–227","h":"guru-granth-sahib-09.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 4 of 8 · aṅgs 227–253","h":"guru-granth-sahib-10.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 5 of 8 · aṅgs 253–274","h":"guru-granth-sahib-11.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 6 of 8 · aṅgs 274–294","h":"guru-granth-sahib-12.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 7 of 8 · aṅgs 294–321","h":"guru-granth-sahib-13.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 8 of 8 · aṅgs 321–346","h":"guru-granth-sahib-14.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 1 of 5 · aṅgs 347–373","h":"guru-granth-sahib-15.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 2 of 5 · aṅgs 373–399","h":"guru-granth-sahib-16.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 3 of 5 · aṅgs 399–426","h":"guru-granth-sahib-17.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 4 of 5 · aṅgs 426–461","h":"guru-granth-sahib-18.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 5 of 5 · aṅgs 461–488","h":"guru-granth-sahib-19.html","cur":false},{"d":"ਗੂਜਰੀ","e":"Rāg Gūjarī, part 1 of 2 · aṅgs 489–510","h":"guru-granth-sahib-20.html","cur":false},{"d":"ਗੂਜਰੀ","e":"Rāg Gūjarī, part 2 of 2 · aṅgs 510–526","h":"guru-granth-sahib-21.html","cur":false},{"d":"ਦੇਵਗੰਧਾਰੀ","e":"Rāg Devagandhārī · aṅgs 527–536","h":"guru-granth-sahib-22.html","cur":false},{"d":"ਬਿਹਾਗੜਾ","e":"Rāg Bihāgaṛā · aṅgs 537–556","h":"guru-granth-sahib-23.html","cur":false},{"d":"ਵਡਹੰਸੁ","e":"Rāg Vaḍahans, part 1 of 2 · aṅgs 557–575","h":"guru-granth-sahib-24.html","cur":false},{"d":"ਵਡਹੰਸੁ","e":"Rāg Vaḍahans, part 2 of 2 · aṅgs 575–594","h":"guru-granth-sahib-25.html","cur":false},{"d":"ਸੋਰਠਿ","e":"Rāg Soraṭhi, part 1 of 3 · aṅgs 595–619","h":"guru-granth-sahib-26.html","cur":false},{"d":"ਸੋਰਠਿ","e":"Rāg Soraṭhi, part 2 of 3 · aṅgs 619–638","h":"guru-granth-sahib-27.html","cur":false},{"d":"ਸੋਰਠਿ","e":"Rāg Soraṭhi, part 3 of 3 · aṅgs 639–659","h":"guru-granth-sahib-28.html","cur":false},{"d":"ਧਨਾਸਰੀ","e":"Rāg Dhanāsarī, part 1 of 2 · aṅgs 660–677","h":"guru-granth-sahib-29.html","cur":false},{"d":"ਧਨਾਸਰੀ","e":"Rāg Dhanāsarī, part 2 of 2 · aṅgs 677–695","h":"guru-granth-sahib-30.html","cur":false},{"d":"ਜੈਤਸਰੀ","e":"Rāg Jaitasarī · aṅgs 696–710","h":"guru-granth-sahib-31.html","cur":false},{"d":"ਟੋਡੀ","e":"Rāg Ṭoḍī · aṅgs 711–718","h":"guru-granth-sahib-32.html","cur":false},{"d":"ਬੈਰਾੜੀ","e":"Rāg Bairāṛī · aṅgs 719–720","h":"guru-granth-sahib-33.html","cur":false},{"d":"ਤਿਲੰਗ","e":"Rāg Tilang · aṅgs 721–727","h":"guru-granth-sahib-34.html","cur":false},{"d":"ਸੂਹੀ","e":"Rāg Sūhī, part 1 of 3 · aṅgs 728–748","h":"guru-granth-sahib-35.html","cur":false},{"d":"ਸੂਹੀ","e":"Rāg Sūhī, part 2 of 3 · aṅgs 748–772","h":"guru-granth-sahib-36.html","cur":false},{"d":"ਸੂਹੀ","e":"Rāg Sūhī, part 3 of 3 · aṅgs 773–794","h":"guru-granth-sahib-37.html","cur":false},{"d":"ਬਿਲਾਵਲੁ","e":"Rāg Bilāval, part 1 of 3 · aṅgs 795–815","h":"guru-granth-sahib-38.html","cur":false},{"d":"ਬਿਲਾਵਲੁ","e":"Rāg Bilāval, part 2 of 3 · aṅgs 815–838","h":"guru-granth-sahib-39.html","cur":false},{"d":"ਬਿਲਾਵਲੁ","e":"Rāg Bilāval, part 3 of 3 · aṅgs 838–858","h":"guru-granth-sahib-40.html","cur":false},{"d":"ਗੋਂਡ","e":"Rāg Goṇḍ · aṅgs 859–875","h":"guru-granth-sahib-41.html","cur":false},{"d":"ਰਾਮਕਲੀ","e":"Rāg Rāmakalī, part 1 of 4 · aṅgs 876–898","h":"guru-granth-sahib-42.html","cur":false},{"d":"ਰਾਮਕਲੀ","e":"Rāg Rāmakalī, part 2 of 4 · aṅgs 898–926","h":"guru-granth-sahib-43.html","cur":false},{"d":"ਰਾਮਕਲੀ","e":"Rāg Rāmakalī, part 3 of 4 · aṅgs 926–950","h":"guru-granth-sahib-44.html","cur":false},{"d":"ਰਾਮਕਲੀ","e":"Rāg Rāmakalī, part 4 of 4 · aṅgs 950–974","h":"guru-granth-sahib-45.html","cur":false},{"d":"ਨਟ","e":"Rāg Naṭ Nārāin · aṅgs 975–983","h":"guru-granth-sahib-46.html","cur":false},{"d":"ਮਾਲੀ ਗਉੜਾ","e":"Rāg Mālī Gauṛā · aṅgs 984–988","h":"guru-granth-sahib-47.html","cur":false},{"d":"ਮਾਰੂ","e":"Rāg Mārū, part 1 of 4 · aṅgs 989–1021","h":"guru-granth-sahib-48.html","cur":false},{"d":"ਮਾਰੂ","e":"Rāg Mārū, part 2 of 4 · aṅgs 1021–1050","h":"guru-granth-sahib-49.html","cur":false},{"d":"ਮਾਰੂ","e":"Rāg Mārū, part 3 of 4 · aṅgs 1050–1077","h":"guru-granth-sahib-50.html","cur":false},{"d":"ਮਾਰੂ","e":"Rāg Mārū, part 4 of 4 · aṅgs 1077–1106","h":"guru-granth-sahib-51.html","cur":false},{"d":"ਤੁਖਾਰੀ","e":"Rāg Tukhārī · aṅgs 1107–1117","h":"guru-granth-sahib-52.html","cur":false},{"d":"ਕੇਦਾਰਾ","e":"Rāg Kedārā · aṅgs 1118–1124","h":"guru-granth-sahib-53.html","cur":false},{"d":"ਭੈਰਉ","e":"Rāg Bhairau, part 1 of 2 · aṅgs 1125–1147","h":"guru-granth-sahib-54.html","cur":false},{"d":"ਭੈਰਉ","e":"Rāg Bhairau, part 2 of 2 · aṅgs 1147–1167","h":"guru-granth-sahib-55.html","cur":false},{"d":"ਬਸੰਤੁ","e":"Rāg Basant, part 1 of 2 · aṅgs 1168–1182","h":"guru-granth-sahib-56.html","cur":false},{"d":"ਬਸੰਤੁ","e":"Rāg Basant, part 2 of 2 · aṅgs 1182–1196","h":"guru-granth-sahib-57.html","cur":false},{"d":"ਸਾਰਗ","e":"Rāg Sārag, part 1 of 2 · aṅgs 1197–1228","h":"guru-granth-sahib-58.html","cur":false},{"d":"ਸਾਰਗ","e":"Rāg Sārag, part 2 of 2 · aṅgs 1228–1253","h":"guru-granth-sahib-59.html","cur":false},{"d":"ਮਲਾਰ","e":"Rāg Malār, part 1 of 2 · aṅgs 1254–1275","h":"guru-granth-sahib-60.html","cur":false},{"d":"ਮਲਾਰ","e":"Rāg Malār, part 2 of 2 · aṅgs 1275–1293","h":"guru-granth-sahib-61.html","cur":false},{"d":"ਕਾਨੜਾ","e":"Rāg Kānaṛā · aṅgs 1294–1318","h":"guru-granth-sahib-62.html","cur":false},{"d":"ਕਲਿਆਨ","e":"Rāg Kaliān · aṅgs 1319–1326","h":"guru-granth-sahib-63.html","cur":false},{"d":"ਪ੍ਰਭਾਤੀ","e":"Rāg Prabhātī · aṅgs 1327–1351","h":"guru-granth-sahib-64.html","cur":false},{"d":"ਜੈਜਾਵੰਤੀ","e":"Rāg Jaijāvantī · aṅgs 1352–1353","h":"guru-granth-sahib-65.html","cur":true},{"d":"ਸਲੋਕ ਸਹਸਕ੍ਰਿਤੀ … ਸਲੋਕ ਸੇਖ ਫਰੀਦ","e":"Salok Sahasakritī to Salok Farīd · aṅgs 1353–1384","h":"guru-granth-sahib-66.html","cur":false},{"d":"ਸਵਈਏ","e":"Savaiye · aṅgs 1385–1409","h":"guru-granth-sahib-67.html","cur":false},{"d":"ਸਲੋਕ ਵਾਰਾਂ ਤੇ ਵਧੀਕ … ਰਾਗ ਮਾਲਾ","e":"Saloks beyond the Vārs to Rāg Mālā · aṅgs 1410–1430","h":"guru-granth-sahib-68.html","cur":false}],"flow":{"prev":{"d":"ਪ੍ਰਭਾਤੀ","e":"Rāg Prabhātī · aṅgs 1327–1351","h":"guru-granth-sahib-64.html"},"next":{"d":"ਸਲੋਕ ਸਹਸਕ੍ਰਿਤੀ … ਸਲੋਕ ਸੇਖ ਫਰੀਦ","e":"Salok Sahasakritī to Salok Farīd · aṅgs 1353–1384","h":"guru-granth-sahib-66.html"},"toc":"guru-granth-sahib.html","term":"part"}}</script>
+<script src="grantha.js"></script>
+</body>
+</html>

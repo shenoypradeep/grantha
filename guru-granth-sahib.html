@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sri Guru Granth Sāhib · Vedic Space</title>
+<meta name="description" content="Vedic Space Granthālaya: Sanskrit texts verse by verse, in Devanāgarī with transliteration, word-by-word meaning and translation.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script>try{var t=localStorage.getItem("vs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Gurmukhi:wght@400;600&family=Noto+Serif+Kannada:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="library.css">
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="./" title="Granthālaya · Vedic Space">
+      <img src="assets/logo-128.png" alt="Vedic Space" width="32" height="32">
+      <span class="brand-name">Vedic Space</span>
+    </a>
+    <div class="sec-nav" id="sec-nav" hidden>
+      <button class="sec-cur" id="sec-cur" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sec-menu" title="Go to another group or text">
+        <span id="sec-name"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+      </button>
+      <input class="sec-find" id="sec-find" type="search" placeholder="Find a text" aria-label="Find a text by its name" autocomplete="off" spellcheck="false" hidden>
+      <div class="sec-menu" id="sec-menu" role="menu" aria-label="Groups and texts"></div>
+    </div>
+    <button class="theme-btn tb-find" id="tb-find" type="button" aria-label="Find a text" title="Find a text" hidden>
+      <svg class="i-find" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="tb-links" aria-label="Site">
+      <a href="./#catalogue">Catalogue</a>
+      <a href="./#about">About</a>
+      <a class="wide" href="https://vedicspace.in">vedicspace.in</a>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</div>
+<div class="wrap">
+<header id="home">
+  <p class="trail"><a href="./">Library</a><span class="sep" aria-hidden="true">›</span><a href="./#guru-granth-sahib">Gurbāṇī — Sri Guru Granth Sāhib</a></p>
+  <h1 class="deva-title" lang="pa">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ</h1>
+  <p class="iast-title">Sri Guru Granth Sāhib</p>
+  <p class="author">The Gurus and the Bhagats · aṅgs 1–1430 · text with Roman and Devanāgarī transliteration</p>
+  <p class="about">The whole Granth, rāga by rāga, shabad by shabad, as in the SGPC text: the opening bāṇīs, the thirty-one rāgas, and the saloks, savaiye and Rāg Mālā that close it.</p>
+  <p class="begin"><a href="guru-granth-sahib-01.html">Begin with Jap, So Dar, So Purakh, Sohilā</a></p>
+</header>
+
+<section id="catalogue">
+  <div class="cat-head">
+    <h2 lang="pa">ਤਤਕਰਾ</h2>
+    <p>68 parts</p>
+  </div>
+  <div class="cat-tools" id="cat-tools">
+    <label class="filter" id="filter">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" id="f-in" placeholder="Find a text" aria-label="Find a text by its name" autocomplete="off" spellcheck="false">
+      <button class="clear" type="button" id="f-clear" aria-label="Clear">×</button>
+    </label>
+    <span class="f-count" id="f-count" aria-live="polite"></span>
+    <button type="button" id="cat-all">Open all</button>
+  </div>
+<ol class="toc">
+  <li><a href="guru-granth-sahib-01.html"><span class="n">01</span><span class="nm"><span class="d" lang="pa">ਜਪੁ · ਸੋ ਦਰੁ · ਸੋ ਪੁਰਖੁ · ਸੋਹਿਲਾ</span><span class="e">aṅgs 1–13</span></span><span class="v">53 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-02.html"><span class="n">02</span><span class="nm"><span class="d" lang="pa">ਸਿਰੀਰਾਗੁ</span><span class="e">aṅgs 14–40</span></span><span class="v">66 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-03.html"><span class="n">03</span><span class="nm"><span class="d" lang="pa">ਸਿਰੀਰਾਗੁ</span><span class="e">aṅgs 40–66</span></span><span class="v">54 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-04.html"><span class="n">04</span><span class="nm"><span class="d" lang="pa">ਸਿਰੀਰਾਗੁ</span><span class="e">aṅgs 66–93</span></span><span class="v">95 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-05.html"><span class="n">05</span><span class="nm"><span class="d" lang="pa">ਮਾਝ</span><span class="e">aṅgs 94–122</span></span><span class="v">72 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-06.html"><span class="n">06</span><span class="nm"><span class="d" lang="pa">ਮਾਝ</span><span class="e">aṅgs 122–150</span></span><span class="v">122 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-07.html"><span class="n">07</span><span class="nm"><span class="d" lang="pa">ਗਉੜੀ</span><span class="e">aṅgs 151–178</span></span><span class="v">78 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-08.html"><span class="n">08</span><span class="nm"><span class="d" lang="pa">ਗਉੜੀ</span><span class="e">aṅgs 178–200</span></span><span class="v">94 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-09.html"><span class="n">09</span><span class="nm"><span class="d" lang="pa">ਗਉੜੀ</span><span class="e">aṅgs 200–227</span></span><span class="v">93 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-10.html"><span class="n">10</span><span class="nm"><span class="d" lang="pa">ਗਉੜੀ</span><span class="e">aṅgs 227–253</span></span><span class="v">73 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-11.html"><span class="n">11</span><span class="nm"><span class="d" lang="pa">ਗਉੜੀ</span><span class="e">aṅgs 253–274</span></span><span class="v">155 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-12.html"><span class="n">12</span><span class="nm"><span class="d" lang="pa">ਗਉੜੀ</span><span class="e">aṅgs 274–294</span></span><span class="v">129 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-13.html"><span class="n">13</span><span class="nm"><span class="d" lang="pa">ਗਉੜੀ</span><span class="e">aṅgs 294–321</span></span><span class="v">194 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-14.html"><span class="n">14</span><span class="nm"><span class="d" lang="pa">ਗਉੜੀ</span><span class="e">aṅgs 321–346</span></span><span class="v">100 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-15.html"><span class="n">15</span><span class="nm"><span class="d" lang="pa">ਆਸਾ</span><span class="e">aṅgs 347–373</span></span><span class="v">79 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-16.html"><span class="n">16</span><span class="nm"><span class="d" lang="pa">ਆਸਾ</span><span class="e">aṅgs 373–399</span></span><span class="v">101 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-17.html"><span class="n">17</span><span class="nm"><span class="d" lang="pa">ਆਸਾ</span><span class="e">aṅgs 399–426</span></span><span class="v">81 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-18.html"><span class="n">18</span><span class="nm"><span class="d" lang="pa">ਆਸਾ</span><span class="e">aṅgs 426–461</span></span><span class="v">53 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-19.html"><span class="n">19</span><span class="nm"><span class="d" lang="pa">ਆਸਾ</span><span class="e">aṅgs 461–488</span></span><span class="v">136 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-20.html"><span class="n">20</span><span class="nm"><span class="d" lang="pa">ਗੂਜਰੀ</span><span class="e">aṅgs 489–510</span></span><span class="v">71 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-21.html"><span class="n">21</span><span class="nm"><span class="d" lang="pa">ਗੂਜਰੀ</span><span class="e">aṅgs 510–526</span></span><span class="v">123 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-22.html"><span class="n">22</span><span class="nm"><span class="d" lang="pa">ਦੇਵਗੰਧਾਰੀ</span><span class="e">aṅgs 527–536</span></span><span class="v">47 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-23.html"><span class="n">23</span><span class="nm"><span class="d" lang="pa">ਬਿਹਾਗੜਾ</span><span class="e">aṅgs 537–556</span></span><span class="v">80 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-24.html"><span class="n">24</span><span class="nm"><span class="d" lang="pa">ਵਡਹੰਸੁ</span><span class="e">aṅgs 557–575</span></span><span class="v">39 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-25.html"><span class="n">25</span><span class="nm"><span class="d" lang="pa">ਵਡਹੰਸੁ</span><span class="e">aṅgs 575–594</span></span><span class="v">84 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-26.html"><span class="n">26</span><span class="nm"><span class="d" lang="pa">ਸੋਰਠਿ</span><span class="e">aṅgs 595–619</span></span><span class="v">76 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-27.html"><span class="n">27</span><span class="nm"><span class="d" lang="pa">ਸੋਰਠਿ</span><span class="e">aṅgs 619–638</span></span><span class="v">69 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-28.html"><span class="n">28</span><span class="nm"><span class="d" lang="pa">ਸੋਰਠਿ</span><span class="e">aṅgs 639–659</span></span><span class="v">114 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-29.html"><span class="n">29</span><span class="nm"><span class="d" lang="pa">ਧਨਾਸਰੀ</span><span class="e">aṅgs 660–677</span></span><span class="v">55 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-30.html"><span class="n">30</span><span class="nm"><span class="d" lang="pa">ਧਨਾਸਰੀ</span><span class="e">aṅgs 677–695</span></span><span class="v">63 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-31.html"><span class="n">31</span><span class="nm"><span class="d" lang="pa">ਜੈਤਸਰੀ</span><span class="e">aṅgs 696–710</span></span><span class="v">79 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-32.html"><span class="n">32</span><span class="nm"><span class="d" lang="pa">ਟੋਡੀ</span><span class="e">aṅgs 711–718</span></span><span class="v">34 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-33.html"><span class="n">33</span><span class="nm"><span class="d" lang="pa">ਬੈਰਾੜੀ</span><span class="e">aṅgs 719–720</span></span><span class="v">7 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-34.html"><span class="n">34</span><span class="nm"><span class="d" lang="pa">ਤਿਲੰਗ</span><span class="e">aṅgs 721–727</span></span><span class="v">20 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-35.html"><span class="n">35</span><span class="nm"><span class="d" lang="pa">ਸੂਹੀ</span><span class="e">aṅgs 728–748</span></span><span class="v">75 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-36.html"><span class="n">36</span><span class="nm"><span class="d" lang="pa">ਸੂਹੀ</span><span class="e">aṅgs 748–772</span></span><span class="v">38 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-37.html"><span class="n">37</span><span class="nm"><span class="d" lang="pa">ਸੂਹੀ</span><span class="e">aṅgs 773–794</span></span><span class="v">94 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-38.html"><span class="n">38</span><span class="nm"><span class="d" lang="pa">ਬਿਲਾਵਲੁ</span><span class="e">aṅgs 795–815</span></span><span class="v">74 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-39.html"><span class="n">39</span><span class="nm"><span class="d" lang="pa">ਬਿਲਾਵਲੁ</span><span class="e">aṅgs 815–838</span></span><span class="v">86 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-40.html"><span class="n">40</span><span class="nm"><span class="d" lang="pa">ਬਿਲਾਵਲੁ</span><span class="e">aṅgs 838–858</span></span><span class="v">70 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-41.html"><span class="n">41</span><span class="nm"><span class="d" lang="pa">ਗੋਂਡ</span><span class="e">aṅgs 859–875</span></span><span class="v">50 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-42.html"><span class="n">42</span><span class="nm"><span class="d" lang="pa">ਰਾਮਕਲੀ</span><span class="e">aṅgs 876–898</span></span><span class="v">66 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-43.html"><span class="n">43</span><span class="nm"><span class="d" lang="pa">ਰਾਮਕਲੀ</span><span class="e">aṅgs 898–926</span></span><span class="v">42 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-44.html"><span class="n">44</span><span class="nm"><span class="d" lang="pa">ਰਾਮਕਲੀ</span><span class="e">aṅgs 926–950</span></span><span class="v">89 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-45.html"><span class="n">45</span><span class="nm"><span class="d" lang="pa">ਰਾਮਕਲੀ</span><span class="e">aṅgs 950–974</span></span><span class="v">139 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-46.html"><span class="n">46</span><span class="nm"><span class="d" lang="pa">ਨਟ</span><span class="e">aṅgs 975–983</span></span><span class="v">25 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-47.html"><span class="n">47</span><span class="nm"><span class="d" lang="pa">ਮਾਲੀ ਗਉੜਾ</span><span class="e">aṅgs 984–988</span></span><span class="v">17 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-48.html"><span class="n">48</span><span class="nm"><span class="d" lang="pa">ਮਾਰੂ</span><span class="e">aṅgs 989–1021</span></span><span class="v">84 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-49.html"><span class="n">49</span><span class="nm"><span class="d" lang="pa">ਮਾਰੂ</span><span class="e">aṅgs 1021–1050</span></span><span class="v">27 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-50.html"><span class="n">50</span><span class="nm"><span class="d" lang="pa">ਮਾਰੂ</span><span class="e">aṅgs 1050–1077</span></span><span class="v">26 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-51.html"><span class="n">51</span><span class="nm"><span class="d" lang="pa">ਮਾਰੂ</span><span class="e">aṅgs 1077–1106</span></span><span class="v">185 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-52.html"><span class="n">52</span><span class="nm"><span class="d" lang="pa">ਤੁਖਾਰੀ</span><span class="e">aṅgs 1107–1117</span></span><span class="v">27 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-53.html"><span class="n">53</span><span class="nm"><span class="d" lang="pa">ਕੇਦਾਰਾ</span><span class="e">aṅgs 1118–1124</span></span><span class="v">25 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-54.html"><span class="n">54</span><span class="nm"><span class="d" lang="pa">ਭੈਰਉ</span><span class="e">aṅgs 1125–1147</span></span><span class="v">75 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-55.html"><span class="n">55</span><span class="nm"><span class="d" lang="pa">ਭੈਰਉ</span><span class="e">aṅgs 1147–1167</span></span><span class="v">57 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-56.html"><span class="n">56</span><span class="nm"><span class="d" lang="pa">ਬਸੰਤੁ</span><span class="e">aṅgs 1168–1182</span></span><span class="v">47 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-57.html"><span class="n">57</span><span class="nm"><span class="d" lang="pa">ਬਸੰਤੁ</span><span class="e">aṅgs 1182–1196</span></span><span class="v">43 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-58.html"><span class="n">58</span><span class="nm"><span class="d" lang="pa">ਸਾਰਗ</span><span class="e">aṅgs 1197–1228</span></span><span class="v">140 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-59.html"><span class="n">59</span><span class="nm"><span class="d" lang="pa">ਸਾਰਗ</span><span class="e">aṅgs 1228–1253</span></span><span class="v">146 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-60.html"><span class="n">60</span><span class="nm"><span class="d" lang="pa">ਮਲਾਰ</span><span class="e">aṅgs 1254–1275</span></span><span class="v">65 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-61.html"><span class="n">61</span><span class="nm"><span class="d" lang="pa">ਮਲਾਰ</span><span class="e">aṅgs 1275–1293</span></span><span class="v">96 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-62.html"><span class="n">62</span><span class="nm"><span class="d" lang="pa">ਕਾਨੜਾ</span><span class="e">aṅgs 1294–1318</span></span><span class="v">115 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-63.html"><span class="n">63</span><span class="nm"><span class="d" lang="pa">ਕਲਿਆਨ</span><span class="e">aṅgs 1319–1326</span></span><span class="v">22 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-64.html"><span class="n">64</span><span class="nm"><span class="d" lang="pa">ਪ੍ਰਭਾਤੀ</span><span class="e">aṅgs 1327–1351</span></span><span class="v">67 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-65.html"><span class="n">65</span><span class="nm"><span class="d" lang="pa">ਜੈਜਾਵੰਤੀ</span><span class="e">aṅgs 1352–1353</span></span><span class="v">4 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-66.html"><span class="n">66</span><span class="nm"><span class="d" lang="pa">ਸਲੋਕ ਸਹਸਕ੍ਰਿਤੀ … ਸਲੋਕ ਸੇਖ ਫਰੀਦ</span><span class="e">aṅgs 1353–1384</span></span><span class="v">436 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-67.html"><span class="n">67</span><span class="nm"><span class="d" lang="pa">ਸਵਈਏ</span><span class="e">aṅgs 1385–1409</span></span><span class="v">142 shabads</span></a></li>
+  <li><a href="guru-granth-sahib-68.html"><span class="n">68</span><span class="nm"><span class="d" lang="pa">ਸਲੋਕ ਵਾਰਾਂ ਤੇ ਵਧੀਕ … ਰਾਗ ਮਾਲਾ</span><span class="e">aṅgs 1410–1430</span></span><span class="v">66 shabads</span></a></li>
+</ol>
+  <p class="f-none" id="f-none">No text of that name in the library yet.</p>
+</section>
+
+<footer>
+  <p>Vedic Space Granthālaya · <a href="https://vedicspace.in">vedicspace.in</a> ·
+     <a href="https://vishnu.vedicspace.in">Viṣṇu Sahasranāma</a> ·
+     <a href="https://blogs.vedicspace.in">Blogs</a></p>
+  <p>Sanskrit texts and analysis: Digital Corpus of Sanskrit (CC BY 4.0). Śaṅkara's bhāṣya: GRETIL e-texts (CC BY-NC-SA 4.0). Sri Guru Granth Sāhib: Gurbani text from the Shabad OS database (after the SGPC Shabadaarth).
+     Dictionaries: Cologne Digital Sanskrit Dictionaries (CC BY-NC-SA 3.0). Meanings and translations: Vedic Space drafts prepared with Claude, awaiting review.</p>
+  <p>Vedic Space's additions are released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, for non-commercial use only.</p>
+</footer>
+</div>
+<script src="library.js"></script>
+</body>
+</html>

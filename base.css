@@ -3,7 +3,7 @@
 :root{
   --ink:#2b2420; --soft:#6f655c; --faint:#a1968b; --line:#e7dfd4; --paper:#fdfaf5; --card:#fffdf9;
   --accent:#9a4a1c; --accent-soft:#f5e6d8; --on:#9a4a1c; --off:#d8cfc4;
-  --deva:"Tiro Devanagari Sanskrit","Noto Serif Devanagari",serif;
+  --deva:"Tiro Devanagari Sanskrit","Noto Serif Gurmukhi","Noto Serif Kannada","Noto Serif Devanagari",serif;
   --latin:"Noto Serif",Georgia,serif;
 }
 /* dark palette: follows the device unless the reader picked a theme with the switch */

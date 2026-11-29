@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!-- Vedic Space Grantha · the reader page. The look is in vsgh/base.css and vsgh/grantha.css, the
+     behaviour in vsgh/grantha.js (one copy for the whole site). This file is only the frame that
+     pipeline/reader.py fills with a text's markup. -->
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rāg Bairāṛī · aṅgs 719–720 · Sri Guru Granth Sāhib · Vedic Space</title>
+<meta name="description" content="Sri Guru Granth Sāhib, Rāg Bairāṛī · aṅgs 719–720: the Gurbani text line by line, with transliteration, word-by-word meaning and translation.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script>try{var t=localStorage.getItem("vs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var f=JSON.parse(localStorage.getItem("vs-grantha-focus")||"{}");if(f.on||/^#(first|last)$/.test(location.hash))document.documentElement.classList.add("pre-focus");}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Gurmukhi:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="grantha.css">
+</head>
+<body class="show-iast show-lg">
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="./" title="Grantha · Vedic Space">
+      <img src="assets/logo-128.png" alt="Vedic Space" width="32" height="32">
+      <span class="brand-name">Vedic Space</span>
+    </a>
+    <div class="sec-nav" id="sec-nav" hidden>
+      <button class="sec-cur" id="sec-cur" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sec-menu" title="Go to another section">
+        <span class="sec-short" id="sec-short" lang="pa" hidden></span><span id="sec-name" lang="pa"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+      </button>
+      <div class="sec-menu" id="sec-menu" role="menu" aria-label="Sections"></div>
+    </div>
+    <div class="tb-slot" id="tb-slot" aria-label="Display" inert></div>
+    <span class="tb-title" id="tb-title" lang="pa" aria-hidden="true"></span>
+  </div>
+</div>
+<div class="wrap">
+<header>
+  <p class="trail" id="trail"><a href="./">Library</a><span class="sep" aria-hidden="true">›</span><a href="./#guru-granth-sahib">Gurbāṇī — Sri Guru Granth Sāhib</a><span class="sep" aria-hidden="true">›</span><a href="guru-granth-sahib.html">Sri Guru Granth Sāhib</a></p>
+  <h1 class="deva-title" id="t-deva">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ</h1>
+  <p class="iast-title" id="t-iast">Sri Guru Granth Sāhib</p>
+  <p class="en-title" id="t-en"></p>
+  <p class="author" id="t-author">The Gurus and the Bhagats · aṅgs 1–1430 · text with Roman and Devanāgarī transliteration</p>
+  <p class="about" id="about"></p>
+  <nav class="ch-top" id="ch-top" aria-label="Chapters"><a href="guru-granth-sahib-32.html" rel="prev">‹ Rāg Ṭoḍī</a><a class="all" href="guru-granth-sahib.html">All parts</a><a href="guru-granth-sahib-34.html" rel="next">Rāg Tilang ›</a></nav>
+</header>
+<div class="pioneer-row">
+  <a class="pioneer" href="#credits" data-thanks title="Sources and credits">
+    <span class="pn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg></span>
+    <span class="pn-tx"><span class="pn-k">Source</span><span class="pn-t">Shabad OS database (SGPC text)</span></span>
+    <svg class="pn-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</div>
+<nav class="bar" aria-label="Display">
+  <button class="sw" data-pref="iast" aria-pressed="false"><span class="k"></span>Roman</button>
+  <button class="sw" data-pref="pd" aria-pressed="false"><span class="k"></span><span class="lf">Devanāgarī</span><span class="ls">देव</span></button>
+  
+  <button class="theme-btn focus-btn" type="button" data-focus-toggle aria-pressed="false" aria-label="Focus: one verse at a time" title="Focus: one verse at a time">
+    <svg class="i-max" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    <svg class="i-min" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+  </button>
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+  </button>
+  <a class="theme-btn thanks-btn" href="#credits" data-thanks aria-label="Sources and credits" title="Sources and credits">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nm" d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg>
+  </a>
+</nav>
+<div class="focus-meta" id="focus-meta" aria-live="polite"><div class="fm-sec" id="fm-sec"></div><div class="fm-n" id="fm-n"></div></div>
+<main id="verses">
+<div class="section"><div class="sd">ਬੈਰਾੜੀ</div><div class="si">bairāṛī · Rāg Bairāṛī</div></div>
+<article class="verse" id="v1" data-label="aṅg 719" data-src="0" data-ref="0"><div class="vhead"><span class="tag">aṅg 719</span></div><div class="sa">ਰਾਗੁ ਬੈਰਾੜੀ ਮਹਲਾ ੪ ਘਰੁ ੧ ਦੁਪਦੇ ॥
+ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥
+ਸੁਨਿ ਮਨ ਅਕਥ ਕਥਾ ਹਰਿ ਨਾਮ ॥
+ਰਿਧਿ ਬੁਧਿ ਸਿਧਿ ਸੁਖ ਪਾਵਹਿ ਭਜੁ ਗੁਰਮਤਿ ਹਰਿ ਰਾਮ ਰਾਮ ॥੧॥ ਰਹਾਉ ॥
+ਨਾਨਾ ਖਿਆਨ ਪੁਰਾਨ ਜਸੁ ਊਤਮ ਖਟ ਦਰਸਨ ਗਾਵਹਿ ਰਾਮ ॥
+ਸੰਕਰ ਕ੍ਰੋੜਿ ਤੇਤੀਸ ਧਿਆਇਓ ਨਹੀ ਜਾਨਿਓ ਹਰਿ ਮਰਮਾਮ ॥੧॥
+ਸੁਰਿ ਨਰ ਗਣ ਗੰਧ੍ਰਬ ਜਸੁ ਗਾਵਹਿ ਸਭ ਗਾਵਤ ਜੇਤ ਉਪਾਮ ॥
+ਨਾਨਕ ਕ੍ਰਿਪਾ ਕਰੀ ਹਰਿ ਜਿਨ ਕਉ ਤੇ ਸੰਤ ਭਲੇ ਹਰਿ ਰਾਮ ॥੨॥੧॥</div><div class="iast">rāgu bairāṛī mahalā 4 gharu 1 dupade ||
+ੴ satigur prasādi ||
+suni man akath kathā hari nām ||
+ridhi budhi sidhi sukh pāvahi bhaju guramati hari rām rām ||1|| rahāu ||
+nānā khiān purān jasu ūtam khaṭ darasan gāvahi rām ||
+saṃkar kroṛi tetīs dhiāio nahī jānio hari maramām ||1||
+suri nar gaṇ gaṃdhrab jasu gāvahi sabh gāvat jet upām ||
+nānak kripā karī hari jin kau te saṃt bhale hari rām ||2||1||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">रागु बैराड़ी महला ४ घरु १ दुपदे ॥<br>ੴ सतिगुर प्रसादि ॥<br>सुनि मन अकथ कथा हरि नाम ॥<br>रिधि बुधि सिधि सुख पावहि भजु गुरमति हरि राम राम ॥१॥ रहाउ ॥<br>नाना खिआन पुरान जसु ऊतम खट दरसन गावहि राम ॥<br>संकर क्रोड़ि तेतीस धिआइओ नही जानिओ हरि मरमाम ॥१॥<br>सुरि नर गण गंध्रब जसु गावहि सभ गावत जेत उपाम ॥<br>नानक क्रिपा करी हरि जिन कउ ते संत भले हरि राम ॥२॥१॥</div><div class="pd-i"></div></div><div class="tr">Rāg Bairāṛī, Mahalā 4, ghar 1, dupade. One Oaṅkār, by the grace of the true Guru. Listen, mind, to the untold story of Hari&#x27;s Name. You will gain riches, understanding, powers and peace: through the Guru&#x27;s teaching worship Hari, Rām, Rām. (Pause.) Many tales, the Purāṇas, sing his high praise; the six systems sing Rām. Śaṅkara and the thirty-three crores meditated on him; they did not know Hari&#x27;s secret. Gods, men, the gaṇas and gandharvas sing his praise; all that he has created sing. Nānak, those on whom Hari has shown mercy: they are the good saints of Hari, Rām.</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">3</sup>O mind! Or: O beloved! Hearing the stories of the (akath) Supreme Lord, repeat Hari&#x27;s Name, <sup class="ln">4</sup>by which you may gain the riches, all understanding, and again the joy of the powers; therefore through the Gurus&#x27; teaching worship, that is repeat, the Name of Hari, the (rām) pervading. (Pause.) <sup class="ln">5</sup>He whose excellent praise the eighteen Purāṇas sing with many kinds of tales and episodes, and again that Rām whom the six śāstras sing; <sup class="ln">6</sup>on whom the thirty-three crores of gods, beginning from Śiva ji, have meditated, yet they have not known the (maramām) secret of that Hari; <sup class="ln">7</sup>whose praise all sing, the (suri) gods, men, gaṇas, gandharvas and the rest; and as many as are (upām) created by Hari, all of them sing. <sup class="ln">8</sup>The Guru says: Those to whom Hari has shown mercy, they alone are the good, that is the excellent, saints of Hari, Rām.</p><p><b>Note</b> Line 3: akath (‘untold’) is glossed as the Supreme Lord: the stories of the Lord.</p><p>Line 5: purān is read as the eighteen Purāṇas, khaṭ darsan as the six śāstras.</p><p>Line 8: the ṭīkā has no closing bridge here.</p></div></article>
+<article class="verse" id="v2" data-label="aṅg 719" data-src="0" data-ref="1"><div class="vhead"><span class="tag">aṅg 719</span></div><div class="sa">ਬੈਰਾੜੀ ਮਹਲਾ ੪ ॥
+ਮਨ ਮਿਲਿ ਸੰਤ ਜਨਾ ਜਸੁ ਗਾਇਓ ॥
+ਹਰਿ ਹਰਿ ਰਤਨੁ ਰਤਨੁ ਹਰਿ ਨੀਕੋ ਗੁਰਿ ਸਤਿਗੁਰਿ ਦਾਨੁ ਦਿਵਾਇਓ ॥੧॥ ਰਹਾਉ ॥
+ਤਿਸੁ ਜਨ ਕਉ ਮਨੁ ਤਨੁ ਸਭੁ ਦੇਵਉ ਜਿਨਿ ਹਰਿ ਹਰਿ ਨਾਮੁ ਸੁਨਾਇਓ ॥
+ਧਨੁ ਮਾਇਆ ਸੰਪੈ ਤਿਸੁ ਦੇਵਉ ਜਿਨਿ ਹਰਿ ਮੀਤੁ ਮਿਲਾਇਓ ॥੧॥
+ਖਿਨੁ ਕਿੰਚਿਤ ਕ੍ਰਿਪਾ ਕਰੀ ਜਗਦੀਸਰਿ ਤਬ ਹਰਿ ਹਰਿ ਹਰਿ ਜਸੁ ਧਿਆਇਓ ॥
+ਜਨ ਨਾਨਕ ਕਉ ਹਰਿ ਭੇਟੇ ਸੁਆਮੀ ਦੁਖੁ ਹਉਮੈ ਰੋਗੁ ਗਵਾਇਓ ॥੨॥੨॥</div><div class="iast">bairāṛī mahalā 4 ||
+man mili saṃt janā jasu gāio ||
+hari hari ratanu ratanu hari nīko guri satiguri dānu divāio ||1|| rahāu ||
+tisu jan kau manu tanu sabhu devau jini hari hari nāmu sunāio ||
+dhanu māiā saṃpai tisu devau jini hari mītu milāio ||1||
+khinu kiṃcit kripā karī jagadīsari tab hari hari hari jasu dhiāio ||
+jan nānak kau hari bheṭe suāmī dukhu haumai rogu gavāio ||2||2||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">बैराड़ी महला ४ ॥<br>मन मिलि संत जना जसु गाइओ ॥<br>हरि हरि रतनु रतनु हरि नीको गुरि सतिगुरि दानु दिवाइओ ॥१॥ रहाउ ॥<br>तिसु जन कउ मनु तनु सभु देवउ जिनि हरि हरि नामु सुनाइओ ॥<br>धनु माइआ संपै तिसु देवउ जिनि हरि मीतु मिलाइओ ॥१॥<br>खिनु किंचित क्रिपा करी जगदीसरि तब हरि हरि हरि जसु धिआइओ ॥<br>जन नानक कउ हरि भेटे सुआमी दुखु हउमै रोगु गवाइओ ॥२॥२॥</div><div class="pd-i"></div></div><div class="tr">Bairāṛī, Mahalā 4. Mind, meeting the saints I sang his praise. Hari, Hari, the jewel, the excellent jewel Hari: the Guru, the True Guru, gave the gift. (Pause.) To that man I give mind, body, all, who made me hear the Name Hari, Hari. Wealth, Māyā, property I give to him who made me meet Hari, the friend. When the Lord of the world showed even a little mercy for an instant, then I meditated on Hari, Hari, Hari&#x27;s praise. Hari the Master met servant Nānak; the pain, the illness of ego, is gone.</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">2</sup>O mind! Meet those saints who have sung Hari&#x27;s praise. <sup class="ln">3</sup>To them Hari, through the (guri) great, or worshipful, True Gurus, has had given the jewel of the Name Hari, Hari, among jewels of every kind. (Pause.) <sup class="ln">4</sup>To that saint I give my body, mind and all, who has made me hear Hari&#x27;s Name, Hari. <sup class="ln">5</sup>Wealth, elephants, horses and the rest, and Māyā in coin, all I give to him who has made me meet Hari, the friend. <sup class="ln">6</sup>In the instant when the Lord of the world showed mercy on me even a (kiñcit) little, then I meditated with mind and speech on Hari&#x27;s Name, Hari, Hari, and his praise. <sup class="ln">7</sup>The Guru says: When Hari the Master met me, the servant, then I lost the pain of birth, death and the rest, and the illness of ego.</p><p><b>Note</b> Line 3: guri is glossed ‘great, or worshipful’; hari hari is read as har prakār, ‘of every kind’.</p><p>Line 5: dhanu is read as elephants, horses and the like, māiā as cash.</p><p>Line 7: the ṭīkā has no closing bridge here.</p></div></article>
+<article class="verse" id="v3" data-label="aṅg 719" data-src="0" data-ref="2"><div class="vhead"><span class="tag">aṅg 719</span></div><div class="sa">ਬੈਰਾੜੀ ਮਹਲਾ ੪ ॥
+ਹਰਿ ਜਨੁ ਰਾਮ ਨਾਮ ਗੁਨ ਗਾਵੈ ॥
+ਜੇ ਕੋਈ ਨਿੰਦ ਕਰੇ ਹਰਿ ਜਨ ਕੀ ਅਪੁਨਾ ਗੁਨੁ ਨ ਗਵਾਵੈ ॥੧॥ ਰਹਾਉ ॥
+ਜੋ ਕਿਛੁ ਕਰੇ ਸੁ ਆਪੇ ਸੁਆਮੀ ਹਰਿ ਆਪੇ ਕਾਰ ਕਮਾਵੈ ॥
+ਹਰਿ ਆਪੇ ਹੀ ਮਤਿ ਦੇਵੈ ਸੁਆਮੀ ਹਰਿ ਆਪੇ ਬੋਲਿ ਬੁਲਾਵੈ ॥੧॥
+ਹਰਿ ਆਪੇ ਪੰਚ ਤਤੁ ਬਿਸਥਾਰਾ ਵਿਚਿ ਧਾਤੂ ਪੰਚ ਆਪਿ ਪਾਵੈ ॥
+ਜਨ ਨਾਨਕ ਸਤਿਗੁਰੁ ਮੇਲੇ ਆਪੇ ਹਰਿ ਆਪੇ ਝਗਰੁ ਚੁਕਾਵੈ ॥੨॥੩॥</div><div class="iast">bairāṛī mahalā 4 ||
+hari janu rām nām gun gāvai ||
+je koī niṃd kare hari jan kī apunā gunu na gavāvai ||1|| rahāu ||
+jo kichu kare su āpe suāmī hari āpe kār kamāvai ||
+hari āpe hī mati devai suāmī hari āpe boli bulāvai ||1||
+hari āpe paṃc tatu bisathārā vici dhātū paṃc āpi pāvai ||
+jan nānak satiguru mele āpe hari āpe jhagaru cukāvai ||2||3||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">बैराड़ी महला ४ ॥<br>हरि जनु राम नाम गुन गावै ॥<br>जे कोई निंद करे हरि जन की अपुना गुनु न गवावै ॥१॥ रहाउ ॥<br>जो किछु करे सु आपे सुआमी हरि आपे कार कमावै ॥<br>हरि आपे ही मति देवै सुआमी हरि आपे बोलि बुलावै ॥१॥<br>हरि आपे पंच ततु बिसथारा विचि धातू पंच आपि पावै ॥<br>जन नानक सतिगुरु मेले आपे हरि आपे झगरु चुकावै ॥२॥३॥</div><div class="pd-i"></div></div><div class="tr">Bairāṛī, Mahalā 4. Hari&#x27;s servant sings the virtues of Rām&#x27;s Name. If anyone slanders Hari&#x27;s servant, he does not lose his own virtue. (Pause.) Whatever is done, the Master himself does; Hari himself does the work. Hari the Master himself gives understanding; Hari himself makes one speak. Hari himself spread out the five elements; he himself put the five passions in them. Servant Nānak: he himself joins one to the True Guru; Hari himself ends the quarrel.</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">2</sup>The saint of Hari who sings Rām&#x27;s Name and praise: <sup class="ln">3</sup>whatever man slanders that servant of Hari, that saint does not lose, even towards them, his own virtue, the form of doing good; for their conviction is such: (Pause.) <sup class="ln">4</sup>Whatever happens, the Master himself does it, and Hari himself does all the work. <sup class="ln">5</sup>Hari himself gives understanding to all, and Hari himself makes the (boli) words be spoken. <sup class="ln">6</sup>Hari himself has made the (bisathārā) spread of this world out of the five elements, and in the heart of these jīvas he himself puts the five passions, lust, anger and the rest. <sup class="ln">7</sup>The Guru says: Hari himself joins his servants to the True Guru; joining them to him, Hari himself ends the quarrel of the doctrines, or of lust and the rest.</p><p><b>Note</b> Line 3: the saint keeps his virtue of doing good even towards the slanderer.</p><p>Line 6: the five dhātū are read as lust, anger and the rest.</p><p>Line 7: jhagaru is read as the quarrel of doctrines, or of the passions. The ṭīkā has no closing bridge here.</p></div></article>
+<article class="verse" id="v4" data-label="aṅg 720" data-src="0" data-ref="3"><div class="vhead"><span class="tag">aṅg 720</span></div><div class="sa">ਬੈਰਾੜੀ ਮਹਲਾ ੪ ॥
+ਜਪਿ ਮਨ ਰਾਮ ਨਾਮੁ ਨਿਸਤਾਰਾ ॥
+ਕੋਟ ਕੋਟੰਤਰ ਕੇ ਪਾਪ ਸਭਿ ਖੋਵੈ ਹਰਿ ਭਵਜਲੁ ਪਾਰਿ ਉਤਾਰਾ ॥੧॥ ਰਹਾਉ ॥
+ਕਾਇਆ ਨਗਰਿ ਬਸਤ ਹਰਿ ਸੁਆਮੀ ਹਰਿ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਨਿਰੰਕਾਰਾ ॥
+ਹਰਿ ਨਿਕਟਿ ਬਸਤ ਕਛੁ ਨਦਰਿ ਨ ਆਵੈ ਹਰਿ ਲਾਧਾ ਗੁਰ ਵੀਚਾਰਾ ॥੧॥
+ਹਰਿ ਆਪੇ ਸਾਹੁ ਸਰਾਫੁ ਰਤਨੁ ਹੀਰਾ ਹਰਿ ਆਪਿ ਕੀਆ ਪਾਸਾਰਾ ॥
+ਨਾਨਕ ਜਿਸੁ ਕ੍ਰਿਪਾ ਕਰੇ ਸੁ ਹਰਿ ਨਾਮੁ ਵਿਹਾਝੇ ਸੋ ਸਾਹੁ ਸਚਾ ਵਣਜਾਰਾ ॥੨॥੪॥</div><div class="iast">bairāṛī mahalā 4 ||
+japi man rām nāmu nisatārā ||
+koṭ koṭaṃtar ke pāp sabhi khovai hari bhavajalu pāri utārā ||1|| rahāu ||
+kāiā nagari basat hari suāmī hari nirabhau niravairu niraṃkārā ||
+hari nikaṭi basat kachu nadari na āvai hari lādhā gur vīcārā ||1||
+hari āpe sāhu sarāphu ratanu hīrā hari āpi kīā pāsārā ||
+nānak jisu kripā kare su hari nāmu vihājhe so sāhu sacā vaṇajārā ||2||4||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">बैराड़ी महला ४ ॥<br>जपि मन राम नामु निसतारा ॥<br>कोट कोटंतर के पाप सभि खोवै हरि भवजलु पारि उतारा ॥१॥ रहाउ ॥<br>काइआ नगरि बसत हरि सुआमी हरि निरभउ निरवैरु निरंकारा ॥<br>हरि निकटि बसत कछु नदरि न आवै हरि लाधा गुर वीचारा ॥१॥<br>हरि आपे साहु सराफु रतनु हीरा हरि आपि कीआ पासारा ॥<br>नानक जिसु क्रिपा करे सु हरि नामु विहाझे सो साहु सचा वणजारा ॥२॥४॥</div><div class="pd-i"></div></div><div class="tr">Bairāṛī, Mahalā 4. Mind, repeat Rām&#x27;s Name: release. It removes all the sins of millions upon millions; Hari carries one across the world-ocean. (Pause.) In the city of the body dwells Hari the Master, Hari fearless, without enmity, formless. Hari dwells near, yet he is not seen at all; Hari is found by reflection on the Guru. Hari himself is the banker, the assayer, the jewel, the diamond; Hari himself made the expanse. Nānak, he on whom he shows mercy buys Hari&#x27;s Name; he is the true banker, the trader.</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">2</sup>O mind! Repeat Rām&#x27;s Name; by that alone release will come. <sup class="ln">3</sup>Hari alone (khovai) removes wholly the sins of millions upon millions of births, and again Hari alone is the one who carries across the world-ocean. (Pause.) <sup class="ln">4</sup>In the one city of the body that Hari, the Master, dwells, who is fearless, without enmity, formless. <sup class="ln">5</sup>That Hari ever dwells near, but without the Gurus his form is not seen at all; that Hari I have (lādhā) found by reflecting through the Gurus. <sup class="ln">6</sup>Hari himself, being the banker in the form of the Guru and the assayer in the form of the saint, is the giver of the jewel, of the form of dispassion, and of the diamond, of the form of knowledge; and Hari himself has made this expanse of the form of the world. <sup class="ln">7</sup>The Guru says: He on whom he himself shows mercy, he alone buys his Name from the saints and the Gurus; therefore Hari himself is the true banker, the True Guru, and he himself is the true trader, of the form of the seeker.</p><p><b>Note</b> Line 6: the banker is read as the Guru, the assayer as the saint, the jewel as dispassion, the diamond as knowledge.</p><p>Line 7: the true banker is read as the True Guru, the trader as the seeker (jijñāsu). The ṭīkā has no closing bridge here.</p></div></article>
+<article class="verse" id="v5" data-label="aṅg 720" data-src="0" data-ref="4"><div class="vhead"><span class="tag">aṅg 720</span></div><div class="sa">ਬੈਰਾੜੀ ਮਹਲਾ ੪ ॥
+ਜਪਿ ਮਨ ਹਰਿ ਨਿਰੰਜਨੁ ਨਿਰੰਕਾਰਾ ॥
+ਸਦਾ ਸਦਾ ਹਰਿ ਧਿਆਈਐ ਸੁਖਦਾਤਾ ਜਾ ਕਾ ਅੰਤੁ ਨ ਪਾਰਾਵਾਰਾ ॥੧॥ ਰਹਾਉ ॥
+ਅਗਨਿ ਕੁੰਟ ਮਹਿ ਉਰਧ ਲਿਵ ਲਾਗਾ ਹਰਿ ਰਾਖੈ ਉਦਰ ਮੰਝਾਰਾ ॥
+ਸੋ ਐਸਾ ਹਰਿ ਸੇਵਹੁ ਮੇਰੇ ਮਨ ਹਰਿ ਅੰਤਿ ਛਡਾਵਣਹਾਰਾ ॥੧॥
+ਜਾ ਕੈ ਹਿਰਦੈ ਬਸਿਆ ਮੇਰਾ ਹਰਿ ਹਰਿ ਤਿਸੁ ਜਨ ਕਉ ਕਰਹੁ ਨਮਸਕਾਰਾ ॥
+ਹਰਿ ਕਿਰਪਾ ਤੇ ਪਾਈਐ ਹਰਿ ਜਪੁ ਨਾਨਕ ਨਾਮੁ ਅਧਾਰਾ ॥੨॥੫॥</div><div class="iast">bairāṛī mahalā 4 ||
+japi man hari niraṃjanu niraṃkārā ||
+sadā sadā hari dhiāīai sukhadātā jā kā aṃtu na pārāvārā ||1|| rahāu ||
+agani kuṃṭ mahi uradh liv lāgā hari rākhai udar maṃjhārā ||
+so aisā hari sevahu mere man hari aṃti chaḍāvaṇahārā ||1||
+jā kai hiradai basiā merā hari hari tisu jan kau karahu namasakārā ||
+hari kirapā te pāīai hari japu nānak nāmu adhārā ||2||5||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">बैराड़ी महला ४ ॥<br>जपि मन हरि निरंजनु निरंकारा ॥<br>सदा सदा हरि धिआईऐ सुखदाता जा का अंतु न पारावारा ॥१॥ रहाउ ॥<br>अगनि कुंट महि उरध लिव लागा हरि राखै उदर मंझारा ॥<br>सो ऐसा हरि सेवहु मेरे मन हरि अंति छडावणहारा ॥१॥<br>जा कै हिरदै बसिआ मेरा हरि हरि तिसु जन कउ करहु नमसकारा ॥<br>हरि किरपा ते पाईऐ हरि जपु नानक नामु अधारा ॥२॥५॥</div><div class="pd-i"></div></div><div class="tr">Bairāṛī, Mahalā 4. Mind, repeat Hari, the stainless, the formless. Ever, ever meditate on Hari, the giver of peace, whose end and limit are not found. (Pause.) In the fire-pit, upside down, your attention fixed, Hari kept you in the womb. Serve such a Hari, my mind; Hari will release you at the end. In whose heart my Hari, Hari dwells, bow to that man. By Hari&#x27;s mercy Hari&#x27;s repetition is gained; Nānak, the Name is the support.</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">2</sup>O mind! Repeat that Hari alone, who is stainless and formless. <sup class="ln">3</sup>Hari, whose far and near shores have no end, the giver of joys, should ever be meditated on with mind and speech at all times. (Pause.) <sup class="ln">4</sup>He in whom, with face upward, you were set in worship for protection from the fire of the womb: that Hari kept you from the fire within the belly. <sup class="ln">5</sup>O mind! Serve such a Hari, who at the last time is the one who releases from Yama. <sup class="ln">6</sup>In whose heart dwells the Name, of every kind, of him who is my Hari, the Master: bow to that saint. <sup class="ln">7</sup>By Hari&#x27;s mercy alone that repetition of Hari&#x27;s Name is gained from the True Gurus. The Guru says: For me there is the support of the Name alone.</p><p><b>Note</b> Line 4: the fire-pit is the fire of the womb, where the child stays face upward in worship.</p><p>Line 6: hari hari is read as har prakār, ‘of every kind’.</p><p>Line 7: the ṭīkā has no closing bridge here.</p></div></article>
+<article class="verse" id="v6" data-label="aṅg 720" data-src="0" data-ref="5"><div class="vhead"><span class="tag">aṅg 720</span></div><div class="sa">ਬੈਰਾੜੀ ਮਹਲਾ ੪ ॥
+ਜਪਿ ਮਨ ਹਰਿ ਹਰਿ ਨਾਮੁ ਨਿਤ ਧਿਆਇ ॥
+ਜੋ ਇਛਹਿ ਸੋਈ ਫਲੁ ਪਾਵਹਿ ਫਿਰਿ ਦੂਖੁ ਨ ਲਾਗੈ ਆਇ ॥੧॥ ਰਹਾਉ ॥
+ਸੋ ਜਪੁ ਸੋ ਤਪੁ ਸਾ ਬ੍ਰਤ ਪੂਜਾ ਜਿਤੁ ਹਰਿ ਸਿਉ ਪ੍ਰੀਤਿ ਲਗਾਇ ॥
+ਬਿਨੁ ਹਰਿ ਪ੍ਰੀਤਿ ਹੋਰ ਪ੍ਰੀਤਿ ਸਭ ਝੂਠੀ ਇਕ ਖਿਨ ਮਹਿ ਬਿਸਰਿ ਸਭ ਜਾਇ ॥੧॥
+ਤੂ ਬੇਅੰਤੁ ਸਰਬ ਕਲ ਪੂਰਾ ਕਿਛੁ ਕੀਮਤਿ ਕਹੀ ਨ ਜਾਇ ॥
+ਨਾਨਕ ਸਰਣਿ ਤੁਮੑਾਰੀ ਹਰਿ ਜੀਉ ਭਾਵੈ ਤਿਵੈ ਛਡਾਇ ॥੨॥੬॥</div><div class="iast">bairāṛī mahalā 4 ||
+japi man hari hari nāmu nit dhiāi ||
+jo ichahi soī phalu pāvahi phiri dūkhu na lāgai āi ||1|| rahāu ||
+so japu so tapu sā brat pūjā jitu hari siu prīti lagāi ||
+binu hari prīti hor prīti sabh jhūṭhī ik khin mahi bisari sabh jāi ||1||
+tū beaṃtu sarab kal pūrā kichu kīmati kahī na jāi ||
+nānak saraṇi tumhārī hari jīu bhāvai tivai chaḍāi ||2||6||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">बैराड़ी महला ४ ॥<br>जपि मन हरि हरि नामु नित धिआइ ॥<br>जो इछहि सोई फलु पावहि फिरि दूखु न लागै आइ ॥१॥ रहाउ ॥<br>सो जपु सो तपु सा ब्रत पूजा जितु हरि सिउ प्रीति लगाइ ॥<br>बिनु हरि प्रीति होर प्रीति सभ झूठी इक खिन महि बिसरि सभ जाइ ॥१॥<br>तू बेअंतु सरब कल पूरा किछु कीमति कही न जाइ ॥<br>नानक सरणि तुम्हारी हरि जीउ भावै तिवै छडाइ ॥२॥६॥</div><div class="pd-i"></div></div><div class="tr">Bairāṛī, Mahalā 4. Mind, repeat Hari, Hari&#x27;s Name; meditate daily. Whatever you wish, that fruit you will gain; no pain will come to touch you again. (Pause.) That is repetition, that austerity, that the vow and worship, by which love is fixed on Hari. Without Hari&#x27;s love all other love is false; in an instant all is forgotten. You are endless, full of every power; your worth cannot be told at all. Nānak is in your shelter, Hari ji; as it pleases you, release me.</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">2</sup>O mind! Meditate daily on Hari, and repeat Hari&#x27;s Name. <sup class="ln">3</sup>By that repetition you will gain whatever fruit you wish, and again the pain of birth, death and the rest will not come and touch you. (Pause.) <sup class="ln">4</sup>That alone is repetition, that alone austerity; vows, worship and the other rites are excellent by which love is fixed on Hari. <sup class="ln">5</sup>Apart from the love of Hari, the love of all other things is false, for in one instant they are all forgotten. — Therefore pray thus: <sup class="ln">6</sup>You are endless, full of every power; your worth cannot be told at all. <sup class="ln">7</sup>The Guru says: O Hari! I am in your shelter; as it pleases you, so release me from the bonds of the world.</p><p><b>Note</b> Line 7: the ṭīkā has no closing bridge here.</p></div></article>
+<article class="verse" id="v7" data-label="aṅg 720" data-src="0" data-ref="6"><div class="vhead"><span class="tag">aṅg 720</span></div><div class="sa">ਰਾਗੁ ਬੈਰਾੜੀ ਮਹਲਾ ੫ ਘਰੁ ੧ ॥
+ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥
+ਸੰਤ ਜਨਾ ਮਿਲਿ ਹਰਿ ਜਸੁ ਗਾਇਓ ॥
+ਕੋਟਿ ਜਨਮ ਕੇ ਦੂਖ ਗਵਾਇਓ ॥੧॥ ਰਹਾਉ ॥
+ਜੋ ਚਾਹਤ ਸੋਈ ਮਨਿ ਪਾਇਓ ॥
+ਕਰਿ ਕਿਰਪਾ ਹਰਿ ਨਾਮੁ ਦਿਵਾਇਓ ॥੧॥
+ਸਰਬ ਸੂਖ ਹਰਿ ਨਾਮਿ ਵਡਾਈ ॥
+ਗੁਰ ਪ੍ਰਸਾਦਿ ਨਾਨਕ ਮਤਿ ਪਾਈ ॥੨॥੧॥੭॥</div><div class="iast">rāgu bairāṛī mahalā 5 gharu 1 ||
+ੴ satigur prasādi ||
+saṃt janā mili hari jasu gāio ||
+koṭi janam ke dūkh gavāio ||1|| rahāu ||
+jo cāhat soī mani pāio ||
+kari kirapā hari nāmu divāio ||1||
+sarab sūkh hari nāmi vaḍāī ||
+gur prasādi nānak mati pāī ||2||1||7||</div><div class="blk pd"><div class="lbl"><span>Devanāgarī</span></div><div class="pd-d" style="text-align:center">रागु बैराड़ी महला ५ घरु १ ॥<br>ੴ सतिगुर प्रसादि ॥<br>संत जना मिलि हरि जसु गाइओ ॥<br>कोटि जनम के दूख गवाइओ ॥१॥ रहाउ ॥<br>जो चाहत सोई मनि पाइओ ॥<br>करि किरपा हरि नामु दिवाइओ ॥१॥<br>सरब सूख हरि नामि वडाई ॥<br>गुर प्रसादि नानक मति पाई ॥२॥१॥७॥</div><div class="pd-i"></div></div><div class="tr">Rāg Bairāṛī, Mahalā 5, ghar 1. One Oaṅkār, by the grace of the true Guru. Meeting the saints, I sang Hari&#x27;s praise; the pains of millions of births are gone. (Pause.) What I wanted, that I gained in the mind; in mercy he had Hari&#x27;s Name given. All comforts, glory, are in Hari&#x27;s Name; by the Guru&#x27;s grace Nānak gained the understanding.</div><div class="notes"><p class="tika"><b>Ṭīkā</b> <sup class="ln">3</sup>Meeting with the saints, we have sung Hari&#x27;s praise. <sup class="ln">4</sup>By that we have lost the pains of millions of births. (Pause.) <sup class="ln">5</sup>What was wished for, that I have gained in the mind, <sup class="ln">6</sup>for Hari himself in mercy has had the gift of Hari&#x27;s Name given through the True Gurus. <sup class="ln">7</sup>By repeating that Hari&#x27;s Name all joys and glory have come; or, the glory of Hari&#x27;s Name has come; or, by the glory of Hari&#x27;s Name all joys have come to us; or, the glory of Hari&#x27;s Name, of the form of all joys, has met me. <sup class="ln">8</sup>The Guru says: By the True Gurus&#x27; mercy we have gained this teaching of repeating Hari&#x27;s Name.</p><p><b>Note</b> Line 7: the ṭīkā reads the line four ways.</p><p>Line 8: the counts close Rāg Bairāṛī (॥2॥1॥7॥). The ṭīkā has no closing bridge here.</p></div></article>
+</main>
+<nav class="ch-flow" id="ch-flow" aria-label="Previous and next chapter"><a class="cf prev" href="guru-granth-sahib-32.html" rel="prev"><span class="k">← Previous</span><span class="d" lang="pa">ਟੋਡੀ</span><span class="e">Rāg Ṭoḍī · aṅgs 711–718</span></a><a class="cf next" href="guru-granth-sahib-34.html" rel="next"><span class="k">Next →</span><span class="d" lang="pa">ਤਿਲੰਗ</span><span class="e">Rāg Tilang · aṅgs 721–727</span></a><p class="ch-all"><a href="guru-granth-sahib.html">All parts of the Sri Guru Granth Sāhib</a></p></nav>
+<footer id="credits">
+<div class="cr-list"><p><b>Gurbani:</b> The Gurbani text of the Sri Guru Granth Sāhib (aṅgs 1–1430) is taken from the <a href="https://github.com/shabados/database/releases/tag/v5.0.0-next.0" target="_blank" rel="noopener">Shabad OS database</a> (release v5.0.0-next.0), an open project of volunteers that represents the printed text and keeps a public log of corrections; its text follows the SGPC <i>Shabadaarth</i> (Sri Amritsar, 2009–2012). Gurbani is in the public domain; no word of it has been added, removed or altered here.</p><p><b>Word analysis, meanings and translation:</b> Vedic Space, draft prepared with Claude; awaiting review.</p><p><b>Licence:</b> Vedic Space's additions to this page (Roman and Devanāgarī transliteration and the layout) are released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, for non-commercial use only. Meanings and translation are to follow, after the Faridkot Ṭīkā, as on the Japjī Sāhib page.</p><p><b>Fonts:</b> Noto Serif Gurmukhi, Tiro Devanagari Sanskrit, Noto Serif Devanagari and Noto Serif (SIL Open Font License).</p></div>
+</footer>
+</div>
+<div class="dict-back" id="dict-back">
+  <div class="dict" role="dialog" aria-modal="true" aria-labelledby="dict-w">
+    <div class="dict-head">
+      <div class="dh"><div class="dw" id="dict-w"></div><div class="di" id="dict-i"></div><div class="dm" id="dict-m"></div></div>
+      <button class="dict-x" id="dict-x" aria-label="Close">×</button>
+    </div>
+    <div class="dict-body" id="dict-body"></div>
+    <div class="dict-foot">Monier-Williams (1899) and Apte (1890), from the Cologne Digital Sanskrit Dictionaries, CC BY-NC-SA 3.0.</div>
+  </div>
+</div>
+<nav class="focus-nav" aria-label="Verse navigation">
+  <button class="fn-btn" id="fn-prev" type="button" aria-label="Previous verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5"/></svg>
+  </button>
+  <span class="fn-leap-tx prev" id="fn-leap-prev" hidden><span class="k"></span><span class="d" lang="pa"></span></span>
+  <span class="fn-mid"><span class="fn-count" id="fn-count"></span><span class="fn-hint" aria-hidden="true"><span class="h-touch">Swipe</span><span class="h-keys">← → keys</span></span></span>
+  <span class="fn-leap-tx next" id="fn-leap-next" hidden><span class="k"></span><span class="d" lang="pa"></span></span>
+  <button class="fn-btn" id="fn-next" type="button" aria-label="Next verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg>
+  </button>
+</nav>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" tabindex="-1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+<script id="page" type="application/json">{"files":[],"lex":false,"nav":[{"d":"ਜਪੁ · ਸੋ ਦਰੁ · ਸੋ ਪੁਰਖੁ · ਸੋਹਿਲਾ","e":"Jap, So Dar, So Purakh, Sohilā · aṅgs 1–13","h":"guru-granth-sahib-01.html","cur":false},{"d":"ਸਿਰੀਰਾਗੁ","e":"Sirī Rāg, part 1 of 3 · aṅgs 14–40","h":"guru-granth-sahib-02.html","cur":false},{"d":"ਸਿਰੀਰਾਗੁ","e":"Sirī Rāg, part 2 of 3 · aṅgs 40–66","h":"guru-granth-sahib-03.html","cur":false},{"d":"ਸਿਰੀਰਾਗੁ","e":"Sirī Rāg, part 3 of 3 · aṅgs 66–93","h":"guru-granth-sahib-04.html","cur":false},{"d":"ਮਾਝ","e":"Rāg Mājh, part 1 of 2 · aṅgs 94–122","h":"guru-granth-sahib-05.html","cur":false},{"d":"ਮਾਝ","e":"Rāg Mājh, part 2 of 2 · aṅgs 122–150","h":"guru-granth-sahib-06.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 1 of 8 · aṅgs 151–178","h":"guru-granth-sahib-07.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 2 of 8 · aṅgs 178–200","h":"guru-granth-sahib-08.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 3 of 8 · aṅgs 200–227","h":"guru-granth-sahib-09.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 4 of 8 · aṅgs 227–253","h":"guru-granth-sahib-10.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 5 of 8 · aṅgs 253–274","h":"guru-granth-sahib-11.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 6 of 8 · aṅgs 274–294","h":"guru-granth-sahib-12.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 7 of 8 · aṅgs 294–321","h":"guru-granth-sahib-13.html","cur":false},{"d":"ਗਉੜੀ","e":"Rāg Gauṛī, part 8 of 8 · aṅgs 321–346","h":"guru-granth-sahib-14.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 1 of 5 · aṅgs 347–373","h":"guru-granth-sahib-15.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 2 of 5 · aṅgs 373–399","h":"guru-granth-sahib-16.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 3 of 5 · aṅgs 399–426","h":"guru-granth-sahib-17.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 4 of 5 · aṅgs 426–461","h":"guru-granth-sahib-18.html","cur":false},{"d":"ਆਸਾ","e":"Rāg Āsā, part 5 of 5 · aṅgs 461–488","h":"guru-granth-sahib-19.html","cur":false},{"d":"ਗੂਜਰੀ","e":"Rāg Gūjarī, part 1 of 2 · aṅgs 489–510","h":"guru-granth-sahib-20.html","cur":false},{"d":"ਗੂਜਰੀ","e":"Rāg Gūjarī, part 2 of 2 · aṅgs 510–526","h":"guru-granth-sahib-21.html","cur":false},{"d":"ਦੇਵਗੰਧਾਰੀ","e":"Rāg Devagandhārī · aṅgs 527–536","h":"guru-granth-sahib-22.html","cur":false},{"d":"ਬਿਹਾਗੜਾ","e":"Rāg Bihāgaṛā · aṅgs 537–556","h":"guru-granth-sahib-23.html","cur":false},{"d":"ਵਡਹੰਸੁ","e":"Rāg Vaḍahans, part 1 of 2 · aṅgs 557–575","h":"guru-granth-sahib-24.html","cur":false},{"d":"ਵਡਹੰਸੁ","e":"Rāg Vaḍahans, part 2 of 2 · aṅgs 575–594","h":"guru-granth-sahib-25.html","cur":false},{"d":"ਸੋਰਠਿ","e":"Rāg Soraṭhi, part 1 of 3 · aṅgs 595–619","h":"guru-granth-sahib-26.html","cur":false},{"d":"ਸੋਰਠਿ","e":"Rāg Soraṭhi, part 2 of 3 · aṅgs 619–638","h":"guru-granth-sahib-27.html","cur":false},{"d":"ਸੋਰਠਿ","e":"Rāg Soraṭhi, part 3 of 3 · aṅgs 639–659","h":"guru-granth-sahib-28.html","cur":false},{"d":"ਧਨਾਸਰੀ","e":"Rāg Dhanāsarī, part 1 of 2 · aṅgs 660–677","h":"guru-granth-sahib-29.html","cur":false},{"d":"ਧਨਾਸਰੀ","e":"Rāg Dhanāsarī, part 2 of 2 · aṅgs 677–695","h":"guru-granth-sahib-30.html","cur":false},{"d":"ਜੈਤਸਰੀ","e":"Rāg Jaitasarī · aṅgs 696–710","h":"guru-granth-sahib-31.html","cur":false},{"d":"ਟੋਡੀ","e":"Rāg Ṭoḍī · aṅgs 711–718","h":"guru-granth-sahib-32.html","cur":false},{"d":"ਬੈਰਾੜੀ","e":"Rāg Bairāṛī · aṅgs 719–720","h":"guru-granth-sahib-33.html","cur":true},{"d":"ਤਿਲੰਗ","e":"Rāg Tilang · aṅgs 721–727","h":"guru-granth-sahib-34.html","cur":false},{"d":"ਸੂਹੀ","e":"Rāg Sūhī, part 1 of 3 · aṅgs 728–748","h":"guru-granth-sahib-35.html","cur":false},{"d":"ਸੂਹੀ","e":"Rāg Sūhī, part 2 of 3 · aṅgs 748–772","h":"guru-granth-sahib-36.html","cur":false},{"d":"ਸੂਹੀ","e":"Rāg Sūhī, part 3 of 3 · aṅgs 773–794","h":"guru-granth-sahib-37.html","cur":false},{"d":"ਬਿਲਾਵਲੁ","e":"Rāg Bilāval, part 1 of 3 · aṅgs 795–815","h":"guru-granth-sahib-38.html","cur":false},{"d":"ਬਿਲਾਵਲੁ","e":"Rāg Bilāval, part 2 of 3 · aṅgs 815–838","h":"guru-granth-sahib-39.html","cur":false},{"d":"ਬਿਲਾਵਲੁ","e":"Rāg Bilāval, part 3 of 3 · aṅgs 838–858","h":"guru-granth-sahib-40.html","cur":false},{"d":"ਗੋਂਡ","e":"Rāg Goṇḍ · aṅgs 859–875","h":"guru-granth-sahib-41.html","cur":false},{"d":"ਰਾਮਕਲੀ","e":"Rāg Rāmakalī, part 1 of 4 · aṅgs 876–898","h":"guru-granth-sahib-42.html","cur":false},{"d":"ਰਾਮਕਲੀ","e":"Rāg Rāmakalī, part 2 of 4 · aṅgs 898–926","h":"guru-granth-sahib-43.html","cur":false},{"d":"ਰਾਮਕਲੀ","e":"Rāg Rāmakalī, part 3 of 4 · aṅgs 926–950","h":"guru-granth-sahib-44.html","cur":false},{"d":"ਰਾਮਕਲੀ","e":"Rāg Rāmakalī, part 4 of 4 · aṅgs 950–974","h":"guru-granth-sahib-45.html","cur":false},{"d":"ਨਟ","e":"Rāg Naṭ Nārāin · aṅgs 975–983","h":"guru-granth-sahib-46.html","cur":false},{"d":"ਮਾਲੀ ਗਉੜਾ","e":"Rāg Mālī Gauṛā · aṅgs 984–988","h":"guru-granth-sahib-47.html","cur":false},{"d":"ਮਾਰੂ","e":"Rāg Mārū, part 1 of 4 · aṅgs 989–1021","h":"guru-granth-sahib-48.html","cur":false},{"d":"ਮਾਰੂ","e":"Rāg Mārū, part 2 of 4 · aṅgs 1021–1050","h":"guru-granth-sahib-49.html","cur":false},{"d":"ਮਾਰੂ","e":"Rāg Mārū, part 3 of 4 · aṅgs 1050–1077","h":"guru-granth-sahib-50.html","cur":false},{"d":"ਮਾਰੂ","e":"Rāg Mārū, part 4 of 4 · aṅgs 1077–1106","h":"guru-granth-sahib-51.html","cur":false},{"d":"ਤੁਖਾਰੀ","e":"Rāg Tukhārī · aṅgs 1107–1117","h":"guru-granth-sahib-52.html","cur":false},{"d":"ਕੇਦਾਰਾ","e":"Rāg Kedārā · aṅgs 1118–1124","h":"guru-granth-sahib-53.html","cur":false},{"d":"ਭੈਰਉ","e":"Rāg Bhairau, part 1 of 2 · aṅgs 1125–1147","h":"guru-granth-sahib-54.html","cur":false},{"d":"ਭੈਰਉ","e":"Rāg Bhairau, part 2 of 2 · aṅgs 1147–1167","h":"guru-granth-sahib-55.html","cur":false},{"d":"ਬਸੰਤੁ","e":"Rāg Basant, part 1 of 2 · aṅgs 1168–1182","h":"guru-granth-sahib-56.html","cur":false},{"d":"ਬਸੰਤੁ","e":"Rāg Basant, part 2 of 2 · aṅgs 1182–1196","h":"guru-granth-sahib-57.html","cur":false},{"d":"ਸਾਰਗ","e":"Rāg Sārag, part 1 of 2 · aṅgs 1197–1228","h":"guru-granth-sahib-58.html","cur":false},{"d":"ਸਾਰਗ","e":"Rāg Sārag, part 2 of 2 · aṅgs 1228–1253","h":"guru-granth-sahib-59.html","cur":false},{"d":"ਮਲਾਰ","e":"Rāg Malār, part 1 of 2 · aṅgs 1254–1275","h":"guru-granth-sahib-60.html","cur":false},{"d":"ਮਲਾਰ","e":"Rāg Malār, part 2 of 2 · aṅgs 1275–1293","h":"guru-granth-sahib-61.html","cur":false},{"d":"ਕਾਨੜਾ","e":"Rāg Kānaṛā · aṅgs 1294–1318","h":"guru-granth-sahib-62.html","cur":false},{"d":"ਕਲਿਆਨ","e":"Rāg Kaliān · aṅgs 1319–1326","h":"guru-granth-sahib-63.html","cur":false},{"d":"ਪ੍ਰਭਾਤੀ","e":"Rāg Prabhātī · aṅgs 1327–1351","h":"guru-granth-sahib-64.html","cur":false},{"d":"ਜੈਜਾਵੰਤੀ","e":"Rāg Jaijāvantī · aṅgs 1352–1353","h":"guru-granth-sahib-65.html","cur":false},{"d":"ਸਲੋਕ ਸਹਸਕ੍ਰਿਤੀ … ਸਲੋਕ ਸੇਖ ਫਰੀਦ","e":"Salok Sahasakritī to Salok Farīd · aṅgs 1353–1384","h":"guru-granth-sahib-66.html","cur":false},{"d":"ਸਵਈਏ","e":"Savaiye · aṅgs 1385–1409","h":"guru-granth-sahib-67.html","cur":false},{"d":"ਸਲੋਕ ਵਾਰਾਂ ਤੇ ਵਧੀਕ … ਰਾਗ ਮਾਲਾ","e":"Saloks beyond the Vārs to Rāg Mālā · aṅgs 1410–1430","h":"guru-granth-sahib-68.html","cur":false}],"flow":{"prev":{"d":"ਟੋਡੀ","e":"Rāg Ṭoḍī · aṅgs 711–718","h":"guru-granth-sahib-32.html"},"next":{"d":"ਤਿਲੰਗ","e":"Rāg Tilang · aṅgs 721–727","h":"guru-granth-sahib-34.html"},"toc":"guru-granth-sahib.html","term":"part"}}</script>
+<script src="grantha.js"></script>
+</body>
+</html>
