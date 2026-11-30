@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- Vedic Space Grantha · the reader page. The look is in vsgh/base.css and vsgh/grantha.css, the
+     behaviour in vsgh/grantha.js (one copy for the whole site). This file is only the frame that
+     pipeline/reader.py fills with a text's markup. -->
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanakadhārāstotram · Vedic Space</title>
+<meta name="description" content="Kanakadhārā Stotram: the Sanskrit text verse by verse, with transliteration, word-by-word meaning and translation.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script>try{var t=localStorage.getItem("vs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var f=JSON.parse(localStorage.getItem("vs-grantha-focus")||"{}");if(f.on||/^#(first|last)$/.test(location.hash))document.documentElement.classList.add("pre-focus");}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="grantha.css">
+</head>
+<body class="show-iast show-lg">
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="./" title="Grantha · Vedic Space">
+      <img src="assets/logo-128.png" alt="Vedic Space" width="32" height="32">
+      <span class="brand-name">Vedic Space</span>
+    </a>
+    <div class="sec-nav" id="sec-nav" hidden>
+      <button class="sec-cur" id="sec-cur" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sec-menu" title="Go to another section">
+        <span class="sec-short" id="sec-short" lang="sa" hidden></span><span id="sec-name" lang="sa"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+      </button>
+      <div class="sec-menu" id="sec-menu" role="menu" aria-label="Sections"></div>
+    </div>
+    <div class="tb-slot" id="tb-slot" aria-label="Display" inert></div>
+    <span class="tb-title" id="tb-title" lang="sa" aria-hidden="true"></span>
+  </div>
+</div>
+<div class="wrap">
+<header>
+  <p class="trail" id="trail"><a href="./">Library</a><span class="sep" aria-hidden="true">›</span><a href="./#kanakadhara-stotram">Stotra</a></p>
+  <h1 class="deva-title" id="t-deva">कनकधारास्तोत्रम्</h1>
+  <p class="iast-title" id="t-iast">Kanakadhārāstotram</p>
+  <p class="en-title" id="t-en">Kanakadhārā Stotram</p>
+  <p class="author" id="t-author">Ādi Śaṅkarācārya</p>
+  <p class="about" id="about">Eighteen verses to Lakṣmī, asking for the glance of her eyes to fall like rain, as printed in the Srirangam edition of 1910 (<i>The Works of Sri Sankaracharya</i>, vol. 18). The print is worn; missing marks are restored and listed on each verse.</p>
+</header>
+<div class="pioneer-row">
+  <a class="pioneer" href="#credits" data-thanks title="Sources and credits">
+    <span class="pn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg></span>
+    <span class="pn-tx"><span class="pn-k">Source</span><span class="pn-t">Srirangam edition, 1910</span></span>
+    <svg class="pn-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</div>
+<nav class="bar" aria-label="Display">
+  <button class="sw" data-pref="iast" aria-pressed="false"><span class="k"></span>IAST</button>
+  <button class="sw" data-pref="pd" aria-pressed="false"><span class="k"></span><span class="lf">Padaccheda</span><span class="ls">Pada</span></button>
+  <button class="sw" data-pref="wbw" aria-pressed="false"><span class="k"></span><span class="lf">Word by word</span><span class="ls">Words</span></button>
+  <button class="theme-btn focus-btn" type="button" data-focus-toggle aria-pressed="false" aria-label="Focus: one verse at a time" title="Focus: one verse at a time">
+    <svg class="i-max" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    <svg class="i-min" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+  </button>
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+  </button>
+  <a class="theme-btn thanks-btn" href="#credits" data-thanks aria-label="Sources and credits" title="Sources and credits">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nm" d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg>
+  </a>
+</nav>
+<div class="focus-meta" id="focus-meta" aria-live="polite"><div class="fm-sec" id="fm-sec"></div><div class="fm-n" id="fm-n"></div></div>
+<main id="verses">
+<article class="verse" id="v1" data-src="0" data-ref="0"><div class="vhead"></div><div class="sa">अङ्गं हरेः पुलकभूषणमाश्रयन्ती
+भृङ्गाङ्गनेव मुकुलाभरणं तमालम् ।
+अङ्गीकृताखिलविभूतिरपाङ्गलीला
+माङ्गल्यदास्तु मम मङ्गलदेवतायाः ॥ १ ॥</div><div class="iast">aṅgaṃ hareḥ pulakabhūṣaṇamāśrayantī
+bhṛṅgāṅganeva mukulābharaṇaṃ tamālam |
+aṅgīkṛtākhilavibhūtirapāṅgalīlā
+māṅgalyadāstu mama maṅgaladevatāyāḥ || 1 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">अङ्गम् हरेः पुलक-भूषणम् आश्रयन्ती भृङ्ग-अङ्गना इव मुकुल-आभरणम् तमालम् अङ्गीकृत-अखिल-विभूतिः अपाङ्ग-लीला माङ्गल्य-दा अस्तु मम मङ्गल-देवतायाः</div><div class="pd-i">aṅgam hareḥ pulaka-bhūṣaṇam āśrayantī bhṛṅga-aṅganā iva mukula-ābharaṇam tamālam aṅgīkṛta-akhila-vibhūtiḥ apāṅga-līlā māṅgalya-dā astu mama maṅgala-devatāyāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The play of the side-glance of the goddess of auspiciousness, resting on Hari&#x27;s body, adorned with bristling hair, like a female bee on a tamāla tree adorned with buds, and holding all glory: may it give auspiciousness to me.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: अङ्गं, हरेः, मुकुलाभरणं, देवतायाः (the print has अङ्ग हरे, मुकुलाभरण, देवताया).</p><p><b>Note</b> Hari&#x27;s dark body is the tamāla tree, his bristling hair its buds, Lakṣmī&#x27;s glance the bee.</p><p><b>Reading</b> The edition prints eighteen verses and the colophon; recitation texts often add more.</p></div></article>
+<article class="verse" id="v2" data-src="0" data-ref="1"><div class="vhead"></div><div class="sa">मुग्धा मुहुर्विदधती वदने मुरारेः
+प्रेमत्रपाप्रणिहितानि गतागतानि ।
+मालादृशोर्मधुकरीव महोत्पले या
+सा मे श्रियं दिशतु सागरसम्भवायाः ॥ २ ॥</div><div class="iast">mugdhā muhurvidadhatī vadane murāreḥ
+prematrapāpraṇihitāni gatāgatāni |
+mālādṛśormadhukarīva mahotpale yā
+sā me śriyaṃ diśatu sāgarasambhavāyāḥ || 2 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">मुग्धा मुहुः विदधती वदने मुरारेः प्रेम-त्रपा-प्रणिहितानि गत-आगतानि माला दृशोः मधुकरी इव महा-उत्पले या सा मे श्रियम् दिशतु सागर-सम्भवायाः</div><div class="pd-i">mugdhā muhuḥ vidadhatī vadane murāreḥ prema-trapā-praṇihitāni gata-āgatāni mālā dṛśoḥ madhukarī iva mahā-utpale yā sā me śriyam diśatu sāgara-sambhavāyāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The row of the eyes of her who was born from the ocean, which, charming, again and again makes goings and comings on Murāri&#x27;s face, sent with love and shyness, like a female bee on a great blue lotus: may it grant me fortune.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: मुरारेः, दृशोर्, श्रियं, सम्भवायाः (the print has मुरारे, दृशो, श्रिय, सभवाया).</p></div></article>
+<article class="verse" id="v3" data-src="0" data-ref="2"><div class="vhead"></div><div class="sa">विश्वामरेन्द्रपदविभ्रमदानदक्ष-
+मानन्दहेतुरधिकं मुरविद्विषोऽपि ।
+ईषन्निषीदतु मयि क्षणमीक्षणार्द्ध-
+मिन्दीवरोदरसहोदरमिन्दिरायाः ॥ ३ ॥</div><div class="iast">viśvāmarendrapadavibhramadānadakṣa-
+mānandaheturadhikaṃ muravidviṣo&#x27;pi |
+īṣanniṣīdatu mayi kṣaṇamīkṣaṇārddha-
+mindīvarodarasahodaramindirāyāḥ || 3 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">विश्व-अमर-इन्द्र-पद-विभ्रम-दान-दक्षम् आनन्द-हेतुः अधिकम् मुर-विद्विषः अपि ईषत् निषीदतु मयि क्षणम् ईक्षण-अर्द्धम् इन्दीवर-उदर-सहोदरम् इन्दिरायाः</div><div class="pd-i">viśva-amara-indra-pada-vibhrama-dāna-dakṣam ānanda-hetuḥ adhikam mura-vidviṣaḥ api īṣat niṣīdatu mayi kṣaṇam īkṣaṇa-arddham indīvara-udara-sahodaram indirāyāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">May the half-glance of Indirā, able to give the splendour of the rank of Indra over all the gods, a cause of great joy even to the enemy of Mura, like the inside of a blue lotus, rest on me a little, for a moment.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: विश्वामरेन्द्र (the print has विश्वामरन्द्र, the vowel sign lost), अधिकं, इन्दिरायाः.</p><p><b>Reading</b> The edition spells ईक्षणार्द्ध (īkṣaṇārddha) for ईक्षणार्ध; the spelling is kept (contrast 7).</p></div></article>
+<article class="verse" id="v4" data-src="0" data-ref="3"><div class="vhead"></div><div class="sa">आमीलिताक्षमधिगम्य मुदा मुकुन्द-
+मानन्दकन्दमनिमेषमनङ्गतन्त्रम् ।
+आकेकरस्थितकनीनिकपक्ष्मनेत्रं
+भूत्यै भवेन्मम भुजगशयाङ्गनायाः ॥ ४ ॥</div><div class="iast">āmīlitākṣamadhigamya mudā mukunda-
+mānandakandamanimeṣamanaṅgatantram |
+ākekarasthitakanīnikapakṣmanetraṃ
+bhūtyai bhavenmama bhujagaśayāṅganāyāḥ || 4 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">आमीलित-अक्षम् अधिगम्य मुदा मुकुन्दम् आनन्द-कन्दम् अनिमेषम् अनङ्ग-तन्त्रम् आकेकर-स्थित-कनीनिक-पक्ष्म-नेत्रम् भूत्यै भवेत् मम भुजग-शय-अङ्गनायाः</div><div class="pd-i">āmīlita-akṣam adhigamya mudā mukundam ānanda-kandam animeṣam anaṅga-tantram ākekara-sthita-kanīnika-pakṣma-netram bhūtyai bhavet mama bhujaga-śaya-aṅganāyāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Having found with joy Mukunda, the root of bliss, his eyes half-closed, the eye of the wife of him who lies on the serpent, unblinking, under the sway of love, its pupil and lashes turned askance: may it be for my prosperity.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: नेत्रं, अङ्गनायाः.</p><p><b>Reading</b> The edition reads bhujaga- (‘serpent’); the common recitation text has bhujaṅga-, the same word.</p></div></article>
+<article class="verse" id="v5" data-src="0" data-ref="4"><div class="vhead"></div><div class="sa">बाह्वन्तरे मधुजितः श्रितकौस्तुभे या
+हारावलीव हरिनीलमयी विभाति ।
+कामप्रदा भगवतोऽपि कटाक्षमाला
+कल्याणमावहतु मे कमलालयायाः ॥ ५ ॥</div><div class="iast">bāhvantare madhujitaḥ śritakaustubhe yā
+hārāvalīva harinīlamayī vibhāti |
+kāmapradā bhagavato&#x27;pi kaṭākṣamālā
+kalyāṇamāvahatu me kamalālayāyāḥ || 5 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">बाहु-अन्तरे मधु-जितः श्रित-कौस्तुभे या हार-आवली इव हरि-नील-मयी विभाति काम-प्रदा भगवतः अपि कटाक्ष-माला कल्याणम् आवहतु मे कमल-आलयायाः</div><div class="pd-i">bāhu-antare madhu-jitaḥ śrita-kaustubhe yā hāra-āvalī iva hari-nīla-mayī vibhāti kāma-pradā bhagavataḥ api kaṭākṣa-mālā kalyāṇam āvahatu me kamala-ālayāyāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The row of glances of her who dwells in the lotus, which shines on the chest of the conqueror of Madhu, where the Kaustubha rests, like a necklace of sapphires, granting desires even to the Lord: may it bring me welfare.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: मधुजितः, आलयायाः.</p></div></article>
+<article class="verse" id="v6" data-src="0" data-ref="5"><div class="vhead"></div><div class="sa">कालाम्बुदालिललितोरसि कैटभारे-
+र्धाराधरे स्फुरति यत्तटिदङ्गनेव ।
+मातुः समस्तजगतां महनीयमूर्ति-
+र्भद्राणि मे दिशतु भार्गवनन्दनायाः ॥ ६ ॥</div><div class="iast">kālāmbudālilalitorasi kaiṭabhāre-
+rdhārādhare sphurati yattaṭidaṅganeva |
+mātuḥ samastajagatāṃ mahanīyamūrti-
+rbhadrāṇi me diśatu bhārgavanandanāyāḥ || 6 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">काल-अम्बुद-आलि-ललित-उरसि कैटभ-अरेः धारा-धरे स्फुरति यत् तटित्-अङ्गना इव मातुः समस्त-जगताम् महनीय-मूर्तिः भद्राणि मे दिशतु भार्गव-नन्दनायाः</div><div class="pd-i">kāla-ambuda-āli-lalita-urasi kaiṭabha-areḥ dhārā-dhare sphurati yat taṭit-aṅganā iva mātuḥ samasta-jagatām mahanīya-mūrtiḥ bhadrāṇi me diśatu bhārgava-nandanāyāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The venerable form of the mother of all the worlds, Bhṛgu&#x27;s daughter, which flashes on the chest of the enemy of Kaiṭabha, lovely as a row of dark clouds, like a lightning-maiden on a rain-cloud: may it grant me blessings.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: कैटभारेर् (the vowel sign lost), मातुः, जगतां, भार्गवनन्दनायाः (the print has भागवन दनाया, repha and न् lost).</p><p><b>Reading</b> The edition reads yat taṭidaṅganeva; the common recitation text has yā taḍidaṅganeva. taṭit is a spelling of taḍit, ‘lightning’.</p></div></article>
+<article class="verse" id="v7" data-src="0" data-ref="6"><div class="vhead"></div><div class="sa">प्राप्तं पदं प्रथमतः खलु यत्प्रभावा-
+न्माङ्गल्यभाजि मधुमाथिनि मन्मथेन ।
+मय्यापतेत्तदिह मन्थरमीक्षणार्धं
+मन्दालसं च मकरालयकन्यकायाः ॥ ७ ॥</div><div class="iast">prāptaṃ padaṃ prathamataḥ khalu yatprabhāvā-
+nmāṅgalyabhāji madhumāthini manmathena |
+mayyāpatettadiha mantharamīkṣaṇārdhaṃ
+mandālasaṃ ca makarālayakanyakāyāḥ || 7 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">प्राप्तम् पदम् प्रथमतः खलु यत्-प्रभावात् माङ्गल्य-भाजि मधु-माथिनि मन्मथेन मयि आपतेत् तत् इह मन्थरम् ईक्षण-अर्धम् मन्द-अलसम् च मकर-आलय-कन्यकायाः</div><div class="pd-i">prāptam padam prathamataḥ khalu yat-prabhāvāt māṅgalya-bhāji madhu-māthini manmathena mayi āpatet tat iha mantharam īkṣaṇa-ardham manda-alasam ca makara-ālaya-kanyakāyāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">That half-glance of the ocean&#x27;s daughter, by whose power Manmatha first gained a footing in the slayer of Madhu, who possesses auspiciousness: may it fall here on me, slow, gentle and languid.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: प्राप्तं, पदं, प्रथमतः, मन्दालसं, कन्यकायाः.</p></div></article>
+<article class="verse" id="v8" data-src="0" data-ref="7"><div class="vhead"></div><div class="sa">दद्याद्दयानुपवनो द्रविणाम्बुधारा-
+मस्मिन्नकिंचनविहगशिशौ विषण्णे ।
+दुष्कर्मघर्ममपनीय चिराय दूरं
+नारायणप्रणयिनीनयनाम्बुवाहः ॥ ८ ॥</div><div class="iast">dadyāddayānupavano draviṇāmbudhārā-
+masminnakiṃcanavihagaśiśau viṣaṇṇe |
+duṣkarmagharmamapanīya cirāya dūraṃ
+nārāyaṇapraṇayinīnayanāmbuvāhaḥ || 8 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">दद्यात् दया-अनुपवनः द्रविण-अम्बु-धाराम् अस्मिन् अकिंचन-विहग-शिशौ विषण्णे दुष्कर्म-घर्मम् अपनीय चिराय दूरम् नारायण-प्रणयिनी-नयन-अम्बु-वाहः</div><div class="pd-i">dadyāt dayā-anupavanaḥ draviṇa-ambu-dhārām asmin akiṃcana-vihaga-śiśau viṣaṇṇe duṣkarma-gharmam apanīya cirāya dūram nārāyaṇa-praṇayinī-nayana-ambu-vāhaḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">May the rain-cloud of the eyes of Nārāyaṇa&#x27;s beloved, with the following wind of compassion, removing the heat of evil deeds far and for long, give a stream of the water of wealth to this poor, dejected fledgling.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: दूरं, अम्बुवाहः.</p><p><b>Reading</b> The edition reads vihaga- (‘bird’); the common recitation text has vihaṅga-, the same word. The fledgling is the cātaka, which is said to drink only rain.</p></div></article>
+<article class="verse" id="v9" data-src="0" data-ref="8"><div class="vhead"></div><div class="sa">इष्टा विशिष्टमतयोऽपि यया दयार्द्र-
+दृष्ट्या त्रिविष्टपपदं सुलभं लभन्ते ।
+दृष्टिः प्रहृष्टकमलोदरदीप्तिरिष्टां
+पुष्टिं कृषीष्ट मम पुष्करविष्टरायाः ॥ ९ ॥</div><div class="iast">iṣṭā viśiṣṭamatayo&#x27;pi yayā dayārdra-
+dṛṣṭyā triviṣṭapapadaṃ sulabhaṃ labhante |
+dṛṣṭiḥ prahṛṣṭakamalodaradīptiriṣṭāṃ
+puṣṭiṃ kṛṣīṣṭa mama puṣkaraviṣṭarāyāḥ || 9 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">इष्टाः विशिष्ट-मतयः अपि यया दया-आर्द्र-दृष्ट्या त्रि-विष्टप-पदम् सुलभम् लभन्ते दृष्टिः प्रहृष्ट-कमल-उदर-दीप्तिः इष्टाम् पुष्टिम् कृषीष्ट मम पुष्कर-विष्टरायाः</div><div class="pd-i">iṣṭāḥ viśiṣṭa-matayaḥ api yayā dayā-ārdra-dṛṣṭyā tri-viṣṭapa-padam sulabham labhante dṛṣṭiḥ prahṛṣṭa-kamala-udara-dīptiḥ iṣṭām puṣṭim kṛṣīṣṭa mama puṣkara-viṣṭarāyāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The glance of her whose seat is the lotus, bright as the inside of a blossoming lotus, by which glance, moist with compassion, even those of distinguished understanding, favoured, obtain the realm of heaven easily won: may it make for me the increase I desire.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: पदं, सुलभं, दृष्टिः, इष्टां, विष्टरायाः.</p></div></article>
+<article class="verse" id="v10" data-src="0" data-ref="9"><div class="vhead"></div><div class="sa">गीर्देवतेति गरुडध्वजसुन्दरीति
+शाकम्भरीति शशिशेखरवल्लभेति ।
+सृष्टिस्थितिप्रलयकेलिषु संस्थितायै
+तस्यै नमस्त्रिभुवनैकगुरोस्तरुण्यै ॥ १० ॥</div><div class="iast">gīrdevateti garuḍadhvajasundarīti
+śākambharīti śaśiśekharavallabheti |
+sṛṣṭisthitipralayakeliṣu saṃsthitāyai
+tasyai namastribhuvanaikagurostaruṇyai || 10 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">गीः-देवता इति गरुड-ध्वज-सुन्दरी इति शाकम्भरी इति शशि-शेखर-वल्लभा इति सृष्टि-स्थिति-प्रलय-केलिषु संस्थितायै तस्यै नमः त्रि-भुवन-एक-गुरोः तरुण्यै</div><div class="pd-i">gīḥ-devatā iti garuḍa-dhvaja-sundarī iti śākambharī iti śaśi-śekhara-vallabhā iti sṛṣṭi-sthiti-pralaya-keliṣu saṃsthitāyai tasyai namaḥ tri-bhuvana-eka-guroḥ taruṇyai</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">To her who abides in the play of creation, preservation and dissolution as the goddess of speech, as the beauty of him whose banner bears Garuḍa, as Śākambharī, as the beloved of the moon-crested one: homage to her, the young wife of the one teacher of the three worlds.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: शाकम्भरी (the print has शाकभरी), संस्थितायै.</p><p><b>Note</b> Speech (Sarasvatī), Lakṣmī, Śākambharī and Pārvatī are named as her forms in creation, preservation and dissolution.</p></div></article>
+<article class="verse" id="v11" data-src="0" data-ref="10"><div class="vhead"></div><div class="sa">श्रुत्यै नमोऽस्तु शुभकर्मफलप्रसूत्यै
+रत्यै नमोऽस्तु रमणीयगुणार्णवायै ।
+शक्त्यै नमोऽस्तु शतपत्रनिकेतनायै
+पुष्ट्यै नमोऽस्तु पुरुषोत्तमवल्लभायै ॥ ११ ॥</div><div class="iast">śrutyai namo&#x27;stu śubhakarmaphalaprasūtyai
+ratyai namo&#x27;stu ramaṇīyaguṇārṇavāyai |
+śaktyai namo&#x27;stu śatapatraniketanāyai
+puṣṭyai namo&#x27;stu puruṣottamavallabhāyai || 11 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">श्रुत्यै नमः अस्तु शुभ-कर्म-फल-प्रसूत्यै रत्यै नमः अस्तु रमणीय-गुण-अर्णवायै शक्त्यै नमः अस्तु शत-पत्र-निकेतनायै पुष्ट्यै नमः अस्तु पुरुषोत्तम-वल्लभायै</div><div class="pd-i">śrutyai namaḥ astu śubha-karma-phala-prasūtyai ratyai namaḥ astu ramaṇīya-guṇa-arṇavāyai śaktyai namaḥ astu śata-patra-niketanāyai puṣṭyai namaḥ astu puruṣottama-vallabhāyai</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Homage to Śruti, who brings forth the fruit of good deeds; homage to Rati, an ocean of lovely qualities; homage to Śakti, whose dwelling is the lotus; homage to Puṣṭi, beloved of Puruṣottama.</div><div class="notes"><p><b>Note</b> Śruti (revelation), Rati (delight), Śakti (power) and Puṣṭi (increase) are named as forms of Lakṣmī.</p></div></article>
+<article class="verse" id="v12" data-src="0" data-ref="11"><div class="vhead"></div><div class="sa">नमोऽस्तु नालीकनिभाननायै
+नमोऽस्तु दुग्धोदधिजन्मभूम्यै ।
+नमोऽस्तु सोमामृतसोदरायै
+नमोऽस्तु नारायणवल्लभायै ॥ १२ ॥</div><div class="iast">namo&#x27;stu nālīkanibhānanāyai
+namo&#x27;stu dugdhodadhijanmabhūmyai |
+namo&#x27;stu somāmṛtasodarāyai
+namo&#x27;stu nārāyaṇavallabhāyai || 12 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">नमः अस्तु नालीक-निभ-आननायै नमः अस्तु दुग्ध-उदधि-जन्म-भूम्यै नमः अस्तु सोम-अमृत-सोदरायै नमः अस्तु नारायण-वल्लभायै</div><div class="pd-i">namaḥ astu nālīka-nibha-ānanāyai namaḥ astu dugdha-udadhi-janma-bhūmyai namaḥ astu soma-amṛta-sodarāyai namaḥ astu nārāyaṇa-vallabhāyai</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Homage to her whose face is like a lotus; homage to her whose birthplace is the ocean of milk; homage to the sister of the moon and of nectar; homage to the beloved of Nārāyaṇa.</div><div class="notes"><p><b>Note</b> The moon and nectar rose with Lakṣmī from the churned ocean of milk.</p></div></article>
+<article class="verse" id="v13" data-src="0" data-ref="12"><div class="vhead"></div><div class="sa">सम्पत्कराणि सकलेन्द्रियनन्दनानि
+साम्राज्यदानविभवानि सरोरुहाक्षि ।
+त्वद्वन्दनानि दुरिताहरणोद्यतानि
+मामेव मातरनिशं कलयन्तु मान्ये ॥ १३ ॥</div><div class="iast">sampatkarāṇi sakalendriyanandanāni
+sāmrājyadānavibhavāni saroruhākṣi |
+tvadvandanāni duritāharaṇodyatāni
+māmeva mātaraniśaṃ kalayantu mānye || 13 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सम्पत्-कराणि सकल-इन्द्रिय-नन्दनानि साम्राज्य-दान-विभवानि सरोरुह-अक्षि त्वत्-वन्दनानि दुरित-आहरण-उद्यतानि माम् एव मातः अनिशम् कलयन्तु मान्ये</div><div class="pd-i">sampat-karāṇi sakala-indriya-nandanāni sāmrājya-dāna-vibhavāni saroruha-akṣi tvat-vandanāni durita-āharaṇa-udyatāni mām eva mātaḥ aniśam kalayantu mānye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">O lotus-eyed one, may salutations to you, which bring wealth, delight all the senses, are able to bestow sovereignty and are ready to take away sins, take hold of me alone always, O mother, O revered one.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: सम्पत्कराणि (the print has सपत्कराणि), अनिशं.</p></div></article>
+<article class="verse" id="v14" data-src="0" data-ref="13"><div class="vhead"></div><div class="sa">यत्कटाक्षसमुपासनाविधिः
+सेवकस्य सकलार्थसम्पदः ।
+संतनोति वचनाङ्गमानसै-
+स्त्वां मुरारिहृदयेश्वरीं भजे ॥ १४ ॥</div><div class="iast">yatkaṭākṣasamupāsanāvidhiḥ
+sevakasya sakalārthasampadaḥ |
+saṃtanoti vacanāṅgamānasai-
+stvāṃ murārihṛdayeśvarīṃ bhaje || 14 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">यत्-कटाक्ष-समुपासना-विधिः सेवकस्य सकल-अर्थ-सम्पदः संतनोति वचन-अङ्ग-मानसैः त्वाम् मुरारि-हृदय-ईश्वरीम् भजे</div><div class="pd-i">yat-kaṭākṣa-samupāsanā-vidhiḥ sevakasya sakala-artha-sampadaḥ saṃtanoti vacana-aṅga-mānasaiḥ tvām murāri-hṛdaya-īśvarīm bhaje</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">You, the queen of Murāri&#x27;s heart, the practice of worshipping whose glance spreads every kind of wealth for the servant, I worship with speech, body and mind.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: विधिः, सम्पदः, संतनोति, त्वां (the print has विधि, सपद, सतनोति, त्वा).</p></div></article>
+<article class="verse" id="v15" data-src="0" data-ref="14"><div class="vhead"></div><div class="sa">सरसिजनिलये सरोजहस्ते
+धवलतमांशुकगन्धमाल्यशोभे ।
+भगवति हरिवल्लभे मनोज्ञे
+त्रिभुवनभूतिकरि प्रसीद मह्यम् ॥ १५ ॥</div><div class="iast">sarasijanilaye sarojahaste
+dhavalatamāṃśukagandhamālyaśobhe |
+bhagavati harivallabhe manojñe
+tribhuvanabhūtikari prasīda mahyam || 15 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सरसिज-निलये सरोज-हस्ते धवलतम-अंशुक-गन्ध-माल्य-शोभे भगवति हरि-वल्लभे मनोज्ञे त्रि-भुवन-भूति-करि प्रसीद मह्यम्</div><div class="pd-i">sarasija-nilaye saroja-haste dhavalatama-aṃśuka-gandha-mālya-śobhe bhagavati hari-vallabhe manojñe tri-bhuvana-bhūti-kari prasīda mahyam</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">O you who dwell in the lotus, lotus in hand, radiant with the whitest garment, perfume and garland, O blessed one, beloved of Hari, lovely one, maker of the prosperity of the three worlds: be gracious to me.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: धवलतमांशुक (the print has धवलतमाशुक).</p></div></article>
+<article class="verse" id="v16" data-src="0" data-ref="15"><div class="vhead"></div><div class="sa">दिग्घस्तिभिः कनककुम्भमुखावसृष्ट-
+स्वर्वाहिनीविमलचारुजलप्लुताङ्गीम् ।
+प्रातर्नमामि जगतां जननीमशेष-
+लोकाधिनाथगृहिणीममृताब्धिपुत्रीम् ॥ १६ ॥</div><div class="iast">digghastibhiḥ kanakakumbhamukhāvasṛṣṭa-
+svarvāhinīvimalacārujalaplutāṅgīm |
+prātarnamāmi jagatāṃ jananīmaśeṣa-
+lokādhināthagṛhiṇīmamṛtābdhiputrīm || 16 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">दिक्-हस्तिभिः कनक-कुम्भ-मुख-अवसृष्ट-स्वः-वाहिनी-विमल-चारु-जल-प्लुत-अङ्गीम् प्रातः नमामि जगताम् जननीम् अशेष-लोक-अधिनाथ-गृहिणीम् अमृत-अब्धि-पुत्रीम्</div><div class="pd-i">dik-hastibhiḥ kanaka-kumbha-mukha-avasṛṣṭa-svaḥ-vāhinī-vimala-cāru-jala-pluta-aṅgīm prātaḥ namāmi jagatām jananīm aśeṣa-loka-adhinātha-gṛhiṇīm amṛta-abdhi-putrīm</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">At dawn I bow to the mother of the worlds, the wife of the lord of all the worlds, the daughter of the ocean of nectar, whose body is bathed by the elephants of the quarters in the pure, lovely water of the heavenly river, poured from the mouths of golden pots.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: दिग्घस्तिभिः, जगतां.</p></div></article>
+<article class="verse" id="v17" data-src="0" data-ref="16"><div class="vhead"></div><div class="sa">कमले कमलाक्षवल्लभे त्वं
+करुणापूरतरङ्गितैरपाङ्गैः ।
+अवलोकय मामकिंचनानां
+प्रथमं पात्रमकृत्रिमं दयायाः ॥ १७ ॥</div><div class="iast">kamale kamalākṣavallabhe tvaṃ
+karuṇāpūrataraṅgitairapāṅgaiḥ |
+avalokaya māmakiṃcanānāṃ
+prathamaṃ pātramakṛtrimaṃ dayāyāḥ || 17 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">कमले कमल-अक्ष-वल्लभे त्वम् करुणा-पूर-तरङ्गितैः अपाङ्गैः अवलोकय माम् अकिंचनानाम् प्रथमम् पात्रम् अकृत्रिमम् दयायाः</div><div class="pd-i">kamale kamala-akṣa-vallabhe tvam karuṇā-pūra-taraṅgitaiḥ apāṅgaiḥ avalokaya mām akiṃcanānām prathamam pātram akṛtrimam dayāyāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">O Kamalā, beloved of the lotus-eyed one, look upon me with side-glances rippling with a flood of compassion: me, first among the destitute, a true vessel of compassion.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: कमले, वल्लभे (the print has कमल, वल्लभ, the vowel signs lost), त्वं, अपाङ्गैः, अकिंचनानां, प्रथमं, अकृत्रिमं, दयायाः.</p></div></article>
+<article class="verse" id="v18" data-src="0" data-ref="17"><div class="vhead"></div><div class="sa">स्तुवन्ति ये स्तुतिभिरमीभिरन्वहं
+त्रयीमयीं त्रिभुवनमातरं रमाम् ।
+गुणाधिका गुरुतरभाग्यभाजिनो
+भवन्ति ते भुवि बुधभाविताशयाः ॥ १८ ॥</div><div class="iast">stuvanti ye stutibhiramībhiranvahaṃ
+trayīmayīṃ tribhuvanamātaraṃ ramām |
+guṇādhikā gurutarabhāgyabhājino
+bhavanti te bhuvi budhabhāvitāśayāḥ || 18 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">स्तुवन्ति ये स्तुतिभिः अमीभिः अन्वहम् त्रयी-मयीम् त्रि-भुवन-मातरम् रमाम् गुण-अधिकाः गुरुतर-भाग्य-भाजिनः भवन्ति ते भुवि बुध-भावित-आशयाः</div><div class="pd-i">stuvanti ye stutibhiḥ amībhiḥ anvaham trayī-mayīm tri-bhuvana-mātaram ramām guṇa-adhikāḥ gurutara-bhāgya-bhājinaḥ bhavanti te bhuvi budha-bhāvita-āśayāḥ</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Those who daily praise with these hymns Ramā, who consists of the three Vedas, the mother of the three worlds, become on earth rich in virtues, possessing very great fortune, whose minds the wise esteem.</div><div class="notes"><p><b>Note</b> Worn in the print and restored: अन्वहं, मातरं, ते (the print has त), आशयाः.</p><p><b>Reading</b> The edition reads -bhāgyabhājinaḥ; the common recitation text has -bhāgyabhāginaḥ, of the same sense.</p><p><b>Reading</b> The edition ends with the colophon (iti … śrīmacchaṃkarabhagavataḥ kṛtau kanakadhārāstotraṃ saṃpūrṇam).</p></div></article>
+</main>
+
+<footer id="credits">
+<div class="cr-list"><p><b>Sanskrit text:</b> The Works of Sri Sankaracharya, vol. 18 (Stotras, vol. 2), Sri Vani Vilas Press, Srirangam, 1910, pp. 70–74. The edition is in the public domain; Vedic Space typed the text from the <a href="https://archive.org/details/CompleteWorksOfSriSankaracharyaIn20Volumes1910Edition/WorksOfSriSankaracharya18-Stotras2/page/n81/mode/2up" target="_blank" rel="noopener">Internet Archive scan</a> (The Free Indological Collection), keeping the edition's readings.</p><p><b>Word analysis, meanings and translation:</b> Vedic Space, draft prepared with Claude; awaiting review.</p><p><b>Licence:</b> Vedic Space's additions to this page (Devanāgarī and IAST transcription, padaccheda, word-by-word meanings and the English translation) are released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, for non-commercial use only.</p><p><b>Fonts:</b> Tiro Devanagari Sanskrit, Noto Serif Devanagari and Noto Serif (SIL Open Font License).</p><p><b>Dictionary entries</b> (shown when a word is clicked): Monier-Williams, <i>A Sanskrit-English Dictionary</i>, 1899, and V. S. Apte, <i>The Practical Sanskrit-English Dictionary</i>, 1890; Cologne Digital Sanskrit Dictionaries, © 2014 The Sanskrit Library and Thomas Malten, CC BY-NC-SA 3.0.</p></div>
+</footer>
+</div>
+<div class="dict-back" id="dict-back">
+  <div class="dict" role="dialog" aria-modal="true" aria-labelledby="dict-w">
+    <div class="dict-head">
+      <div class="dh"><div class="dw" id="dict-w"></div><div class="di" id="dict-i"></div><div class="dm" id="dict-m"></div></div>
+      <button class="dict-x" id="dict-x" aria-label="Close">×</button>
+    </div>
+    <div class="dict-body" id="dict-body"></div>
+    <div class="dict-foot">Monier-Williams (1899) and Apte (1890), from the Cologne Digital Sanskrit Dictionaries, CC BY-NC-SA 3.0.</div>
+  </div>
+</div>
+<nav class="focus-nav" aria-label="Verse navigation">
+  <button class="fn-btn" id="fn-prev" type="button" aria-label="Previous verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5"/></svg>
+  </button>
+  <span class="fn-leap-tx prev" id="fn-leap-prev" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <span class="fn-mid"><span class="fn-count" id="fn-count"></span><span class="fn-hint" aria-hidden="true"><span class="h-touch">Swipe</span><span class="h-keys">← → keys</span></span></span>
+  <span class="fn-leap-tx next" id="fn-leap-next" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <button class="fn-btn" id="fn-next" type="button" aria-label="Next verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg>
+  </button>
+</nav>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" tabindex="-1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+<script id="page" type="application/json">{"files":["data/kanakadhara-stotram/01.json"],"lex":true}</script>
+<script src="grantha.js"></script>
+</body>
+</html>

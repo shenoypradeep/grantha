@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!-- Vedic Space Grantha · the reader page. The look is in vsgh/base.css and vsgh/grantha.css, the
+     behaviour in vsgh/grantha.js (one copy for the whole site). This file is only the frame that
+     pipeline/reader.py fills with a text's markup. -->
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakṣiṇāmūrtyaṣṭakam · Vedic Space</title>
+<meta name="description" content="Dakṣiṇāmūrti Stotram: the Sanskrit text verse by verse, with transliteration, word-by-word meaning and translation.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script>try{var t=localStorage.getItem("vs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var f=JSON.parse(localStorage.getItem("vs-grantha-focus")||"{}");if(f.on||/^#(first|last)$/.test(location.hash))document.documentElement.classList.add("pre-focus");}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="grantha.css">
+</head>
+<body class="show-iast show-lg">
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="./" title="Grantha · Vedic Space">
+      <img src="assets/logo-128.png" alt="Vedic Space" width="32" height="32">
+      <span class="brand-name">Vedic Space</span>
+    </a>
+    <div class="sec-nav" id="sec-nav" hidden>
+      <button class="sec-cur" id="sec-cur" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sec-menu" title="Go to another section">
+        <span class="sec-short" id="sec-short" lang="sa" hidden></span><span id="sec-name" lang="sa"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+      </button>
+      <div class="sec-menu" id="sec-menu" role="menu" aria-label="Sections"></div>
+    </div>
+    <div class="tb-slot" id="tb-slot" aria-label="Display" inert></div>
+    <span class="tb-title" id="tb-title" lang="sa" aria-hidden="true"></span>
+  </div>
+</div>
+<div class="wrap">
+<header>
+  <p class="trail" id="trail"><a href="./">Library</a><span class="sep" aria-hidden="true">›</span><a href="./#dakshinamurti-stotram">Stotra</a></p>
+  <h1 class="deva-title" id="t-deva">दक्षिणामूर्त्यष्टकम्</h1>
+  <p class="iast-title" id="t-iast">Dakṣiṇāmūrtyaṣṭakam</p>
+  <p class="en-title" id="t-en">Dakṣiṇāmūrti Stotram</p>
+  <p class="author" id="t-author">Ādi Śaṅkarācārya</p>
+  <p class="about" id="about">Ten verses in praise of Dakṣiṇāmūrti, Śiva as the teacher, as printed in the Srirangam edition of 1910 (<i>The Works of Sri Sankaracharya</i>, vol. 17): the world seen within the Self as a city in a mirror, the Self that persists through all states, and the fruit of the hymn.</p>
+</header>
+<div class="pioneer-row">
+  <a class="pioneer" href="#credits" data-thanks title="Sources and credits">
+    <span class="pn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg></span>
+    <span class="pn-tx"><span class="pn-k">Source</span><span class="pn-t">Srirangam edition, 1910</span></span>
+    <svg class="pn-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</div>
+<nav class="bar" aria-label="Display">
+  <button class="sw" data-pref="iast" aria-pressed="false"><span class="k"></span>IAST</button>
+  <button class="sw" data-pref="pd" aria-pressed="false"><span class="k"></span><span class="lf">Padaccheda</span><span class="ls">Pada</span></button>
+  <button class="sw" data-pref="wbw" aria-pressed="false"><span class="k"></span><span class="lf">Word by word</span><span class="ls">Words</span></button>
+  <button class="theme-btn focus-btn" type="button" data-focus-toggle aria-pressed="false" aria-label="Focus: one verse at a time" title="Focus: one verse at a time">
+    <svg class="i-max" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    <svg class="i-min" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+  </button>
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+  </button>
+  <a class="theme-btn thanks-btn" href="#credits" data-thanks aria-label="Sources and credits" title="Sources and credits">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nm" d="M12 2.8c-2 1.5-3.4 4.4-3.4 7.4v3.5L5.2 17l3.6 3.4L12 17.2M12 2.8c2 1.5 3.4 4.4 3.4 7.4v3.5l3.4 3.3-3.6 3.4-3.2-3.2M12 2.8v14.4M3.6 18.6l3.6 3.4M20.4 18.6 16.8 22"/></svg>
+  </a>
+</nav>
+<div class="focus-meta" id="focus-meta" aria-live="polite"><div class="fm-sec" id="fm-sec"></div><div class="fm-n" id="fm-n"></div></div>
+<main id="verses">
+<article class="verse" id="v1" data-src="0" data-ref="0"><div class="vhead"></div><div class="sa">विश्वं दर्पणदृश्यमाननगरीतुल्यं निजान्तर्गतं
+पश्यन्नात्मनि मायया बहिरिवोद्भूतं यथा निद्रया ।
+यः साक्षात्कुरुते प्रबोधसमये स्वात्मानमेवाद्वयं
+तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥ १ ॥</div><div class="iast">viśvaṃ darpaṇadṛśyamānanagarītulyaṃ nijāntargataṃ
+paśyannātmani māyayā bahirivodbhūtaṃ yathā nidrayā |
+yaḥ sākṣātkurute prabodhasamaye svātmānamevādvayaṃ
+tasmai śrīgurumūrtaye nama idaṃ śrīdakṣiṇāmūrtaye || 1 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">विश्वम् दर्पण-दृश्यमान-नगरी-तुल्यम् निज-अन्तर्गतम् पश्यन् आत्मनि मायया बहिः इव उद्भूतम् यथा निद्रया यः साक्षात्कुरुते प्रबोध-समये स्व-आत्मानम् एव अद्वयम् तस्मै श्री-गुरु-मूर्तये नमः इदम् श्री-दक्षिणामूर्तये</div><div class="pd-i">viśvam darpaṇa-dṛśyamāna-nagarī-tulyam nija-antargatam paśyan ātmani māyayā bahiḥ iva udbhūtam yathā nidrayā yaḥ sākṣātkurute prabodha-samaye sva-ātmānam eva advayam tasmai śrī-guru-mūrtaye namaḥ idam śrī-dakṣiṇāmūrtaye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">He who sees the universe within himself, like a city seen in a mirror, as if come forth outside through māyā, as (things are seen) in sleep, and at the time of awakening directly realizes his own Self alone, without a second: to him, whose form is the blessed guru, to the blessed Dakṣiṇāmūrti, this homage.</div><div class="notes"><p><b>Reading</b> The edition prints no dhyāna verse before the hymn; it begins with this verse.</p></div></article>
+<article class="verse" id="v2" data-src="0" data-ref="1"><div class="vhead"></div><div class="sa">बीजस्यान्तरिवाङ्कुरो जगदिदं प्राङ्निर्विकल्पं पुन-
+र्मायाकल्पितदेशकालकलनावैचित्र्यचित्रीकृतम् ।
+मायावीव विजृम्भयत्यपि महायोगीव यः स्वेच्छया
+तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥ २ ॥</div><div class="iast">bījasyāntarivāṅkuro jagadidaṃ prāṅnirvikalpaṃ puna-
+rmāyākalpitadeśakālakalanāvaicitryacitrīkṛtam |
+māyāvīva vijṛmbhayatyapi mahāyogīva yaḥ svecchayā
+tasmai śrīgurumūrtaye nama idaṃ śrīdakṣiṇāmūrtaye || 2 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">बीजस्य अन्तः इव अङ्कुरः जगत् इदम् प्राक् निर्विकल्पम् पुनः माया-कल्पित-देश-काल-कलना-वैचित्र्य-चित्रीकृतम् मायावी इव विजृम्भयति अपि महा-योगी इव यः स्व-इच्छया तस्मै श्री-गुरु-मूर्तये नमः इदम् श्री-दक्षिणामूर्तये</div><div class="pd-i">bījasya antaḥ iva aṅkuraḥ jagat idam prāk nirvikalpam punaḥ māyā-kalpita-deśa-kāla-kalanā-vaicitrya-citrīkṛtam māyāvī iva vijṛmbhayati api mahā-yogī iva yaḥ sva-icchayā tasmai śrī-guru-mūrtaye namaḥ idam śrī-dakṣiṇāmūrtaye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">He who, like a magician, or like a great yogin, by his own will unfolds this world, at first undifferentiated, like the sprout within the seed, then made manifold by the diversity of space, time and reckoning fashioned by māyā: to him, whose form is the blessed guru, to the blessed Dakṣiṇāmūrti, this homage.</div></article>
+<article class="verse" id="v3" data-src="0" data-ref="2"><div class="vhead"></div><div class="sa">यस्यैव स्फुरणं सदात्मकमसत्कल्पार्थगं भासते
+साक्षात्तत्त्वमसीति वेदवचसा यो बोधयत्याश्रितान् ।
+यत्साक्षात्करणाद्भवेन्न पुनरावृत्तिर्भवाम्भोनिधौ
+तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥ ३ ॥</div><div class="iast">yasyaiva sphuraṇaṃ sadātmakamasatkalpārthagaṃ bhāsate
+sākṣāttattvamasīti vedavacasā yo bodhayatyāśritān |
+yatsākṣātkaraṇādbhavenna punarāvṛttirbhavāmbhonidhau
+tasmai śrīgurumūrtaye nama idaṃ śrīdakṣiṇāmūrtaye || 3 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">यस्य एव स्फुरणम् सत्-आत्मकम् असत्-कल्प-अर्थ-गम् भासते साक्षात् तत् त्वम् असि इति वेद-वचसा यः बोधयति आश्रितान् यत्-साक्षात्करणात् भवेत् न पुनर्-आवृत्तिः भव-अम्भोनिधौ तस्मै श्री-गुरु-मूर्तये नमः इदम् श्री-दक्षिणामूर्तये</div><div class="pd-i">yasya eva sphuraṇam sat-ātmakam asat-kalpa-artha-gam bhāsate sākṣāt tat tvam asi iti veda-vacasā yaḥ bodhayati āśritān yat-sākṣātkaraṇāt bhavet na punar-āvṛttiḥ bhava-ambhonidhau tasmai śrī-guru-mūrtaye namaḥ idam śrī-dakṣiṇāmūrtaye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">He whose shining alone, whose nature is being, shines going out to things that are all but unreal; who teaches those who take refuge in him directly, by the word of the Veda, ‘That you are’; by the direct realization of whom there is no return to the ocean of becoming: to him, whose form is the blessed guru, to the blessed Dakṣiṇāmūrti, this homage.</div><div class="notes"><p><b>Reading</b> The edition reads asatkalpārthagaṃ; the common recitation text has asatkalpārthakaṃ.</p><p><b>Note</b> ‘That you are’ (tat tvam asi) is the teaching of Chāndogya Upaniṣad 6.8.7.</p></div></article>
+<article class="verse" id="v4" data-src="0" data-ref="3"><div class="vhead"></div><div class="sa">नानाच्छिद्रघटोदरस्थितमहादीपप्रभाभास्वरं
+ज्ञानं यस्य तु चक्षुरादिकरणद्वारा बहिः स्पन्दते ।
+जानामीति तमेव भान्तमनुभात्येतत्समस्तं जग-
+त्तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥ ४ ॥</div><div class="iast">nānācchidraghaṭodarasthitamahādīpaprabhābhāsvaraṃ
+jñānaṃ yasya tu cakṣurādikaraṇadvārā bahiḥ spandate |
+jānāmīti tameva bhāntamanubhātyetatsamastaṃ jaga-
+ttasmai śrīgurumūrtaye nama idaṃ śrīdakṣiṇāmūrtaye || 4 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">नाना-छिद्र-घट-उदर-स्थित-महा-दीप-प्रभा-भास्वरम् ज्ञानम् यस्य तु चक्षुः-आदि-करण-द्वारा बहिः स्पन्दते जानामि इति तम् एव भान्तम् अनुभाति एतत् समस्तम् जगत् तस्मै श्री-गुरु-मूर्तये नमः इदम् श्री-दक्षिणामूर्तये</div><div class="pd-i">nānā-chidra-ghaṭa-udara-sthita-mahā-dīpa-prabhā-bhāsvaram jñānam yasya tu cakṣuḥ-ādi-karaṇa-dvārā bahiḥ spandate jānāmi iti tam eva bhāntam anubhāti etat samastam jagat tasmai śrī-guru-mūrtaye namaḥ idam śrī-dakṣiṇāmūrtaye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">He whose knowledge, shining like the light of a great lamp set inside a pot with many holes, moves outward through the instruments, the eye and the rest, (as) ‘I know’; after him alone, as he shines, this whole world shines: to him, whose form is the blessed guru, to the blessed Dakṣiṇāmūrti, this homage.</div><div class="notes"><p><b>Note</b> Compare Kaṭha Upaniṣad 5.15 (tam eva bhāntam anubhāti sarvam).</p></div></article>
+<article class="verse" id="v5" data-src="0" data-ref="4"><div class="vhead"></div><div class="sa">देहं प्राणमपीन्द्रियाण्यपि चलां बुद्धिं च शून्यं विदुः
+स्त्रीबालान्धजडोपमास्त्वहमिति भ्रान्ता भृशं वादिनः ।
+मायाशक्तिविलासकल्पितमहाव्यामोहसंहारिणे
+तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥ ५ ॥</div><div class="iast">dehaṃ prāṇamapīndriyāṇyapi calāṃ buddhiṃ ca śūnyaṃ viduḥ
+strībālāndhajaḍopamāstvahamiti bhrāntā bhṛśaṃ vādinaḥ |
+māyāśaktivilāsakalpitamahāvyāmohasaṃhāriṇe
+tasmai śrīgurumūrtaye nama idaṃ śrīdakṣiṇāmūrtaye || 5 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">देहम् प्राणम् अपि इन्द्रियाणि अपि चलाम् बुद्धिम् च शून्यम् विदुः स्त्री-बाल-अन्ध-जड-उपमाः तु अहम् इति भ्रान्ताः भृशम् वादिनः माया-शक्ति-विलास-कल्पित-महा-व्यामोह-संहारिणे तस्मै श्री-गुरु-मूर्तये नमः इदम् श्री-दक्षिणामूर्तये</div><div class="pd-i">deham prāṇam api indriyāṇi api calām buddhim ca śūnyam viduḥ strī-bāla-andha-jaḍa-upamāḥ tu aham iti bhrāntāḥ bhṛśam vādinaḥ māyā-śakti-vilāsa-kalpita-mahā-vyāmoha-saṃhāriṇe tasmai śrī-guru-mūrtaye namaḥ idam śrī-dakṣiṇāmūrtaye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Disputants who know the body, prāṇa, the senses, the fickle understanding, or the void as ‘I’ are greatly deluded, like women, children, the blind and the dull. To the destroyer of the great delusion fashioned by the play of the power of māyā, to him, whose form is the blessed guru, to the blessed Dakṣiṇāmūrti, this homage.</div><div class="notes"><p><b>Note</b> The body, prāṇa, the senses, the understanding and the void are what various schools take the Self to be.</p></div></article>
+<article class="verse" id="v6" data-src="0" data-ref="5"><div class="vhead"></div><div class="sa">राहुग्रस्तदिवाकरेन्दुसदृशो मायासमाच्छादना-
+त्सन्मात्रः करणोपसंहरणतो योऽभूत्सुषुप्तः पुमान् ।
+प्रागस्वाप्समिति प्रबोधसमये यः प्रत्यभिज्ञायते
+तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥ ६ ॥</div><div class="iast">rāhugrastadivākarendusadṛśo māyāsamācchādanā-
+tsanmātraḥ karaṇopasaṃharaṇato yo&#x27;bhūtsuṣuptaḥ pumān |
+prāgasvāpsamiti prabodhasamaye yaḥ pratyabhijñāyate
+tasmai śrīgurumūrtaye nama idaṃ śrīdakṣiṇāmūrtaye || 6 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">राहु-ग्रस्त-दिवाकर-इन्दु-सदृशः माया-समाच्छादनात् सत्-मात्रः करण-उपसंहरणतः यः अभूत् सुषुप्तः पुमान् प्राक् अस्वाप्सम् इति प्रबोध-समये यः प्रत्यभिज्ञायते तस्मै श्री-गुरु-मूर्तये नमः इदम् श्री-दक्षिणामूर्तये</div><div class="pd-i">rāhu-grasta-divākara-indu-sadṛśaḥ māyā-samācchādanāt sat-mātraḥ karaṇa-upasaṃharaṇataḥ yaḥ abhūt suṣuptaḥ pumān prāk asvāpsam iti prabodha-samaye yaḥ pratyabhijñāyate tasmai śrī-guru-mūrtaye namaḥ idam śrī-dakṣiṇāmūrtaye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">The person who, like the sun or the moon seized by Rāhu, being covered by māyā and the senses withdrawn, was in deep sleep as being alone, and who at the time of waking is recognized (in the thought) ‘I slept before’: to him, whose form is the blessed guru, to the blessed Dakṣiṇāmūrti, this homage.</div><div class="notes"><p><b>Note</b> As the eclipsed sun is not destroyed but only hidden, the Self in deep sleep remains, and on waking is recognized as the one who slept.</p><p><b>Reading</b> The edition prints a small stray mark before रा in the first line; it is not a letter.</p></div></article>
+<article class="verse" id="v7" data-src="0" data-ref="6"><div class="vhead"></div><div class="sa">बाल्यादिष्वपि जाग्रदादिषु तथा सर्वास्ववस्थास्वपि
+व्यावृत्तास्वनुवर्तमानमहमित्यन्तः स्फुरन्तं सदा ।
+स्वात्मानं प्रकटीकरोति भजतां यो मुद्रया भद्रया
+तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥ ७ ॥</div><div class="iast">bālyādiṣvapi jāgradādiṣu tathā sarvāsvavasthāsvapi
+vyāvṛttāsvanuvartamānamahamityantaḥ sphurantaṃ sadā |
+svātmānaṃ prakaṭīkaroti bhajatāṃ yo mudrayā bhadrayā
+tasmai śrīgurumūrtaye nama idaṃ śrīdakṣiṇāmūrtaye || 7 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">बाल्य-आदिषु अपि जाग्रत्-आदिषु तथा सर्वासु अवस्थासु अपि व्यावृत्तासु अनुवर्तमानम् अहम् इति अन्तः स्फुरन्तम् सदा स्व-आत्मानम् प्रकटीकरोति भजताम् यः मुद्रया भद्रया तस्मै श्री-गुरु-मूर्तये नमः इदम् श्री-दक्षिणामूर्तये</div><div class="pd-i">bālya-ādiṣu api jāgrat-ādiṣu tathā sarvāsu avasthāsu api vyāvṛttāsu anuvartamānam aham iti antaḥ sphurantam sadā sva-ātmānam prakaṭīkaroti bhajatām yaḥ mudrayā bhadrayā tasmai śrī-guru-mūrtaye namaḥ idam śrī-dakṣiṇāmūrtaye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">He who, by the auspicious gesture, reveals to those who worship him his own Self, which in childhood and the rest, and likewise in waking and the rest, in all states as they pass away, continues through them, always shining within as ‘I’: to him, whose form is the blessed guru, to the blessed Dakṣiṇāmūrti, this homage.</div><div class="notes"><p><b>Note</b> The gesture is the cinmudrā, the sign of knowledge, with the tip of the thumb joined to the forefinger, as Dakṣiṇāmūrti is shown.</p></div></article>
+<article class="verse" id="v8" data-src="0" data-ref="7"><div class="vhead"></div><div class="sa">विश्वं पश्यति कार्यकारणतया स्वस्वामिसंबन्धतः
+शिष्याचार्यतया तथैव पितृपुत्राद्यात्मना भेदतः ।
+स्वप्ने जाग्रति वा य एष पुरुषो मायापरिभ्रामित-
+स्तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥ ८ ॥</div><div class="iast">viśvaṃ paśyati kāryakāraṇatayā svasvāmisaṃbandhataḥ
+śiṣyācāryatayā tathaiva pitṛputrādyātmanā bhedataḥ |
+svapne jāgrati vā ya eṣa puruṣo māyāparibhrāmita-
+stasmai śrīgurumūrtaye nama idaṃ śrīdakṣiṇāmūrtaye || 8 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">विश्वम् पश्यति कार्य-कारणतया स्व-स्वामि-संबन्धतः शिष्य-आचार्यतया तथा एव पितृ-पुत्र-आदि-आत्मना भेदतः स्वप्ने जाग्रति वा यः एषः पुरुषः माया-परिभ्रामितः तस्मै श्री-गुरु-मूर्तये नमः इदम् श्री-दक्षिणामूर्तये</div><div class="pd-i">viśvam paśyati kārya-kāraṇatayā sva-svāmi-saṃbandhataḥ śiṣya-ācāryatayā tathā eva pitṛ-putra-ādi-ātmanā bhedataḥ svapne jāgrati vā yaḥ eṣaḥ puruṣaḥ māyā-paribhrāmitaḥ tasmai śrī-guru-mūrtaye namaḥ idam śrī-dakṣiṇāmūrtaye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">This person who, made to wander by māyā, in dream or in waking sees the universe as divided: as effect and cause, as owned and owner, as disciple and teacher, and also as father, son and the rest: to him, whose form is the blessed guru, to the blessed Dakṣiṇāmūrti, this homage.</div><div class="notes"><p><b>Note</b> The one who wanders in māyā is no other than the Self the hymn praises.</p></div></article>
+<article class="verse" id="v9" data-src="0" data-ref="8"><div class="vhead"></div><div class="sa">भूरम्भांस्यनलोऽनिलोऽम्बरमहर्नाथो हिमांशुः पुमा-
+नित्याभाति चराचरात्मकमिदं यस्यैव मूर्त्यष्टकम् ।
+नान्यत्किंचन विद्यते विमृशतां यस्मात्परस्माद्विभो-
+स्तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥ ९ ॥</div><div class="iast">bhūrambhāṃsyanalo&#x27;nilo&#x27;mbaramaharnātho himāṃśuḥ pumā-
+nityābhāti carācarātmakamidaṃ yasyaiva mūrtyaṣṭakam |
+nānyatkiṃcana vidyate vimṛśatāṃ yasmātparasmādvibho-
+stasmai śrīgurumūrtaye nama idaṃ śrīdakṣiṇāmūrtaye || 9 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">भूः अम्भांसि अनलः अनिलः अम्बरम् अहर्-नाथः हिम-अंशुः पुमान् इति आभाति चर-अचर-आत्मकम् इदम् यस्य एव मूर्ति-अष्टकम् न अन्यत् किंचन विद्यते विमृशताम् यस्मात् परस्मात् विभोः तस्मै श्री-गुरु-मूर्तये नमः इदम् श्री-दक्षिणामूर्तये</div><div class="pd-i">bhūḥ ambhāṃsi analaḥ anilaḥ ambaram ahar-nāthaḥ hima-aṃśuḥ pumān iti ābhāti cara-acara-ātmakam idam yasya eva mūrti-aṣṭakam na anyat kiṃcana vidyate vimṛśatām yasmāt parasmāt vibhoḥ tasmai śrī-guru-mūrtaye namaḥ idam śrī-dakṣiṇāmūrtaye</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">He whose eightfold form alone shines forth as this moving and unmoving (world): earth, the waters, fire, wind, space, the lord of the day, the cool-rayed one and the person; than whom, the highest, the all-pervading, nothing other is found by those who reflect: to him, whose form is the blessed guru, to the blessed Dakṣiṇāmūrti, this homage.</div><div class="notes"><p><b>Note</b> The eight forms of Śiva: the five elements, the sun (‘lord of the day’), the moon (‘cool-rayed’) and the person, the sacrificer.</p></div></article>
+<article class="verse" id="v10" data-src="0" data-ref="9"><div class="vhead"></div><div class="sa">सर्वात्मत्वमिति स्फुटीकृतमिदं यस्मादमुष्मिंस्तवे
+तेनास्य श्रवणात्तदर्थमननाद्ध्यानाच्च संकीर्तनात् ।
+सर्वात्मत्वमहाविभूतिसहितं स्यादीश्वरत्वं स्वतः
+सिध्येत्तत्पुनरष्टधा परिणतं चैश्वर्यमव्याहतम् ॥ १० ॥</div><div class="iast">sarvātmatvamiti sphuṭīkṛtamidaṃ yasmādamuṣmiṃstave
+tenāsya śravaṇāttadarthamananāddhyānācca saṃkīrtanāt |
+sarvātmatvamahāvibhūtisahitaṃ syādīśvaratvaṃ svataḥ
+sidhyettatpunaraṣṭadhā pariṇataṃ caiśvaryamavyāhatam || 10 ||</div><div class="blk pd"><div class="lbl"><span>Padaccheda</span></div><div class="pd-d">सर्व-आत्मत्वम् इति स्फुटीकृतम् इदम् यस्मात् अमुष्मिन् स्तवे तेन अस्य श्रवणात् तत्-अर्थ-मननात् ध्यानात् च संकीर्तनात् सर्व-आत्मत्व-महा-विभूति-सहितम् स्यात् ईश्वरत्वम् स्वतः सिध्येत् तत् पुनः अष्टधा परिणतम् च ऐश्वर्यम् अव्याहतम्</div><div class="pd-i">sarva-ātmatvam iti sphuṭīkṛtam idam yasmāt amuṣmin stave tena asya śravaṇāt tat-artha-mananāt dhyānāt ca saṃkīrtanāt sarva-ātmatva-mahā-vibhūti-sahitam syāt īśvaratvam svataḥ sidhyet tat punaḥ aṣṭadhā pariṇatam ca aiśvaryam avyāhatam</div></div><div class="blk wbw"><div class="lbl"><span>Word by word</span><span class="ctl"><button class="sw mini" data-pref="lg" aria-pressed="false"><span class="k"></span>Lemma &amp; grammar</button><span class="seg" role="group" aria-label="Script for lemma and grammar"><button class="dv" data-script="deva" aria-pressed="false">देव</button><button data-script="iast" aria-pressed="false">IAST</button></span></span></div><div class="words"></div></div><div class="tr">Since in this hymn being the Self of all has been made clear, therefore from hearing it, from reflecting on its meaning, from meditation and from reciting it, there will be lordship of itself, together with the great glory of being the Self of all; and moreover unhindered sovereignty, unfolding eightfold, will be attained.</div><div class="notes"><p><b>Note</b> The eightfold sovereignty is the eight powers (aṇimā, ‘becoming minute’, and the rest).</p><p><b>Note</b> This verse has no refrain. The edition calls the hymn an aṣṭaka (of eight) and numbers ten verses; it ends with the colophon (iti … śrīmacchaṃkarabhagavataḥ kṛtau śrīdakṣiṇāmūrtyaṣṭakaṃ saṃpūrṇam).</p></div></article>
+</main>
+
+<footer id="credits">
+<div class="cr-list"><p><b>Sanskrit text:</b> The Works of Sri Sankaracharya, vol. 17 (Stotras, vol. 1), Sri Vani Vilas Press, Srirangam, 1910, pp. 102–104. The edition is in the public domain; Vedic Space typed the text from the <a href="https://archive.org/details/CompleteWorksOfSriSankaracharyaIn20Volumes1910Edition/WorksOfSriSankaracharya17-Stotras1/page/n113/mode/2up" target="_blank" rel="noopener">Internet Archive scan</a> (The Free Indological Collection), keeping the edition's readings.</p><p><b>Word analysis, meanings and translation:</b> Vedic Space, draft prepared with Claude; awaiting review.</p><p><b>Licence:</b> Vedic Space's additions to this page (Devanāgarī and IAST transcription, padaccheda, word-by-word meanings and the English translation) are released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, for non-commercial use only.</p><p><b>Fonts:</b> Tiro Devanagari Sanskrit, Noto Serif Devanagari and Noto Serif (SIL Open Font License).</p><p><b>Dictionary entries</b> (shown when a word is clicked): Monier-Williams, <i>A Sanskrit-English Dictionary</i>, 1899, and V. S. Apte, <i>The Practical Sanskrit-English Dictionary</i>, 1890; Cologne Digital Sanskrit Dictionaries, © 2014 The Sanskrit Library and Thomas Malten, CC BY-NC-SA 3.0.</p></div>
+</footer>
+</div>
+<div class="dict-back" id="dict-back">
+  <div class="dict" role="dialog" aria-modal="true" aria-labelledby="dict-w">
+    <div class="dict-head">
+      <div class="dh"><div class="dw" id="dict-w"></div><div class="di" id="dict-i"></div><div class="dm" id="dict-m"></div></div>
+      <button class="dict-x" id="dict-x" aria-label="Close">×</button>
+    </div>
+    <div class="dict-body" id="dict-body"></div>
+    <div class="dict-foot">Monier-Williams (1899) and Apte (1890), from the Cologne Digital Sanskrit Dictionaries, CC BY-NC-SA 3.0.</div>
+  </div>
+</div>
+<nav class="focus-nav" aria-label="Verse navigation">
+  <button class="fn-btn" id="fn-prev" type="button" aria-label="Previous verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5"/></svg>
+  </button>
+  <span class="fn-leap-tx prev" id="fn-leap-prev" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <span class="fn-mid"><span class="fn-count" id="fn-count"></span><span class="fn-hint" aria-hidden="true"><span class="h-touch">Swipe</span><span class="h-keys">← → keys</span></span></span>
+  <span class="fn-leap-tx next" id="fn-leap-next" hidden><span class="k"></span><span class="d" lang="sa"></span></span>
+  <button class="fn-btn" id="fn-next" type="button" aria-label="Next verse">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg>
+  </button>
+</nav>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" tabindex="-1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+<script id="page" type="application/json">{"files":["data/dakshinamurti-stotram/01.json"],"lex":true}</script>
+<script src="grantha.js"></script>
+</body>
+</html>
