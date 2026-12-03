@@ -21,17 +21,19 @@
   st.hear = false;                                          // the microphone is switched on by the learner on every visit
   var POSKEY = "vs-learner-pos-" + (PAGE.page || PAGE.text);
   try { var pos = parseInt(localStorage.getItem(POSKEY), 10); if (pos >= 1 && pos <= SH.length) st.n = pos; else if (PAGE.chapters) st.n = 1; } catch(e) {}
-  var fromHash = parseInt((location.hash || "").slice(1), 10);
+  // #12 = the 12th shloka of the page; #v32 = the shloka numbered 32 (links from Ask on another chapter's page)
+  function hashN(h){
+    h = (h || "").replace(/^#/, "");
+    if (h.charAt(0) === "v") { for (var i = 0; i < SH.length; i++) if (SH[i].label === h.slice(1)) return i + 1; return 0; }
+    return parseInt(h, 10);
+  }
+  var fromHash = hashN(location.hash);
   if (fromHash >= 1 && fromHash <= SH.length) st.n = fromHash;
   if (!(st.n >= 1 && st.n <= SH.length)) st.n = 1;
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); localStorage.setItem(POSKEY, String(st.n)); } catch(e) {} }
   if (!SC[st.script]) st.script = "sa";
   var SIZES = [.8, .9, 1, 1.15, 1.3, 1.5, 1.75, 2];
   if (SIZES.indexOf(+st.size) < 0) st.size = 1;
-  (function(){
-    var slot = document.getElementById("tb-slot");
-    if (slot) document.querySelectorAll(".bar .sw, .bar .theme-btn").forEach(function(b){ slot.appendChild(b.cloneNode(true)); });
-  })();
   function deva(n){ var dg = (SC[st.script] || SC.sa).digits; return String(n).replace(/\d/g, function(d){ return dg[+d]; }); }
   function padaWord(){ return (SC[st.script] || SC.sa).pada; }
 
@@ -143,7 +145,7 @@
     $("m-d").textContent = name ? name + " " + c.chandas : "";
     $("m-d").lang = LANG[st.script] || "sa";
     $("m-i").textContent = iname ? iname.charAt(0).toUpperCase() + iname.slice(1) + " " + ia.chandas : "";
-    $("m-n").textContent = m.n ? m.n + " pādas of " + m.len + " aksharas" +
+    if ($("m-n")) $("m-n").textContent = m.n ? m.n + " pādas of " + m.len + " aksharas" +
       (m.odd && m.odd.length ? " (here also " + m.odd.join(", ") + ")" : "") : "";
     var spk = s.spk ? (s.spk[st.script] || s.spk.sa) : "";
     $("spk").textContent = spk; $("spk").hidden = !spk; $("spk").lang = LANG[st.script] || "sa";
@@ -672,12 +674,12 @@
     if ($("stage").firstChild) { texts(); fit(); }
     $("meaning").hidden = !st.mean;
     $("ask").hidden = !st.ask || PAGE.hasWords === false;
-    document.querySelectorAll(".sw[data-sw]").forEach(function(b){ b.setAttribute("aria-pressed", st[b.dataset.sw] ? "true" : "false"); });
+    document.querySelectorAll("[data-sw]").forEach(function(b){ b.setAttribute("aria-pressed", st[b.dataset.sw] ? "true" : "false"); });
     document.querySelectorAll(".seg").forEach(function(seg){
       seg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(st[seg.dataset.opt]) === b.dataset.v ? "true" : "false"); });
     });
   }
-  document.querySelectorAll(".sw[data-sw]").forEach(function(b){
+  document.querySelectorAll("[data-sw]").forEach(function(b){
     b.addEventListener("click", function(){ st[b.dataset.sw] = !st[b.dataset.sw]; save(); applyView(); });
   });
   document.querySelectorAll(".seg").forEach(function(seg){
@@ -720,7 +722,7 @@
     else if (e.key === "Escape" && body.classList.contains("l-full") && !inFs()) { setFull(false); }
   });
   window.addEventListener("hashchange", function(){
-    var n = parseInt(location.hash.slice(1), 10);
+    var n = hashN(location.hash);
     if (n && n !== st.n) go(n, false);
   });
 
@@ -794,11 +796,17 @@
   });
   if (dark.addEventListener) dark.addEventListener("change", paintTheme);
   var tb = $("topbar");
-  var bar = document.querySelector(".bar"), slotEl = document.getElementById("tb-slot");
+  // the page's title in the top bar once the heading has scrolled under it (in full screen the heading stays on the page)
+  var h1 = document.querySelector(".l-title");
+  $("tb-title").textContent = h1 ? h1.textContent + (PAGE.chapter && PAGE.chapters ? " · " + PAGE.chapter : "") : "";
+  // the page keeps room at the bottom for the toolbar fixed there
+  var dock = $("dock");
+  function dockRoom(){ body.style.setProperty("--dockh", dock.offsetHeight + "px"); }
+  if (window.ResizeObserver) new ResizeObserver(function(){ dockRoom(); if (body.classList.contains("l-full")) fit(); }).observe(dock);
+  dockRoom();
   function merge(){
-    var on = body.classList.contains("l-full") || (bar && bar.getBoundingClientRect().bottom < tb.offsetHeight);
-    tb.classList.toggle("merged", on);
-    if (slotEl) { if (on) slotEl.removeAttribute("inert"); else slotEl.setAttribute("inert", ""); }
+    var past = !body.classList.contains("l-full") && h1 && h1.getBoundingClientRect().bottom <= tb.offsetHeight;
+    tb.classList.toggle("past-title", !!past);
   }
   window.addEventListener("scroll", function(){ tb.classList.toggle("scrolled", window.scrollY > 4); merge(); }, {passive: true});
   window.addEventListener("resize", merge);
@@ -829,8 +837,11 @@
   function devaPlain(t){ return String(t || "").replace(/[-\s]/g, "").replace(/[ःंँ्।॥]+$/, ""); }
   function buildIndex(){
     IDX = [];
-    SH.forEach(function(s){
-      var words = WD[s.id] || [], notes = WN[s.id] || [], mine = words.map(function(){ return []; }), prev = -1, whole = [];
+    SH.forEach(function(s){ s.ord = s.n; indexVerse(s, WD[s.id] || [], WN[s.id] || []); });
+  }
+  function indexVerse(s, words, notes){
+    (function(){
+      var mine = words.map(function(){ return []; }), prev = -1, whole = [];
       notes.forEach(function(nt){                         // "Śaṅkara: hṛṣīkeśaḥ: …" belongs to that nāma; "…, on the same:" to the one before
         if (!/^Śaṅkara/.test(nt)) return;                   // notes on the edition's readings are not for Ask
         var m = /^Śaṅkara(, on the same)?:\s*(?:([^:]{1,60}?):\s*)?/.exec(nt), k = -1, named = false;
@@ -853,7 +864,29 @@
                   keys: [fold(w.pada.iast), fold(w.lemma && w.lemma.iast)],
                   deva: [devaPlain(w.pada.deva), devaPlain(w.lemma && w.lemma.deva)]});
       });
-    });
+    })();
+  }
+  /* the other chapters (a text with a page per chapter): their words, read from the same data files as the
+     reader page, so that Ask can find a word or a shloka (4.32) in any chapter and open its page */
+  var CHD = {};
+  function chapters(){ return (PAGE.chapters || []).filter(function(c){ return String(c.key) !== String(PAGE.chapter); }); }
+  function loadChapter(c){
+    if (CHD[c.key]) return CHD[c.key];
+    var ci = (PAGE.chapters || []).indexOf(c);
+    CHD[c.key] = !c.words ? Promise.resolve([]) : fetch(c.words).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){
+        return d.verses.map(function(v, i){
+          var tr = (v.translations || []).filter(function(t){ return t.lang === "en"; })[0];
+          var s = {id: v.id, label: String(v.number), ch: c.key, href: c.href, tr: tr ? tr.text : "", ord: 100000 + ci * 1000 + i};
+          indexVerse(s, v.words || [], v.notes || []);
+          return s;
+        });
+      });
+    CHD[c.key].catch(function(){ delete CHD[c.key]; });
+    return CHD[c.key];
+  }
+  function allChapters(){
+    return Promise.all(chapters().map(function(c){ return loadChapter(c).catch(function(){ return []; }); }));
   }
   var STOP = ("what whats does do did mean means meaning meant of the a an is are who whom why how called call name names nama " +
               "naam word words tell me about explain please in which that this for to and or by with shloka sloka verse number say " +
@@ -865,6 +898,25 @@
     out.innerHTML = '<p class="none">Looking…</p>';
     loadWords().then(function(){
       if (!IDX) buildIndex();
+      var cv = PAGE.chapters && PAGE.chapters.length > 1 &&
+        (/(\d{1,3})\s*[.:]\s*(\d{1,3})/.exec(q) || /(?:chapter|adhyaya|adhyāya)\s*(\d{1,3})\D+(\d{1,3})/i.exec(q));
+      if (cv) {                                             // 4.32: chapter 4, shloka 32
+        if (+cv[1] === +PAGE.chapter) return showShloka(SH.filter(function(x){ return x.label === cv[2]; })[0], cv[2]);
+        var c = PAGE.chapters.filter(function(x){ return +x.key === +cv[1]; })[0];
+        if (!c) { out.innerHTML = '<p class="none">There is no chapter ' + esc(cv[1]) + ".</p>"; return; }
+        return loadChapter(c).then(function(list){
+          var s = list.filter(function(x){ return x.label === cv[2]; })[0];
+          if (!s && !c.words) s = {id: "", label: cv[2], ch: c.key, href: c.href, tr: ""};   // no word data here: the link alone
+          showShloka(s, cv[1] + "." + cv[2]);
+        });
+      }
+      if (chapters().some(function(c){ return c.words && !CHD[c.key]; })) out.innerHTML = '<p class="none">Looking in every chapter…</p>';
+      return allChapters().then(function(){ find(q); });
+    }).catch(function(){ out.innerHTML = failMsg(); });
+  }
+  function find(q){
+    var out = $("ask-a");
+    (function(){
       var num = /^\s*(?:(?:shloka|sloka|verse|śloka)\s*)?(\d{1,4})\s*$/i.exec(q) || /(?:shloka|sloka|verse|śloka)\s*(?:no\.?|number)?\s*(\d{1,4})/i.exec(q);
       if (num) {
         var s = SH.filter(function(x){ return x.label === num[1]; })[0];
@@ -894,21 +946,21 @@
             if (n) mh.push([n, e]);
           });
           if (mh.length) {
-            mh.sort(function(a, b){ return b[0] - a[0] || a[1].s.n - b[1].s.n; });
+            mh.sort(function(a, b){ return b[0] - a[0] || a[1].s.ord - b[1].s.ord; });
             return showList(mh.map(function(h){ return h[1]; }), q);
           }
         }
       }
-      hits.sort(function(a, b){ return b[0] - a[0] || a[1].s.n - b[1].s.n; });
+      hits.sort(function(a, b){ return b[0] - a[0] || a[1].s.ord - b[1].s.ord; });
       var seen = {}, uniq = [];
-      hits.forEach(function(h){ var id = h[1].s.n + ":" + h[1].k; if (!seen[id]) { seen[id] = 1; uniq.push(h[1]); } });
+      hits.forEach(function(h){ var id = h[1].s.id + ":" + h[1].k; if (!seen[id]) { seen[id] = 1; uniq.push(h[1]); } });
       if (!uniq.length) {
         out.innerHTML = '<p class="none">Nothing found for “' + esc(q) + '”. Try the ' + esc(PAGE.word || "word") +
           ' as it sounds (Keshava, bhootakrit), a shloka number, or an English word of its meaning.</p>';
         return;
       }
       showOne(uniq[0], uniq.slice(1, 6));
-    }).catch(function(){ out.innerHTML = failMsg(); });
+    })();
   }
   function nameDeva(w){ return w.lemma && w.lemma.deva || devaPlain(w.pada.deva); }   // the nāma as it is cited: हृषीकेश, not हृषीक-ईशः
   function voiceOf(e){ return AU && AU.shlokas[e.s.id]; }
@@ -921,8 +973,9 @@
     h.push(e.notes.length ? notesHtml("Śaṅkara’s explanation", e.notes)
                           : notesHtml("Śaṅkara on this shloka", VN[e.s.id] || []));
     h.push('<p class="aa-at">' + esc(shlokaName(e.s)) + ", " + esc(PAGE.word || "word") + " " + (e.k + 1) + "</p>");
-    h.push('<p class="aa-b"><button type="button" class="ab" data-a="show">Show in the shloka</button>' +
-      (voiceOf(e) ? '<button type="button" class="ab" data-a="hear">Hear it chanted</button>' : "") +
+    h.push('<p class="aa-b">' + (e.s.href ? '<button type="button" class="ab" data-a="open">Open ' + esc(shlokaName(e.s)) + "</button>"
+      : '<button type="button" class="ab" data-a="show">Show in the shloka</button>') +
+      (!e.s.href && voiceOf(e) ? '<button type="button" class="ab" data-a="hear">Hear it chanted</button>' : "") +
       ("speechSynthesis" in window && w.meaning ? '<button type="button" class="ab" data-a="say">Read the meaning aloud</button>' : "") + "</p></div>");
     if (also && also.length) h.push('<p class="aa-also">Also: ' + also.map(function(x, i){
       return '<button type="button" class="ac" data-i="' + i + '"><span lang="sa">' + esc(nameDeva(x.w)) + "</span> · " + esc(shlokaName(x.s)) + "</button>"; }).join(" ") + "</p>");
@@ -940,9 +993,10 @@
   }
   function showShloka(s, n){
     var out = $("ask-a");
-    if (!s) { out.innerHTML = '<p class="none">There is no shloka ' + esc(n) + " on this page (1–" + SH[SH.length - 1].label + ").</p>"; return; }
+    if (!s) { out.innerHTML = '<p class="none">There is no shloka ' + esc(n) + (String(n).indexOf(".") < 0 ? " on this page (1–" + SH[SH.length - 1].label + ")" : "") + ".</p>"; return; }
     var list = IDX.filter(function(e){ return e.s === s; });
-    out.innerHTML = '<p class="aa-at">' + esc(shlokaName(s)) + ' <button type="button" class="ab" data-a="go" data-n="' + s.n + '">Go to it</button></p>' +
+    out.innerHTML = '<p class="aa-at">' + esc(shlokaName(s)) + ' <button type="button" class="ab" data-a="go" ' +
+      (s.href ? 'data-href="' + esc(s.href + "#v" + s.label) + '"' : 'data-n="' + s.n + '"') + ">Go to it</button></p>" +
       (s.tr ? '<p class="aa-tr">' + esc(s.tr) + "</p>" : "") +
       notesHtml("Śaṅkara on this shloka", VN[s.id] || []) +
       '<ul class="aa-l">' + list.map(function(x, i){
@@ -982,6 +1036,8 @@
     var out = $("ask-a"), b = ev.target.closest("button"); if (!b) return;
     if (b.dataset.i != null) { var x = out._list[+b.dataset.i]; if (x) { showOne(x); $("ask-a").scrollIntoView({block: "nearest"}); } return; }
     var e = out._e;
+    if (b.dataset.a === "go" && b.dataset.href) { location.href = b.dataset.href; return; }
+    if (e && b.dataset.a === "open") { location.href = e.s.href + "#v" + e.s.label; return; }
     if (b.dataset.a === "go") { go(+b.dataset.n, false); $("stage").closest(".stage-card").scrollIntoView({block: "center", behavior: "smooth"}); }
     else if (e && b.dataset.a === "show") showInShloka(e);
     else if (e && b.dataset.a === "hear") hearIt(e);
