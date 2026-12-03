@@ -267,7 +267,7 @@
   function loadWords(){
     if (wdP) return wdP;
     if (PAGE.wordData) {                                    // a page made by the Learner Page Generator carries its words
-      WD = PAGE.wordData; LEXF = PAGE.lexFiles || {};
+      WD = PAGE.wordData; WN = PAGE.wordNotes || {}; LEXF = PAGE.lexFiles || {};
       return (wdP = Promise.resolve());
     }
     wdP = fetch(PAGE.words).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -806,7 +806,11 @@
   /* ---------- Ask: a nāma (typed or spoken, in any spelling), a shloka number, or an English word of a meaning.
      The answers are the page's own word meanings and Śaṅkara notes, nothing else; the English meaning can be
      read aloud by the browser's voice, the Sanskrit only by the recorded voice. ---------- */
-  var IDX = null;
+  var IDX = null, VN = {};                                  // VN: Śaṅkara's notes on a verse as a whole, by verse id
+  function notesHtml(title, list){
+    return list.length ? '<details class="aa-n"><summary>' + title + "</summary>" +
+      list.map(function(n){ return "<p>" + esc(n) + "</p>"; }).join("") + "</details>" : "";
+  }
   function fold(t){                                         // keśava, Keshav, KESHAVA -> kesav
     t = String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
       .replace(/[^a-z]/g, "").replace(/w/g, "v").replace(/ee/g, "i").replace(/oo/g, "u").replace(/aa/g, "a")
@@ -826,18 +830,24 @@
   function buildIndex(){
     IDX = [];
     SH.forEach(function(s){
-      var words = WD[s.id] || [], notes = WN[s.id] || [], mine = words.map(function(){ return []; }), prev = -1;
+      var words = WD[s.id] || [], notes = WN[s.id] || [], mine = words.map(function(){ return []; }), prev = -1, whole = [];
       notes.forEach(function(nt){                         // "Śaṅkara: hṛṣīkeśaḥ: …" belongs to that nāma; "…, on the same:" to the one before
-        var m = /^Śaṅkara(, on the same)?:\s*(?:([^:]{1,60}?):)?/.exec(nt);
-        if (!m) return;
-        var k = -1;
-        if (m[1]) k = prev;
-        else if (m[2]) {
+        if (!/^Śaṅkara/.test(nt)) return;                   // notes on the edition's readings are not for Ask
+        var m = /^Śaṅkara(, on the same)?:\s*(?:([^:]{1,60}?):\s*)?/.exec(nt), k = -1, named = false;
+        if (m && m[1]) k = prev;
+        else if (m && m[2]) {
           var f = fold(m[2]), best = 0.7;
-          words.forEach(function(w, i){ var sc = Math.max(sim(f, fold(w.pada.iast)), sim(f, fold(w.lemma && w.lemma.iast))); if (sc > best) { best = sc; k = i; } });
+          words.forEach(function(w, i){ var sc = Math.max(sim(f, fold(w.pada.iast)), sim(f, fold(w.lemma && w.lemma.iast))); if (sc > best) { best = sc; k = i; named = true; } });
         }
-        if (k >= 0) { mine[k].push(nt.replace(/^Śaṅkara(, on the same)?:\s*/, "")); prev = k; }
+        if (k >= 0) {                                       // the nāma is the heading already: its name is not repeated
+          var body = named ? nt.slice(m[0].length) : nt.replace(/^Śaṅkara(, on the same)?:\s*/, "");
+          mine[k].push(body.charAt(0).toUpperCase() + body.slice(1)); prev = k;
+        } else {                                            // on the verse as a whole (most Gītā notes); the heading names Śaṅkara
+          var w0 = nt.replace(/^Śaṅkara,?:?\s*/, "");
+          whole.push(w0.charAt(0).toUpperCase() + w0.slice(1)); prev = -1;
+        }
       });
+      VN[s.id] = whole;
       words.forEach(function(w, k){
         IDX.push({s: s, k: k, w: w, notes: mine[k],
                   keys: [fold(w.pada.iast), fold(w.lemma && w.lemma.iast)],
@@ -908,8 +918,8 @@
     h.push('<div class="aa"><p class="aa-w" lang="sa">' + esc(nameDeva(w)) + '</p>');
     h.push('<p class="aa-i">' + esc(w.lemma && w.lemma.iast || w.pada.iast) + (w.lemma && w.lemma.iast && w.lemma.iast !== w.pada.iast ? " · " + esc(w.pada.iast) : "") + "</p>");
     h.push('<p class="aa-m">' + esc(w.meaning || "No meaning recorded.") + "</p>");
-    if (e.notes.length) h.push('<details class="aa-n"><summary>Śaṅkara’s explanation</summary>' +
-      e.notes.map(function(n){ return "<p>" + esc(n) + "</p>"; }).join("") + "</details>");
+    h.push(e.notes.length ? notesHtml("Śaṅkara’s explanation", e.notes)
+                          : notesHtml("Śaṅkara on this shloka", VN[e.s.id] || []));
     h.push('<p class="aa-at">' + esc(shlokaName(e.s)) + ", " + esc(PAGE.word || "word") + " " + (e.k + 1) + "</p>");
     h.push('<p class="aa-b"><button type="button" class="ab" data-a="show">Show in the shloka</button>' +
       (voiceOf(e) ? '<button type="button" class="ab" data-a="hear">Hear it chanted</button>' : "") +
@@ -934,6 +944,7 @@
     var list = IDX.filter(function(e){ return e.s === s; });
     out.innerHTML = '<p class="aa-at">' + esc(shlokaName(s)) + ' <button type="button" class="ab" data-a="go" data-n="' + s.n + '">Go to it</button></p>' +
       (s.tr ? '<p class="aa-tr">' + esc(s.tr) + "</p>" : "") +
+      notesHtml("Śaṅkara on this shloka", VN[s.id] || []) +
       '<ul class="aa-l">' + list.map(function(x, i){
         return '<li><button type="button" class="ac" data-i="' + i + '"><span lang="sa">' + esc(nameDeva(x.w)) + "</span></button> " + esc(x.w.meaning) + "</li>"; }).join("") + "</ul>";
     out._e = null; out._list = list;
