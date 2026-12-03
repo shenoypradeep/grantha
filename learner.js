@@ -16,8 +16,9 @@
   var $ = function(id){ return document.getElementById(id); };
   var root = document.documentElement, body = document.body;
 
-  var st = {n: 1, drill: "full", reps: "3", speed: "mid", nums: true, nama: false, voice: true, size: 1, script: "sa", iast: false, lg: false, mean: false, auto: false};
+  var st = {n: 1, drill: "full", reps: "3", speed: "mid", nums: true, nama: false, voice: true, size: 1, script: "sa", iast: false, lg: false, mean: false, auto: false, hear: false, ask: false};
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in saved) if (k in st) st[k] = saved[k]; } catch(e) {}
+  st.hear = false;                                          // the microphone is switched on by the learner on every visit
   var POSKEY = "vs-learner-pos-" + (PAGE.page || PAGE.text);
   try { var pos = parseInt(localStorage.getItem(POSKEY), 10); if (pos >= 1 && pos <= SH.length) st.n = pos; else if (PAGE.chapters) st.n = 1; } catch(e) {}
   var fromHash = parseInt((location.hash || "").slice(1), 10);
@@ -262,7 +263,7 @@
 
 
   /* ---------- Meaning mode: click a nāma for its meaning and the dictionary (as on the reader page) ---------- */
-  var WD = null, wdP = null, LEX = {}, LEXF = {}, lexChunks = {};
+  var WD = null, WN = {}, wdP = null, LEX = {}, LEXF = {}, lexChunks = {};
   function loadWords(){
     if (wdP) return wdP;
     if (PAGE.wordData) {                                    // a page made by the Learner Page Generator carries its words
@@ -270,7 +271,7 @@
       return (wdP = Promise.resolve());
     }
     wdP = fetch(PAGE.words).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(d){ WD = {}; d.verses.forEach(function(v){ WD[v.id] = v.words; }); LEXF = d.lex_files || {}; });
+      .then(function(d){ WD = {}; d.verses.forEach(function(v){ WD[v.id] = v.words; WN[v.id] = v.notes || []; }); LEXF = d.lex_files || {}; });
     wdP.catch(function(){ wdP = null; });
     return wdP;
   }
@@ -419,7 +420,7 @@
     el.className = "phase" + (x ? " " + x.color : "");
     if (!x) { $("phase-t").innerHTML = at >= steps.length && steps.length ? "Done · शुभम्" : "Press play"; $("phase-c").textContent = ""; return; }
     $("phase-t").innerHTML = x.label + " · " + (x.color === "red" ? "Listen" : "Repeat");
-    $("phase-c").textContent = x.color === "green" && x.of > 1 ? "(" + x.rep + " of " + x.of + ")" : "";
+    $("phase-c").textContent = x.again ? "(again)" : x.color === "green" && x.of > 1 ? "(" + x.rep + " of " + x.of + ")" : "";
   }
   function clearFills(){
     document.querySelectorAll(".ak").forEach(function(a){ a.classList.remove("on", "out", "c-green"); a.querySelector(".fill").style.transitionDuration = "0s"; });
@@ -475,8 +476,12 @@
       if (x.color === "green") a.classList.add("c-green");
     });
     void document.body.offsetWidth;                       // let the reset take effect before the wipe
+    var ear = x.color === "green" && st.hear && MIC.ready ? listen() : null, expect = 0;
+    cells.forEach(function(a, i){
+      expect += beat * (a._g === 2 ? GURU : 1) + (i > 0 && cells[i - 1].parentNode !== a.parentNode ? beat * 0.9 : 0);
+    });
     var heard = false;
-    try { heard = await voiced(x, cells, g); } catch(e) { stopVoice(); throw e; }
+    try { heard = await voiced(x, cells, g); } catch(e) { stopVoice(); if (ear) ear.cancel(); throw e; }
     if (!heard) for (var i = 0; i < cells.length; i++) {
       var a = cells[i], d = Math.round(beat * (a._g === 2 ? GURU : 1));
       // a short breath between padas
@@ -485,10 +490,113 @@
       a.classList.add("on");
       await sleep(d, g);
     }
-    await sleep(Math.max(500, beat * 2), g);              // hold the lit pada a moment
-    cells.forEach(function(a){ a.classList.add("out"); });
-    await sleep(500, g);
-    cells.forEach(function(a){ a.classList.remove("on", "out"); a.querySelector(".fill").style.transitionDuration = "0s"; });
+    try {
+      await sleep(Math.max(500, beat * 2), g);            // hold the lit pada a moment
+      cells.forEach(function(a){ a.classList.add("out"); });
+      await sleep(500, g);
+      cells.forEach(function(a){ a.classList.remove("on", "out"); a.querySelector(".fill").style.transitionDuration = "0s"; });
+      if (ear) judge(x, await ear.finish(g), expect);
+    } catch(e) { if (ear) ear.cancel(); throw e; }
+  }
+
+  /* ---------- Check me: in the green sweeps the microphone listens. It says only whether the learner was
+     heard through the pada and at about the sweep's pace; it does not judge pronunciation. Nothing is
+     recorded or sent anywhere: the sound level is read in the browser and forgotten. ---------- */
+  var MIC = {ready: false, stream: null, ctx: null, an: null, buf: null, floor: 0.004};
+  function micLevel(){
+    MIC.an.getFloatTimeDomainData(MIC.buf);
+    var s = 0; for (var i = 0; i < MIC.buf.length; i++) s += MIC.buf[i] * MIC.buf[i];
+    return Math.sqrt(s / MIC.buf.length);
+  }
+  function micThreshold(){ return Math.max(0.012, MIC.floor * 3.5); }
+  async function micOn(){
+    if (MIC.ready) return true;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+    try {
+      MIC.stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+      MIC.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (MIC.ctx.state === "suspended") await MIC.ctx.resume();
+      MIC.an = MIC.ctx.createAnalyser(); MIC.an.fftSize = 1024;
+      MIC.ctx.createMediaStreamSource(MIC.stream).connect(MIC.an);
+      MIC.buf = new Float32Array(MIC.an.fftSize);
+      var lv = [];                                          // the room's quiet level, from half a second of listening
+      for (var i = 0; i < 20; i++) { lv.push(micLevel()); await new Promise(function(r){ setTimeout(r, 25); }); }
+      lv.sort(function(a, b){ return a - b; });
+      MIC.floor = Math.max(0.002, lv[10]);
+      MIC.ready = true;
+      return true;
+    } catch(e) { micOff(); return false; }
+  }
+  function micOff(){
+    if (MIC.stream) MIC.stream.getTracks().forEach(function(t){ t.stop(); });
+    if (MIC.ctx && MIC.ctx.close) MIC.ctx.close().catch(function(){});
+    MIC.ready = false; MIC.stream = MIC.ctx = MIC.an = null;
+    $("ph-mic").hidden = true;
+  }
+  // listens from the start of a green sweep; finish() waits while the learner is still chanting (up to 4 s more)
+  function listen(){
+    var t0 = Date.now(), frames = [], meter = $("ph-mic"), last = -1;
+    meter.hidden = false;
+    var iv = setInterval(function(){
+      if (!MIC.ready) return;
+      var l = micLevel(), on = l > micThreshold(), t = Date.now() - t0;
+      if (!on) MIC.floor = MIC.floor * 0.97 + l * 0.03;
+      frames.push([t, on]); if (on) last = t;
+      meter.style.setProperty("--lv", Math.min(1, l / (micThreshold() * 4)).toFixed(2));
+      meter.classList.toggle("on", on);
+    }, 25);
+    function done(){ clearInterval(iv); meter.classList.remove("on"); meter.style.setProperty("--lv", "0"); }
+    return {
+      cancel: done,
+      finish: async function(g){
+        var tail = Date.now() - t0 + 4000;
+        while (Date.now() - t0 < tail && last >= 0 && Date.now() - t0 - last < 450) await sleep(50, g);
+        done();
+        return voicing(frames);
+      }
+    };
+  }
+  // frames [ms, voiced?] -> how long the voice sounded, and from its start (a stretch of 60 ms or more,
+  // not a click) to its end; measured by the clock, so a slowed timer does not shorten it
+  function voicing(frames){
+    var onset = -1, offset = -1, runStart = -1, voiced = 0;
+    frames.forEach(function(f, i){
+      var dt = i ? f[0] - frames[i - 1][0] : 25;
+      if (f[1]) {
+        voiced += dt;
+        if (runStart < 0) runStart = f[0] - dt;
+        if (onset < 0 && f[0] - runStart >= 60) onset = runStart;
+        offset = f[0];
+      } else runStart = -1;
+    });
+    return {voiced: voiced, span: onset < 0 ? 0 : offset - onset};
+  }
+  function judge(x, r, expect){
+    var el = $("phase-h"), msg, cls;
+    if (r.voiced < Math.max(400, expect * 0.25)) {
+      if (!x.again) {                                       // not heard: the same green sweep once more
+        steps.splice(at + 1, 0, {units: x.units, color: "green", label: x.label, rep: x.rep, of: x.of, again: true});
+        msg = "Not heard · once more"; cls = "miss";
+      } else { msg = "Not heard"; cls = "miss"; }
+    } else if (r.span < expect * 0.6) { msg = "Heard · a little slower"; cls = "near"; }
+    else if (r.span > expect * 1.8) { msg = "Heard · keep pace with the sweep"; cls = "near"; }
+    else { msg = "Heard ✓"; cls = "ok"; }
+    el.textContent = msg; el.className = "ph-h " + cls;
+    clearTimeout(judge.t); judge.t = setTimeout(function(){ el.textContent = ""; el.className = "ph-h"; }, 4000);
+  }
+  function setHear(on){
+    if (!on) { if (MIC.ready) micOff(); return; }
+    if (MIC.ready || MIC.pending) return;
+    MIC.pending = true;
+    micOn().then(function(ok){
+      MIC.pending = false;
+      if (ok && !st.hear) { micOff(); return; }
+      if (ok || !st.hear) return;
+      st.hear = false; applyView();
+      var el = $("phase-h");
+      el.textContent = "The microphone could not be used" + (location.protocol === "file:" ? " (open the page from the website)" : "");
+      el.className = "ph-h miss";
+    });
   }
   async function runOne(g){
     if (at >= steps.length) return false;
@@ -559,9 +667,11 @@
     body.classList.toggle("l-nama", !!st.nama);
     body.classList.toggle("l-mean", !!st.mean);
     if (st.mean) loadWords();
+    setHear(!!st.hear);
     if ($("stage").firstChild) meanFocus();
     if ($("stage").firstChild) { texts(); fit(); }
     $("meaning").hidden = !st.mean;
+    $("ask").hidden = !st.ask || PAGE.hasWords === false;
     document.querySelectorAll(".sw[data-sw]").forEach(function(b){ b.setAttribute("aria-pressed", st[b.dataset.sw] ? "true" : "false"); });
     document.querySelectorAll(".seg").forEach(function(seg){
       seg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(st[seg.dataset.opt]) === b.dataset.v ? "true" : "false"); });
@@ -692,6 +802,201 @@
   }
   window.addEventListener("scroll", function(){ tb.classList.toggle("scrolled", window.scrollY > 4); merge(); }, {passive: true});
   window.addEventListener("resize", merge);
+
+  /* ---------- Ask: a nāma (typed or spoken, in any spelling), a shloka number, or an English word of a meaning.
+     The answers are the page's own word meanings and Śaṅkara notes, nothing else; the English meaning can be
+     read aloud by the browser's voice, the Sanskrit only by the recorded voice. ---------- */
+  var IDX = null;
+  function fold(t){                                         // keśava, Keshav, KESHAVA -> kesav
+    t = String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z]/g, "").replace(/w/g, "v").replace(/ee/g, "i").replace(/oo/g, "u").replace(/aa/g, "a")
+      .replace(/ri/g, "r").replace(/([bcdgjkpst])h/g, "$1").replace(/(.)\1+/g, "$1");
+    return t.replace(/[hm]$/, "").replace(/a$/, "");
+  }
+  function lev(a, b){
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function sim(a, b){ return !a || !b ? 0 : a === b ? 1 : 1 - lev(a, b) / Math.max(a.length, b.length); }
+  function devaPlain(t){ return String(t || "").replace(/[-\s]/g, "").replace(/[ःंँ्।॥]+$/, ""); }
+  function buildIndex(){
+    IDX = [];
+    SH.forEach(function(s){
+      var words = WD[s.id] || [], notes = WN[s.id] || [], mine = words.map(function(){ return []; }), prev = -1;
+      notes.forEach(function(nt){                         // "Śaṅkara: hṛṣīkeśaḥ: …" belongs to that nāma; "…, on the same:" to the one before
+        var m = /^Śaṅkara(, on the same)?:\s*(?:([^:]{1,60}?):)?/.exec(nt);
+        if (!m) return;
+        var k = -1;
+        if (m[1]) k = prev;
+        else if (m[2]) {
+          var f = fold(m[2]), best = 0.7;
+          words.forEach(function(w, i){ var sc = Math.max(sim(f, fold(w.pada.iast)), sim(f, fold(w.lemma && w.lemma.iast))); if (sc > best) { best = sc; k = i; } });
+        }
+        if (k >= 0) { mine[k].push(nt.replace(/^Śaṅkara(, on the same)?:\s*/, "")); prev = k; }
+      });
+      words.forEach(function(w, k){
+        IDX.push({s: s, k: k, w: w, notes: mine[k],
+                  keys: [fold(w.pada.iast), fold(w.lemma && w.lemma.iast)],
+                  deva: [devaPlain(w.pada.deva), devaPlain(w.lemma && w.lemma.deva)]});
+      });
+    });
+  }
+  var STOP = ("what whats does do did mean means meaning meant of the a an is are who whom why how called call name names nama " +
+              "naam word words tell me about explain please in which that this for to and or by with shloka sloka verse number say " +
+              "pronounce chant hear").split(" ");
+  function ask(q){
+    q = (q || "").trim();
+    var out = $("ask-a");
+    if (!q) { out.innerHTML = ""; return; }
+    out.innerHTML = '<p class="none">Looking…</p>';
+    loadWords().then(function(){
+      if (!IDX) buildIndex();
+      var num = /^\s*(?:(?:shloka|sloka|verse|śloka)\s*)?(\d{1,4})\s*$/i.exec(q) || /(?:shloka|sloka|verse|śloka)\s*(?:no\.?|number)?\s*(\d{1,4})/i.exec(q);
+      if (num) {
+        var s = SH.filter(function(x){ return x.label === num[1]; })[0];
+        return showShloka(s, num[1]);
+      }
+      var hits = [];
+      if (/[ऀ-ॿ]/.test(q)) {                      // typed in Devanāgarī
+        var dq = devaPlain(q.replace(/[?।]/g, ""));
+        IDX.forEach(function(e){ var sc = Math.max(sim(dq, e.deva[0]), sim(dq, e.deva[1])); if (sc >= 0.7) hits.push([sc, e]); });
+      } else {
+        var toks = q.toLowerCase().replace(/[‘’'"?.,!]/g, " ").split(/\s+/).filter(function(t){ return t && STOP.indexOf(t) < 0; });
+        var cands = toks.slice();                          // a nāma said in two parts: "bhoot krit"
+        for (var i = 0; i + 1 < toks.length; i++) cands.push(toks[i] + toks[i + 1]);
+        if (toks.length > 2) cands.push(toks.join(""));
+        cands = cands.map(fold).filter(function(c){ return c.length >= 2; });
+        IDX.forEach(function(e){
+          var sc = 0;
+          cands.forEach(function(c){ e.keys.forEach(function(k){ sc = Math.max(sc, sim(c, k)); }); });
+          if (sc >= 0.72) hits.push([sc, e]);
+        });
+        var top = hits.reduce(function(m, h){ return Math.max(m, h[0]); }, 0);
+        if (top < 0.8) {                                   // no nāma close enough: an English word of the meaning ("protector", "lotus")
+          var en = toks.map(function(t){ return t.replace(/[^a-z]/g, ""); }).filter(function(t){ return t.length >= 3; }), mh = [];
+          IDX.forEach(function(e){
+            var m = (e.w.meaning || "").toLowerCase(), n = 0;
+            en.forEach(function(t){ if (new RegExp("\\b" + t).test(m)) n++; });
+            if (n) mh.push([n, e]);
+          });
+          if (mh.length) {
+            mh.sort(function(a, b){ return b[0] - a[0] || a[1].s.n - b[1].s.n; });
+            return showList(mh.map(function(h){ return h[1]; }), q);
+          }
+        }
+      }
+      hits.sort(function(a, b){ return b[0] - a[0] || a[1].s.n - b[1].s.n; });
+      var seen = {}, uniq = [];
+      hits.forEach(function(h){ var id = h[1].s.n + ":" + h[1].k; if (!seen[id]) { seen[id] = 1; uniq.push(h[1]); } });
+      if (!uniq.length) {
+        out.innerHTML = '<p class="none">Nothing found for “' + esc(q) + '”. Try the ' + esc(PAGE.word || "word") +
+          ' as it sounds (Keshava, bhootakrit), a shloka number, or an English word of its meaning.</p>';
+        return;
+      }
+      showOne(uniq[0], uniq.slice(1, 6));
+    }).catch(function(){ out.innerHTML = failMsg(); });
+  }
+  function nameDeva(w){ return w.lemma && w.lemma.deva || devaPlain(w.pada.deva); }   // the nāma as it is cited: हृषीकेश, not हृषीक-ईशः
+  function voiceOf(e){ return AU && AU.shlokas[e.s.id]; }
+  function shlokaName(s){ return "Shloka " + (s.ch && PAGE.chapters ? s.ch + "." : "") + s.label; }
+  function showOne(e, also){
+    var w = e.w, out = $("ask-a"), h = [];
+    h.push('<div class="aa"><p class="aa-w" lang="sa">' + esc(nameDeva(w)) + '</p>');
+    h.push('<p class="aa-i">' + esc(w.lemma && w.lemma.iast || w.pada.iast) + (w.lemma && w.lemma.iast && w.lemma.iast !== w.pada.iast ? " · " + esc(w.pada.iast) : "") + "</p>");
+    h.push('<p class="aa-m">' + esc(w.meaning || "No meaning recorded.") + "</p>");
+    if (e.notes.length) h.push('<details class="aa-n"><summary>Śaṅkara’s explanation</summary>' +
+      e.notes.map(function(n){ return "<p>" + esc(n) + "</p>"; }).join("") + "</details>");
+    h.push('<p class="aa-at">' + esc(shlokaName(e.s)) + ", " + esc(PAGE.word || "word") + " " + (e.k + 1) + "</p>");
+    h.push('<p class="aa-b"><button type="button" class="ab" data-a="show">Show in the shloka</button>' +
+      (voiceOf(e) ? '<button type="button" class="ab" data-a="hear">Hear it chanted</button>' : "") +
+      ("speechSynthesis" in window && w.meaning ? '<button type="button" class="ab" data-a="say">Read the meaning aloud</button>' : "") + "</p></div>");
+    if (also && also.length) h.push('<p class="aa-also">Also: ' + also.map(function(x, i){
+      return '<button type="button" class="ac" data-i="' + i + '"><span lang="sa">' + esc(nameDeva(x.w)) + "</span> · " + esc(shlokaName(x.s)) + "</button>"; }).join(" ") + "</p>");
+    out.innerHTML = h.join("");
+    out._e = e; out._list = also || [];
+  }
+  function showList(list, q){
+    var out = $("ask-a"), more = list.length > 12;
+    list = list.slice(0, 12);
+    out.innerHTML = '<p class="aa-at">' + esc((PAGE.word || "word").replace(/^./, function(c){ return c.toUpperCase(); })) + "s whose meaning has “" + esc(q) + "”" + (more ? " (the first 12)" : "") + ":</p>" +
+      '<ul class="aa-l">' + list.map(function(x, i){
+        return '<li><button type="button" class="ac" data-i="' + i + '"><span lang="sa">' + esc(nameDeva(x.w)) + "</span> " +
+          esc(x.w.lemma && x.w.lemma.iast || x.w.pada.iast) + "</button> " + esc(x.w.meaning) + ' <span class="aa-s">' + esc(shlokaName(x.s)) + "</span></li>"; }).join("") + "</ul>";
+    out._e = null; out._list = list;
+  }
+  function showShloka(s, n){
+    var out = $("ask-a");
+    if (!s) { out.innerHTML = '<p class="none">There is no shloka ' + esc(n) + " on this page (1–" + SH[SH.length - 1].label + ").</p>"; return; }
+    var list = IDX.filter(function(e){ return e.s === s; });
+    out.innerHTML = '<p class="aa-at">' + esc(shlokaName(s)) + ' <button type="button" class="ab" data-a="go" data-n="' + s.n + '">Go to it</button></p>' +
+      (s.tr ? '<p class="aa-tr">' + esc(s.tr) + "</p>" : "") +
+      '<ul class="aa-l">' + list.map(function(x, i){
+        return '<li><button type="button" class="ac" data-i="' + i + '"><span lang="sa">' + esc(nameDeva(x.w)) + "</span></button> " + esc(x.w.meaning) + "</li>"; }).join("") + "</ul>";
+    out._e = null; out._list = list;
+  }
+  function flash(k){
+    var cells = namaCells(k);
+    cells.forEach(function(a){ a.classList.add("flash"); });
+    setTimeout(function(){ cells.forEach(function(a){ a.classList.remove("flash"); }); }, 2600);
+  }
+  function showInShloka(e){
+    if (st.n !== e.s.n) go(e.s.n, false);
+    $("stage").closest(".stage-card").scrollIntoView({block: "center", behavior: "smooth"});
+    flash(e.k);
+  }
+  async function hearIt(e){
+    if (st.n !== e.s.n) go(e.s.n, false); else stop();
+    $("stage").closest(".stage-card").scrollIntoView({block: "center", behavior: "smooth"});
+    var p = cellsByPada.findIndex(function(list){ return list.some(function(c){ return c._a.w === e.k; }); });
+    if (p < 0) return;
+    flash(e.k);
+    var g = gen, was = st.voice; st.voice = true;
+    try { await sweep({units: [p], color: "red", label: "", rep: 0, of: 1}, g); } catch(err) { if (err !== "stop") throw err; }
+    finally { st.voice = was; }
+  }
+  function say(t){
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(t).replace(/[‘’“”]/g, ""));
+      u.lang = "en-IN"; u.rate = 0.95;
+      speechSynthesis.speak(u);
+    } catch(err) {}
+  }
+  $("ask-f").addEventListener("submit", function(ev){ ev.preventDefault(); ask($("ask-q").value); });
+  $("ask-a").addEventListener("click", function(ev){
+    var out = $("ask-a"), b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.i != null) { var x = out._list[+b.dataset.i]; if (x) { showOne(x); $("ask-a").scrollIntoView({block: "nearest"}); } return; }
+    var e = out._e;
+    if (b.dataset.a === "go") { go(+b.dataset.n, false); $("stage").closest(".stage-card").scrollIntoView({block: "center", behavior: "smooth"}); }
+    else if (e && b.dataset.a === "show") showInShloka(e);
+    else if (e && b.dataset.a === "hear") hearIt(e);
+    else if (e && b.dataset.a === "say") say(e.w.meaning);
+  });
+  (function(){                                              // a spoken question, where the browser can hear one
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $("ask-mic");
+    if (!SR) return;
+    mic.hidden = false;
+    var rec = null;
+    mic.addEventListener("click", function(){
+      if (rec) { rec.stop(); return; }
+      rec = new SR(); rec.lang = "en-IN"; rec.interimResults = false; rec.maxAlternatives = 1;
+      mic.setAttribute("aria-pressed", "true"); $("ask-q").placeholder = "Listening…";
+      rec.onresult = function(ev){ var t = ev.results[0][0].transcript; $("ask-q").value = t; ask(t); };
+      rec.onerror = function(ev){ $("ask-a").innerHTML = '<p class="none">' + (ev.error === "not-allowed" ? "The microphone is not allowed for this page." : "Nothing was heard. Please try again, or type the question.") + "</p>"; };
+      rec.onend = function(){ rec = null; mic.setAttribute("aria-pressed", "false"); $("ask-q").placeholder = $("ask-q").dataset.ph; };
+      try { rec.start(); } catch(err) { rec = null; mic.setAttribute("aria-pressed", "false"); }
+    });
+  })();
+  $("ask-q").dataset.ph = $("ask-q").placeholder;
+  if (PAGE.hasWords === false) document.querySelectorAll('[data-sw="ask"]').forEach(function(b){ b.hidden = true; });
+  document.addEventListener("click", function(ev){         // Ask switched on: straight to the question box
+    var b = ev.target.closest('[data-sw="ask"]');
+    if (b && st.ask) setTimeout(function(){ $("ask").scrollIntoView({block: "nearest", behavior: "smooth"}); $("ask-q").focus({preventScroll: true}); }, 0);
+  });
 
   if (AU) document.querySelectorAll('[data-sw="voice"]').forEach(function(b){ b.hidden = false; });
   applySize();

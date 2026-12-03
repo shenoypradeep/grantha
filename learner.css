@@ -161,6 +161,52 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 .mn-note{font-size:.76rem;color:var(--faint);margin:0}
 .mn-note a{color:var(--accent)}
 
+/* Check me: the microphone's level and what was heard, in the phase line */
+.ph-mic{--lv:0;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--green-ink);
+  box-shadow:0 0 0 calc(var(--lv) * 6px) var(--green);transition:box-shadow .08s}
+.ph-mic.on{background:var(--green-ink)}
+.ph-mic[hidden]{display:none}
+.ph-h{font-size:.82rem;font-weight:600}
+.ph-h.ok{color:var(--green-ink)}.ph-h.near{color:var(--pada)}.ph-h.miss{color:var(--red-ink)}
+#stage .ak.flash .box{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+
+/* Ask: a nāma, a shloka number or a word of a meaning */
+.ask{max-width:720px;margin:0 auto 22px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ask[hidden]{display:none}
+.ask-f{display:flex;align-items:center;gap:10px}
+.ask-f .ok{min-width:0}
+.ask-f input{flex:1;min-width:0;font:inherit;font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.ask-f input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ask-mic{flex:none}
+.ask-mic[hidden]{display:none}
+.ask-mic[aria-pressed="true"]{color:#fff;background:var(--red-ink);border-color:var(--red-ink)}
+.ask-go{font:inherit;font-size:.9rem;font-weight:600;border:0;border-radius:999px;padding:9px 16px;background:var(--accent);color:#fff;cursor:pointer}
+:root[data-theme="dark"] .ask-go{color:#1c1916}
+.ask-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ask-a{margin-top:10px}
+.ask-a:empty{display:none}
+.ask-a .none{color:var(--soft);font-size:.9rem;margin:6px 0}
+.aa{text-align:center}
+.aa-w{font-family:var(--deva);font-size:2rem;color:var(--accent);margin:4px 0 0;line-height:1.4}
+.aa-i{font-style:italic;color:var(--soft);margin:0}
+.aa-m{font-size:1.1rem;margin:6px 0 8px}
+.aa-n{text-align:left;font-size:.88rem;color:var(--soft);margin:6px 0;line-height:1.6}
+.aa-n summary{cursor:pointer;color:var(--accent);text-align:center}
+.aa-n p{margin:6px 0}
+.aa-at{font-size:.8rem;color:var(--faint);margin:6px 0}
+.aa-tr{line-height:1.6;margin:6px 0 10px}
+.aa-b{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 2px}
+.ab,.ac{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:999px;padding:5px 12px;cursor:pointer}
+.ab:hover,.ac:hover,.ab:focus-visible,.ac:focus-visible{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);outline:0}
+.ac [lang="sa"]{font-family:var(--deva);font-size:1rem}
+.aa-also{font-size:.82rem;color:var(--faint);text-align:center;line-height:2.2}
+.aa-l{list-style:none;padding:0;margin:6px 0;font-size:.9rem}
+.aa-l li{padding:4px 0;border-top:1px solid var(--line)}
+.aa-s{color:var(--faint);font-size:.78rem}
+.ask .mn-note{margin-top:10px;text-align:center}
+@media (max-width:600px){.ask{margin-left:-8px;margin-right:-8px}.ask-f{flex-wrap:wrap}.ask-f .ok{display:none}}
+.l-full .ask{display:none}
+
 .legend{max-width:720px;margin:0 auto;text-align:center;font-size:.85rem;color:var(--soft)}
 .legend p{margin:4px 0}
 .legend .keys{font-size:.78rem;color:var(--faint)}
