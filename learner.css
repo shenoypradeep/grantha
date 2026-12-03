@@ -1,5 +1,6 @@
 /* Vedic Space Grantha · the Learner page (VSS Learner). Uses base.css for palette and fonts and
-   grantha.css for the top bar, header, switches and footer; this file adds the stage and the drill. */
+   grantha.css for the top bar and the switches; this file lays the page out as one screen (top bar,
+   the shloka, the dock at the bottom; Ask beside it or below it, Options above the dock) and draws the drill. */
 :root{
   --red:rgba(214,40,40,.30); --red-ink:#b3261e;
   --green:rgba(0,150,70,.26); --green-ink:#127a3e;
@@ -12,93 +13,74 @@
 :root[data-theme="dark"]{--red:rgba(239,83,80,.40);--red-ink:#f28b82;--green:rgba(76,175,80,.38);--green-ink:#81c995;
   --pada:#c97a3a;--cell:#2a2420;--cell-line:#4a3f37}
 
-body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);margin:0}
-.wrap.lw{max-width:1000px;padding-bottom:calc(var(--dockh, 110px) + 16px)}
-.learner .tb-in{max-width:1000px}
-/* only the shloka card widens with the text size: centred on the column, never wider than the window */
-.stage-card{--cw:min(calc(960px * var(--lsize, 1)), calc(100vw - 24px));width:var(--cw);margin-left:calc(50% - var(--cw) / 2);box-sizing:border-box}
-.l-full .stage-card{width:auto;margin-left:0}
-/* top bar: brand, the page's title once it has scrolled away (centred), text size, full screen, theme, script */
-.learner .tb-title{flex:1 1 auto;max-width:none;margin:0;text-align:center;font-family:var(--latin);font-weight:600;font-size:1rem;color:var(--ink)}
-.learner .tb-btns{display:inline-flex;align-items:center;gap:10px;flex:none}
-.learner .lang{margin-left:0}
-@media (max-width:600px){.learner .tb-in{gap:8px;padding:0 12px}.learner .tb-btns{gap:6px}.learner .tb-title{font-size:.86rem}
-  .learner .topbar.past-title .brand-name{max-width:0;opacity:0}.learner .topbar.past-title .brand{gap:0}}
-.learner .sw[hidden]{display:none}
+/* ---------- one screen: top bar, the shloka (it alone scrolls if it must), the dock ---------- */
+html:has(body.learner){height:100%}
+body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);margin:0;height:100vh;height:100dvh;
+  display:flex;flex-direction:column;overflow:hidden}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.learner .sw[hidden],.learner [hidden]{display:none}
+
+/* top bar: logo, the text's title (to its reader page), script, theme, full screen */
+.learner .topbar{position:relative;flex:none;border-bottom:1px solid var(--line);background:var(--paper)}
+.learner .tb-in{max-width:none;height:56px;padding:0 18px;gap:14px}
+.tb-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;text-decoration:none;color:var(--ink);line-height:1.2}
+.tb-t[href]:hover .l-title{color:var(--accent)}
+.tb-d{font-family:var(--deva);font-size:1.32rem;line-height:1.25;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l-title{margin:0;font-family:var(--latin);font-weight:600;font-size:.78rem;letter-spacing:.02em;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s}
+.learner .tb-btns{display:inline-flex;align-items:center;gap:8px;flex:none}
+.learner .theme-btn{width:34px;height:34px}
+.learner .theme-btn svg{width:16px;height:16px}
+.focus-btn .i-min{display:none}.l-full .focus-btn .i-max{display:none}.l-full .focus-btn .i-min{display:block}
+
+.app{flex:1 1 auto;min-height:0;display:flex}
+.app-main{flex:1 1 auto;min-width:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;
+  padding:14px 24px 16px;gap:12px;scrollbar-width:thin}
+
+/* above the shloka: the picker, and the metre */
+.meta{width:100%;max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;flex:none}
+.sh-nav{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.nb,.cb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--soft);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:color .15s,border-color .15s,background .15s,transform .1s}
+.nb{width:34px;height:34px;border-color:transparent;background:none}
+.nb:hover,.cb:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.nb:hover{border-color:transparent}
+.cb:active,.nb:active{transform:scale(.94)}
+.nb:focus-visible,.cb:focus-visible,.seg button:focus-visible,.sh-nav select:focus-visible,.dk-b:focus-visible,.pn-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nb:disabled{opacity:.3;cursor:default;background:none;color:var(--soft)}
+.nb svg,.cb svg,.dk-b svg,.pn-x svg,.ask-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sh-pick,.ch-pick{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--faint);padding:0 4px}
+.ch-pick{padding-right:10px;margin-right:2px;border-right:1px solid var(--line)}
+.sh-k{font-family:var(--deva);font-size:1.05rem;color:var(--soft)}
+.sh-nav select{font:inherit;font-family:var(--deva);font-size:1.12rem;color:var(--ink);background:none;border:0;border-radius:6px;
+  padding:2px 2px;cursor:pointer;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center}
+.sh-nav select:hover{color:var(--accent)}
+.sh-of{white-space:nowrap}
+.meter{margin:0;color:var(--pada);font-size:.92rem;text-align:right}
+.meter .m-d{font-family:var(--deva);font-size:1.08rem}
+.meter .m-i{font-style:italic;color:var(--soft);margin-left:4px}
+.l-roman .meter .m-i{display:none}
+
+/* the shloka: a card that takes the room left; learner.js sizes the aksharas to fill it */
+.stage-card{flex:1 0 auto;width:100%;max-width:1180px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 10px 16px;
+  box-shadow:0 1px 2px rgba(60,40,20,.04),0 10px 34px rgba(60,40,20,.06)}
+.phase{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px;font-size:.86rem;color:var(--soft);flex:none}
 /* the speaker of a verse ("धृतराष्ट्र उवाच"), above the shloka */
 .spk{margin:2px 0 6px;text-align:center;font-family:var(--deva);color:var(--accent);font-size:1.05rem}
 .spk[hidden]{display:none}
-/* chapter picker, for a text with a page per chapter */
-.ch-pick{display:inline-flex;align-items:center;gap:8px;margin-right:6px}
-.ch-pick[hidden]{display:none}
-.ch-pick select{font:inherit;font-family:var(--deva);font-size:1.1rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
-@media (max-width:600px){.sh-nav{flex-wrap:wrap;gap:10px}.ch-pick{flex-basis:100%;justify-content:center;margin:0}}
-/* Meaning mode: a nāma can be clicked for its meaning and the dictionary */
-.l-mean #stage .ak{cursor:pointer}
-.l-mean #stage .ak.hl .box{border-color:var(--accent);background:var(--accent-soft)}
-.l-mean #stage .ak:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:5px}
-.dict-head .dg{font-size:.8rem;color:var(--faint);margin-top:4px}
-.dict-head .dg [lang="sa"]{font-family:var(--deva);font-size:.95rem;color:var(--soft)}
-.size-btn{font:600 .78rem/1 var(--latin);letter-spacing:-.02em}
-.size-btn sub,.size-btn sup{font-size:.62rem;line-height:0}
-.size-btn:disabled{opacity:.35;cursor:default}
-/* text size too large for two padas side by side: one pada to a row (set by learner.js) */
-.l-stack .line{flex-direction:column;align-items:center;gap:10px}
-.l-stack .line .end{align-self:center}
-.learner header{padding:30px 0 8px}
-.l-deva{font-family:var(--deva);font-size:1.5rem;color:var(--accent);margin:0}
-.l-title{font-family:var(--latin);font-weight:600;font-size:1.65rem;margin:4px 0 0;line-height:1.3}
-.k-red{color:var(--red-ink);font-weight:600}.k-green{color:var(--green-ink);font-weight:600}
-
-/* metre line, under the title */
-.meter{margin:6px 0 0;color:var(--pada);font-weight:600;font-size:1.02rem}
-.meter .m-k{color:var(--soft);font-weight:400}
-.meter .m-d{font-family:var(--deva);font-size:1.2rem;margin:0 4px}
-.meter .m-i{font-style:italic}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* the Ask toggle beside the shloka picker: a large pill with a switch */
-.ask-tg{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 10px 0 14px;margin-left:6px;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);color:var(--soft);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;
-  transition:color .15s,border-color .15s,background .15s}
-.ask-tg svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.ask-tg .k{position:relative;width:30px;height:17px;border-radius:999px;background:var(--off);transition:background .15s}
-.ask-tg .k::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .15s}
-.ask-tg:hover{color:var(--accent);border-color:var(--accent)}
-.ask-tg[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
-.ask-tg[aria-pressed="true"] .k{background:var(--accent)}
-.ask-tg[aria-pressed="true"] .k::after{transform:translateX(13px)}
-.ask-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ask-tg[hidden]{display:none}
-
-/* shloka picker */
-.sh-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 12px}
-.nb,.cb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--soft);
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:color .15s,border-color .15s,background .15s}
-.nb:hover,.cb:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
-.nb:focus-visible,.cb:focus-visible,.seg button:focus-visible,.sh-pick select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.nb:disabled{opacity:.35;cursor:default;background:var(--card);border-color:var(--line);color:var(--soft)}
-.nb svg,.cb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.sh-pick{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--soft)}
-.sh-k{font-family:var(--deva);font-size:1.15rem;color:var(--ink)}
-.sh-pick select{font:inherit;font-family:var(--deva);font-size:1.1rem;color:var(--ink);background:var(--card);
-  border:1px solid var(--line);border-radius:8px;padding:3px 8px}
-
-/* the stage */
-.stage-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;
-  box-shadow:0 2px 18px rgba(60,40,20,.05)}
-.phase{display:flex;align-items:center;justify-content:center;gap:8px;min-height:26px;font-size:.88rem;color:var(--soft)}
 .ph-dot{width:10px;height:10px;border-radius:50%;background:var(--off);transition:background .2s}
 .phase.red .ph-dot{background:var(--red-ink)}.phase.green .ph-dot{background:var(--green-ink)}
 .phase.red .ph-t{color:var(--red-ink)}.phase.green .ph-t{color:var(--green-ink)}
 .ph-t{font-weight:600}.ph-t [lang="sa"]{font-family:var(--deva);font-weight:400;font-size:1.05rem}
 .ph-c{color:var(--faint)}
 
-.stage{display:flex;flex-direction:column;gap:14px;margin:8px 0 6px}
-.line{display:flex;align-items:stretch;justify-content:center;gap:10px;flex-wrap:nowrap}
+.stage{display:flex;flex-direction:column;gap:calc(var(--akfs) * .42);margin:calc(var(--akfs) * .3) 0 calc(var(--akfs) * .2)}
+.line{display:flex;align-items:stretch;justify-content:center;gap:calc(var(--akfs) * .3);flex-wrap:nowrap}
+.line{animation:l-in .3s ease}
+@keyframes l-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* pada frame: rounded, the label "पाद १" sits in the top border at the left (as in the recorder) */
 .pada{position:relative;border:2.5px solid var(--pada);border-radius:8px;padding:calc(.5em + 4px) 10px 8px;
-  display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:1rem}
+  display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:clamp(.72rem,calc(var(--akfs) * .46),1rem)}
 .line.low .pada{flex-direction:column-reverse}
 .pl{position:absolute;top:0;left:14px;transform:translateY(-58%);padding:0 6px;background:var(--card);
   font-family:var(--deva);color:var(--red-ink);font-size:1em;line-height:1.2;white-space:nowrap}
@@ -116,7 +98,7 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 .l-nama .ak{min-width:0}
 .l-nama .ak .fill{border-radius:0}
 .l-nama .ak .box{padding-left:.06em;padding-right:.06em}
-.ak .no{font-family:var(--latin);font-style:normal;font-size:.8rem;color:var(--red-ink);font-weight:600;height:1.2em;line-height:1.2em;visibility:hidden}
+.ak .no{font-family:var(--latin);font-style:normal;font-size:max(.72rem,calc(var(--akfs) * .26));color:var(--red-ink);font-weight:600;height:1.2em;line-height:1.2em;visibility:hidden}
 .l-nums .ak .no{visibility:visible}
 .line.low .ak{flex-direction:column-reverse}
 .ak .box{position:relative;display:block;padding:.02em .1em .08em;border:1px solid var(--cell-line);border-radius:5px;
@@ -130,54 +112,33 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 .ak.on .fill{transform:scaleX(1)}
 .ak.c-green .fill{background:var(--green)}
 .ak.out .fill{opacity:0;transition-duration:.45s !important}
-.ak .tx{font-family:var(--latin);font-style:italic;font-size:.82rem;color:var(--soft);height:0;overflow:hidden;line-height:1.35em;transition:height .15s}
+.ak .tx{font-family:var(--latin);font-style:italic;font-size:max(.74rem,calc(var(--akfs) * .3));color:var(--soft);height:0;overflow:hidden;line-height:1.35em;transition:height .15s}
 .l-iast .ak .tx{height:1.35em}
 .l-lg .ak.g2 .box{box-shadow:inset 0 -3px 0 var(--pada)}
 .end{font-family:var(--deva);font-size:calc(var(--akfs) * .95);align-self:center;color:var(--ink);white-space:nowrap;padding:0 2px}
 .pada.extra{border-style:dashed}
+.end.fin{align-self:center;font-size:calc(var(--akfs) * .7);line-height:1;margin-top:calc(var(--akfs) * -.15);color:var(--soft)}
 
-.progress{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:10px}
+.progress{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:8px;flex:none}
 .progress i{width:14px;height:5px;border-radius:3px;background:var(--line)}
 .progress i.red{background:color-mix(in srgb,var(--red-ink) 35%,var(--line))}
 .progress i.green{background:color-mix(in srgb,var(--green-ink) 35%,var(--line))}
 .progress i.done.red{background:var(--red-ink)}.progress i.done.green{background:var(--green-ink)}
 .progress i.cur{outline:2px solid var(--accent);outline-offset:1px}
+/* text size too large for two padas side by side: one pada to a row (set by learner.js) */
+.l-stack .line{flex-direction:column;align-items:center;gap:calc(var(--akfs) * .42)}
+.l-stack .line .end{align-self:center;line-height:1;margin:calc(var(--akfs) * -.25) 0}
+/* Meaning mode: a nāma can be clicked for its meaning and the dictionary */
+.l-mean #stage .ak{cursor:pointer}
+.l-mean #stage .ak.hl .box{border-color:var(--accent);background:var(--accent-soft)}
+.l-mean #stage .ak:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:5px}
+.dict-head .dg{font-size:.8rem;color:var(--faint);margin-top:4px}
+.dict-head .dg [lang="sa"]{font-family:var(--deva);font-size:.95rem;color:var(--soft)}
 
-/* controls */
-.controls{display:flex;justify-content:center;align-items:center;gap:16px;margin:16px 0 8px}
-.cb.play{width:56px;height:56px;background:var(--accent);border-color:var(--accent);color:#fff}
-.cb.play:hover{background:var(--accent);color:#fff;filter:brightness(1.08)}
-.cb.play svg{width:24px;height:24px;fill:currentColor;stroke:currentColor}
-.cb.play .i-pause{display:none;fill:none;stroke-width:3}
-.cb.play[aria-pressed="true"] .i-play{display:none}.cb.play[aria-pressed="true"] .i-pause{display:block}
-:root[data-theme="dark"] .cb.play{color:#1c1916}
-
-/* the dock: every switch, then Drill, Repeat and Speed, kept at the bottom of the screen */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;padding:8px 20px calc(8px + env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:saturate(1.3) blur(12px);backdrop-filter:saturate(1.3) blur(12px);
-  border-top:1px solid var(--line);box-shadow:0 -1px 14px rgba(60,40,20,.05)}
-.dock-sw,.opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;max-width:100%}
-.opts .ok{min-width:0}
-@media (max-width:760px){                       /* phones: two rows that scroll sideways, short labels */
-  .dock{padding-left:10px;padding-right:10px;gap:6px}
-  .dock-sw,.opts{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;width:100%;gap:14px}
-  .dock-sw::-webkit-scrollbar,.opts::-webkit-scrollbar{display:none}
-  .dock .sw{flex:none;font-size:.82rem;gap:6px}.dock .sw .lf{display:none}.dock .sw .ls{display:inline}
-  .opt{flex:none;flex-wrap:nowrap;gap:6px}.opts .ok{font-size:.62rem}
-  .seg button{padding:4px 9px;font-size:.78rem;white-space:nowrap}}
-.opt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
-.ok{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);min-width:52px;text-align:right}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
-.seg button{font:inherit;font-size:.82rem;border:0;background:none;color:var(--soft);padding:5px 12px;cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
-.opt.sws{gap:18px;margin-top:4px}
-
-.meaning{max-width:720px;margin:0 auto 18px;text-align:center}
-.mn-iast{font-style:italic;color:var(--soft);margin:0 0 8px;white-space:pre-line}
+.meaning{width:100%;max-width:760px;flex:none;text-align:center}
+.mn-iast{font-style:italic;color:var(--soft);margin:0 0 6px;white-space:pre-line;font-size:.95rem}
 .mn-tr{margin:0 0 6px;line-height:1.6}
-.mn-note{font-size:.76rem;color:var(--faint);margin:0}
+.mn-note{font-size:.74rem;color:var(--faint);margin:0}
 .mn-note a{color:var(--accent)}
 
 /* Check me: the microphone's level and what was heard, in the phase line */
@@ -189,18 +150,63 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 .ph-h.ok{color:var(--green-ink)}.ph-h.near{color:var(--pada)}.ph-h.miss{color:var(--red-ink)}
 #stage .ak.flash .box{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
-/* Ask: a nāma, a shloka number or a word of a meaning */
-.ask{max-width:720px;margin:0 auto 14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.ask[hidden]{display:none}
-.ask-f{display:flex;align-items:center;gap:10px}
-.ask-f input{flex:1;min-width:0;font:inherit;font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+
+/* ---------- the dock: Ask, the three drill buttons, Options ---------- */
+.dock{position:relative;flex:none;z-index:8;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+  padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
+  background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:saturate(1.3) blur(12px);backdrop-filter:saturate(1.3) blur(12px)}
+.dk-l{justify-self:start}.dk-r{justify-self:end}
+.controls{display:flex;justify-content:center;align-items:center;gap:18px}
+.cb{width:44px;height:44px}
+.cb.play{width:60px;height:60px;background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+.cb.play:hover{background:var(--accent);color:#fff;filter:brightness(1.08)}
+.cb.play svg{width:24px;height:24px;fill:currentColor;stroke:currentColor}
+.cb.play .i-pause{display:none;fill:none;stroke-width:3}
+.cb.play[aria-pressed="true"] .i-play{display:none}.cb.play[aria-pressed="true"] .i-pause{display:block}
+:root[data-theme="dark"] .cb.play{color:#1c1916}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cb.play{color:#1c1916}}
+.dk-b{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--soft);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.dk-b:hover,.dk-b[aria-pressed="true"],.dk-b[aria-expanded="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+
+/* panels: Options (above the dock) and Ask (beside the shloka, or below it on a phone) */
+.pn-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.pn-t{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.pn-x{width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--soft);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.pn-x:hover{background:var(--accent-soft);color:var(--accent)}
+.pn-x svg{width:16px;height:16px}
+
+.opts{position:absolute;right:14px;bottom:calc(100% + 10px);width:430px;max-width:calc(100vw - 20px);max-height:calc(100dvh - 150px);overflow:auto;box-sizing:border-box;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px 18px;
+  box-shadow:0 18px 50px rgba(40,25,10,.18),0 2px 6px rgba(40,25,10,.06);animation:pn-up .18s ease both}
+@keyframes pn-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.op-k{margin:14px 0 8px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.opts .pn-h+.op-k{margin-top:0}
+.op-sw{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.op-sw .sw{font-size:.9rem}
+.op-row{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px;margin-top:12px}
+.op-row .op-k{margin:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.seg button{flex:1 1 auto;font:inherit;font-size:.8rem;border:0;background:none;color:var(--soft);padding:6px 10px;cursor:pointer;white-space:nowrap}
+.seg button+button,.seg .sz-v+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.seg button:disabled{opacity:.35;cursor:default}
+.sz button{flex:0 0 52px;font-weight:600}
+.sz-v{flex:1;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--ink);border-left:1px solid var(--line)}
+
+.ask{flex:none;width:400px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:16px 18px 20px;
+  border-left:1px solid var(--line);background:var(--card);animation:pn-in .2s ease both}
+@keyframes pn-in{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.ask-f{display:flex;align-items:center;gap:8px}
+.ask-f input{flex:1;min-width:0;font:inherit;font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
 .ask-f input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.ask-mic{flex:none}
-.ask-mic[hidden]{display:none}
+.ask-mic{flex:none;width:40px;height:40px}
 .ask-mic[aria-pressed="true"]{color:#fff;background:var(--red-ink);border-color:var(--red-ink)}
-.ask-go{font:inherit;font-size:.9rem;font-weight:600;border:0;border-radius:999px;padding:9px 16px;background:var(--accent);color:#fff;cursor:pointer}
+.ask-go{flex:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;padding:0;background:var(--accent);color:#fff;cursor:pointer}
 :root[data-theme="dark"] .ask-go{color:#1c1916}
 .ask-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ask-hint{margin:8px 4px 0;font-size:.8rem;color:var(--faint)}
+.ask-a:not(:empty)+.ask-hint,.ask-hint:has(+.ask-a:not(:empty)){display:none}
 .ask-a{margin-top:10px}
 .ask-a:empty{display:none}
 .ask-a .none{color:var(--soft);font-size:.9rem;margin:6px 0}
@@ -221,17 +227,15 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 .aa-l{list-style:none;padding:0;margin:6px 0;font-size:.9rem}
 .aa-l li{padding:4px 0;border-top:1px solid var(--line)}
 .aa-s{color:var(--faint);font-size:.78rem}
-@media (max-width:600px){.ask{margin-left:-8px;margin-right:-8px}.ask-f{flex-wrap:wrap}}
-
 
 /* script menu in the top bar */
-.lang{position:relative;margin-right:10px}
+.lang{position:relative}
 .lang-btn{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--line);
   background:none;color:var(--soft);cursor:pointer;font:inherit;font-size:.78rem;letter-spacing:.03em}
 .lang-btn:hover,.lang-btn[aria-expanded="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 .lang-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lg-g{font-family:var(--deva);font-size:1rem;line-height:1}
-.lang-menu{position:absolute;right:0;top:36px;z-index:20;min-width:230px;max-height:min(70vh,460px);overflow:auto;
+.lang-menu{position:absolute;right:0;top:38px;z-index:20;min-width:230px;max-height:min(70vh,460px);overflow:auto;
   background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 8px 28px rgba(40,25,10,.16)}
 .lang-menu[hidden]{display:none}
 .lm-h{margin:8px 8px 4px;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
@@ -246,37 +250,35 @@ body.learner{background:var(--paper);color:var(--ink);font-family:var(--latin);m
 .l-roman .ak .dv{font-size:.8em;line-height:1.85}
 .l-roman .meter .m-i{display:none}
 
-/* full screen: the shloka alone, centred */
-body.l-full{overflow-x:clip}   /* not hidden: that makes body a scroll box and the top bar stops sticking */
-.l-full .trail,.l-full .l-deva,.l-full .meaning,.l-full .ask,.l-full .ask-tg{display:none}
-.l-full header{padding:2px 0 6px}
-.l-full .l-title{font-size:1.3rem;margin:0}
-.l-full .meter{margin-top:2px;font-size:.92rem}
 
-.l-full .wrap.lw{max-width:none;min-height:calc(100vh - var(--tbh, 55px));box-sizing:border-box;padding:10px 2vw calc(var(--dockh, 110px) + 12px);
-  display:flex;flex-direction:column;justify-content:center}
-.l-full .sh-nav{margin:0 0 10px}
-.l-full .stage-card{border:0;box-shadow:none;background:none;padding:6px 0}
-.l-full .stage{gap:calc(var(--akfs) * .35)}
-.l-full .line{gap:calc(var(--akfs) * .25)}
-.l-full .end{line-height:1.1}
+/* full screen: the same screen, without the card's frame */
+.l-full .stage-card{border-color:transparent;box-shadow:none;background:none}
 .l-full .pl{background:var(--paper)}
-.l-full .ak .no{font-size:calc(var(--akfs) * .3)}
-.l-full .ak .tx{font-size:calc(var(--akfs) * .32)}
-.l-full .phase{font-size:1rem}
-.l-full .controls{margin:12px 0 0}
 
-/* narrower screens: one pada to a row */
-@media (max-width:660px){
-  .stage{--akfs:1.9rem}
-  .line{flex-direction:column;align-items:center;gap:10px}
-  .line .end{align-self:center}
-  .learner header{padding-top:20px}.l-title{font-size:1.3rem}
+/* ---------- narrower screens ---------- */
+@media (max-width:980px){.ask{width:340px}}
+@media (max-width:760px){
+  .learner .tb-in{height:52px;padding:0 12px;gap:10px}
+  .learner .brand img{width:28px;height:28px}
+  .tb-d{font-size:1.1rem}.l-title{font-size:.7rem}
+  .learner .tb-btns{gap:6px}
+  .learner .theme-btn{width:32px;height:32px}
+  .app{flex-direction:column}
+  .app-main{padding:10px 10px 12px;gap:10px}
+  .meta{flex-direction:column;justify-content:center;gap:6px}
+  .meter{text-align:center;font-size:.84rem}
+  .stage-card{border-radius:16px;padding:10px 8px 12px}
+  /* Ask: a sheet under the shloka, the shloka shrinks to stay in view */
+  .l-ask .meta,.l-ask .progress{display:none}             /* the picker gives its room to the shloka while Ask is open */
+  .ask{width:auto;max-height:44%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+    box-shadow:0 -10px 30px rgba(40,25,10,.10);padding:12px 14px 14px;animation-name:pn-up}
+  .dock{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:6px}
+  .dk-b{width:44px;height:44px;padding:0;justify-content:center}
+  .dk-b .dk-l1{display:none}
+  .controls{gap:14px}
+  .opts{left:8px;right:8px;width:auto;max-width:none;padding:12px 14px 16px}
+  .op-row{grid-template-columns:1fr;gap:6px}
 }
-@media (max-width:420px){.ak{min-width:1.4em}.pada{padding:calc(.5em + 4px) 6px 7px}}
-@media (max-width:600px){
-  .l-full .wrap.lw{padding:6px 10px calc(var(--dockh, 110px) + 10px)}
-  .l-full .sh-nav{margin:0 0 4px}
-  .l-full .controls{margin:8px 0 0}
-}
-@media (prefers-reduced-motion:reduce){.ak .fill{transition-duration:0s !important}}
+@media (max-width:420px){.ak{min-width:1.4em}.pada{padding:calc(.5em + 4px) 6px 7px}.ch-pick .sh-k,.sh-pick .sh-k{display:none}}
+@media (max-height:560px) and (min-width:761px){.app-main{padding-top:8px;gap:8px}.dock{padding-top:6px;padding-bottom:6px}.cb.play{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.ak .fill{transition-duration:0s !important}.line,.opts,.ask{animation:none}}

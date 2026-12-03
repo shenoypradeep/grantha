@@ -73,10 +73,10 @@
       });
       var last = li === s.lines.length - 1;
       var end = document.createElement("span");
-      end.className = "end";
+      end.className = "end" + (last ? " fin" : "");
       end._last = last; end._li = li; end._perline = !!s.perline;
-      row.appendChild(end);
       stage.appendChild(row);
+      (last ? stage : row).appendChild(end);                // "॥ ३१ ॥" under the shloka: the lines keep the width
     });
     texts(); fit(); loadVoice(); meanFocus();
     $("pick").value = String(st.n);
@@ -209,18 +209,26 @@
   }
   /* keep every line inside the card: shrink the aksharas until the widest line fits */
   var BASEFS = 34.4, MINFS = 15;
-  function widthFit(stage, MAXFS, full){
-    stage.style.setProperty("--akfs", MAXFS + "px");
-    var avail = stage.clientWidth, need = 0;
+  function widthNeed(stage){
+    var need = 0;
     stage.querySelectorAll(".line").forEach(function(r){
       var cs = getComputedStyle(r), kids = Array.prototype.slice.call(r.children);
       if (cs.flexDirection === "column") kids.forEach(function(p){ need = Math.max(need, p.getBoundingClientRect().width); });
       else need = Math.max(need, kids.reduce(function(w, p){ return w + p.getBoundingClientRect().width; }, 0)
                                  + (parseFloat(cs.columnGap) || 0) * (kids.length - 1));
     });
+    return need;
+  }
+  function widthFit(stage, MAXFS, full){
+    stage.style.setProperty("--akfs", MAXFS + "px");
+    var avail = stage.clientWidth, fs = MAXFS;
     if (full) avail -= Math.min(60, avail * .05);
-    var fs = need > avail ? Math.max(MINFS, Math.floor(MAXFS * (avail - 4) / need * 10) / 10) : MAXFS;
-    stage.style.setProperty("--akfs", fs + "px");
+    for (var k = 0; k < 5; k++) {                           // frames and labels do not scale evenly: measure again
+      var need = widthNeed(stage);
+      if (need <= avail || fs <= MINFS) break;
+      fs = Math.max(MINFS, Math.floor(fs * Math.min(.98, (avail - 4) / need) * 10) / 10);
+      stage.style.setProperty("--akfs", fs + "px");
+    }
     return fs;
   }
   // a larger size that two padas side by side cannot reach: try one pada to a row and keep whichever is larger
@@ -233,28 +241,39 @@
     body.classList.remove("l-stack");
     return widthFit(stage, target, full);
   }
-  function fit(){
-    var stage = $("stage"), full = body.classList.contains("l-full"), size = +st.size || 1;
-    body.classList.remove("l-stack");
-    if (!full) {
-      var fs = widthFit(stage, BASEFS * size, false);
-      if (size > 1) stackIfLarger(stage, BASEFS * size, false, fs);
-      return;
-    }
-    // full screen: first the size that fills one screen, then the reader's text size applied to that
-    body.style.setProperty("--tbh", (document.getElementById("topbar").offsetHeight + 1) + "px");
-    var fsFit = widthFit(stage, Math.max(BASEFS, Math.min(96, window.innerHeight / 7.5)), true);
-    for (var k = 0; k < 8 && fsFit > MINFS; k++) {          // labels and gaps do not scale evenly: shrink until it fits
-      var over = document.documentElement.scrollHeight - window.innerHeight;
+  // the aksharas fill the card: as large as the room between the top bar and the dock allows (both its width and
+  // its height), then the reader's text size on top of that (larger than the room: the shloka scrolls)
+  function fill(stage, main){
+    var fs = widthFit(stage, Math.max(MINFS, Math.min(92, main.clientHeight / 4.2)), false);
+    for (var k = 0; k < 10 && fs > MINFS; k++) {             // labels and gaps do not scale evenly: shrink until it fits
+      var over = main.scrollHeight - main.clientHeight;
       if (over <= 0) break;
       var h = stage.getBoundingClientRect().height;
-      fsFit = Math.max(MINFS, Math.floor(fsFit * Math.min(.97, Math.max(.5, (h - over - 8) / h)) * 10) / 10);
-      stage.style.setProperty("--akfs", fsFit + "px");
+      fs = Math.max(MINFS, Math.floor(fs * Math.min(.97, Math.max(.5, (h - over - 8) / h)) * 10) / 10);
+      stage.style.setProperty("--akfs", fs + "px");
+    }
+    return fs;
+  }
+  function fit(){
+    var stage = $("stage"), main = $("app-main"), size = +st.size || 1;
+    body.classList.remove("l-stack");
+    if (!main || !main.clientHeight) { widthFit(stage, BASEFS * size, false); return; }
+    var line = stage.querySelector(".line"), rows = line && getComputedStyle(line).flexDirection !== "column";
+    var fsFit = fill(stage, main);
+    if (rows) {                                             // tall and narrow room: one pada to a row may be larger
+      var spill = widthNeed(stage) > stage.clientWidth;     // two padas do not fit side by side even at the smallest size
+      body.classList.add("l-stack");
+      var fs2 = fill(stage, main);
+      if (spill || fs2 > fsFit * 1.12) fsFit = fs2;
+      else { body.classList.remove("l-stack"); fsFit = fill(stage, main); }
     }
     if (size === 1) return;
     var target = Math.max(MINFS, Math.round(fsFit * size * 10) / 10);
     if (size < 1) { stage.style.setProperty("--akfs", target + "px"); return; }
-    stackIfLarger(stage, target, true, widthFit(stage, target, true));   // larger than one screen: the page scrolls
+    // larger: the same rows, using the width there is (the card scrolls if they grow taller than the room);
+    // one pada to a row only once two side by side fall well short of the size asked for (150% and up)
+    var fs = widthFit(stage, target, false);
+    if (!body.classList.contains("l-stack") && size >= 1.5 && target > fs * 1.1) { body.classList.add("l-stack"); widthFit(stage, target, false); }
   }
 
   var fitT;
@@ -670,10 +689,11 @@
     body.classList.toggle("l-mean", !!st.mean);
     if (st.mean) loadWords();
     setHear(!!st.hear);
-    if ($("stage").firstChild) meanFocus();
-    if ($("stage").firstChild) { texts(); fit(); }
     $("meaning").hidden = !st.mean;
     $("ask").hidden = !st.ask || PAGE.hasWords === false;
+    body.classList.toggle("l-ask", !$("ask").hidden);
+    if ($("stage").firstChild) meanFocus();
+    if ($("stage").firstChild) { texts(); fit(); }
     document.querySelectorAll("[data-sw]").forEach(function(b){ b.setAttribute("aria-pressed", st[b.dataset.sw] ? "true" : "false"); });
     document.querySelectorAll(".seg").forEach(function(seg){
       seg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(st[seg.dataset.opt]) === b.dataset.v ? "true" : "false"); });
@@ -708,6 +728,8 @@
   $("restart").addEventListener("click", function(){ var p = playing; reset(); if (p) { setPlaying(true); loop(); } });
   document.addEventListener("keydown", function(e){
     if (dback.classList.contains("open")) { if (e.key === "Escape") { e.preventDefault(); closeNama(); } return; }
+    if (e.key === "Escape" && !$("opts").hidden) { e.preventDefault(); showOpts(false); $("opts-btn").focus(); return; }
+    if (e.key === "Escape" && st.ask && !body.classList.contains("l-full")) { e.preventDefault(); st.ask = false; save(); applyView(); $("ask-tg").focus(); return; }
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target;
     if (t && (t.tagName === "SELECT" || t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
@@ -726,7 +748,7 @@
     if (n && n !== st.n) go(n, false);
   });
 
-  /* ---------- full screen: only the shloka, the picker and the buttons ---------- */
+  /* ---------- full screen: the same one screen, the browser's own chrome gone ---------- */
   var fsEl = document.documentElement;
   function inFs(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   function setFull(on){
@@ -735,14 +757,9 @@
     document.querySelectorAll("[data-full]").forEach(function(b){
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen");
-      b.title = on ? "Leave full screen (F or Esc)" : "Full screen: only the shloka (F)";
+      b.title = on ? "Leave full screen (F or Esc)" : "Full screen (F)";
     });
-    merge();
-    if (on) { window.scrollTo(0, 0); setTimeout(fit, 60); }
-    else {                                                // back to the shloka, not the top of the page
-      fit();
-      $("stage").closest(".stage-card").scrollIntoView({block: "center"});
-    }
+    setTimeout(fit, 60);
   }
   function toggleFull(){
     var on = !body.classList.contains("l-full");
@@ -767,6 +784,7 @@
       var i = SIZES.indexOf(+st.size);
       b.disabled = +b.dataset.size < 0 ? i <= 0 : i >= SIZES.length - 1;
     });
+    if ($("size-v")) $("size-v").textContent = Math.round(st.size * 100) + "%";
     if ($("stage").firstChild) { inkFit(); fit(); }
   }
   function stepSize(d){
@@ -795,21 +813,31 @@
     paintTheme();
   });
   if (dark.addEventListener) dark.addEventListener("change", paintTheme);
-  var tb = $("topbar");
-  // the page's title in the top bar once the heading has scrolled under it (in full screen the heading stays on the page)
-  var h1 = document.querySelector(".l-title");
-  $("tb-title").textContent = h1 ? h1.textContent + (PAGE.chapter && PAGE.chapters ? " · " + PAGE.chapter : "") : "";
-  // the page keeps room at the bottom for the toolbar fixed there
-  var dock = $("dock");
-  function dockRoom(){ body.style.setProperty("--dockh", dock.offsetHeight + "px"); }
-  if (window.ResizeObserver) new ResizeObserver(function(){ dockRoom(); if (body.classList.contains("l-full")) fit(); }).observe(dock);
-  dockRoom();
-  function merge(){
-    var past = !body.classList.contains("l-full") && h1 && h1.getBoundingClientRect().bottom <= tb.offsetHeight;
-    tb.classList.toggle("past-title", !!past);
+  var tl = document.querySelector(".tb-t");                 // no reader page for the text: the title is not a link
+  if (tl && !tl.getAttribute("href")) tl.removeAttribute("href");
+
+  /* ---------- Options: a panel above the dock ---------- */
+  function showOpts(on){
+    $("opts").hidden = !on; $("opts-btn").setAttribute("aria-expanded", on ? "true" : "false");
+    if (on) { var f = $("opts").querySelector(".sw:not([hidden]), button"); if (f) f.focus({preventScroll: true}); }
   }
-  window.addEventListener("scroll", function(){ tb.classList.toggle("scrolled", window.scrollY > 4); merge(); }, {passive: true});
-  window.addEventListener("resize", merge);
+  $("opts-btn").addEventListener("click", function(e){ e.stopPropagation(); showOpts($("opts").hidden); });
+  $("opts-x").addEventListener("click", function(){ showOpts(false); $("opts-btn").focus(); });
+  document.addEventListener("click", function(e){ if (!$("opts").hidden && !e.target.closest("#opts, #opts-btn")) showOpts(false); });
+
+  /* ---------- the room for the shloka changes (window, Ask, Meaning): size it again ---------- */
+  if (window.ResizeObserver) { var roT; new ResizeObserver(function(){ clearTimeout(roT); roT = setTimeout(fit, 30); }).observe($("app-main")); }
+
+  /* ---------- a phone: swipe the shloka left or right for the next or the previous one ---------- */
+  (function(){
+    var card = $("stage-card"), x0 = null, y0 = 0;
+    card.addEventListener("touchstart", function(e){ if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else x0 = null; }, {passive: true});
+    card.addEventListener("touchend", function(e){
+      if (x0 == null) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 1.6 * Math.abs(dy)) go(st.n + (dx < 0 ? 1 : -1), true);
+    }, {passive: true});
+  })();
 
   /* ---------- Ask: a nāma (typed or spoken, in any spelling), a shloka number, or an English word of a meaning.
      The answers are the page's own word meanings and Śaṅkara notes, nothing else; the English meaning can be
@@ -1010,12 +1038,12 @@
   }
   function showInShloka(e){
     if (st.n !== e.s.n) go(e.s.n, false);
-    $("stage").closest(".stage-card").scrollIntoView({block: "center", behavior: "smooth"});
+    $("stage-card").scrollIntoView({block: "nearest", behavior: "smooth"});
     flash(e.k);
   }
   async function hearIt(e){
     if (st.n !== e.s.n) go(e.s.n, false); else stop();
-    $("stage").closest(".stage-card").scrollIntoView({block: "center", behavior: "smooth"});
+    $("stage-card").scrollIntoView({block: "nearest", behavior: "smooth"});
     var p = cellsByPada.findIndex(function(list){ return list.some(function(c){ return c._a.w === e.k; }); });
     if (p < 0) return;
     flash(e.k);
@@ -1038,7 +1066,7 @@
     var e = out._e;
     if (b.dataset.a === "go" && b.dataset.href) { location.href = b.dataset.href; return; }
     if (e && b.dataset.a === "open") { location.href = e.s.href + "#v" + e.s.label; return; }
-    if (b.dataset.a === "go") { go(+b.dataset.n, false); $("stage").closest(".stage-card").scrollIntoView({block: "center", behavior: "smooth"}); }
+    if (b.dataset.a === "go") { go(+b.dataset.n, false); $("stage-card").scrollIntoView({block: "nearest", behavior: "smooth"}); }
     else if (e && b.dataset.a === "show") showInShloka(e);
     else if (e && b.dataset.a === "hear") hearIt(e);
     else if (e && b.dataset.a === "say") say(e.w.meaning);
@@ -1062,7 +1090,7 @@
   if (PAGE.hasWords === false) document.querySelectorAll('[data-sw="ask"]').forEach(function(b){ b.hidden = true; });
   document.addEventListener("click", function(ev){         // Ask switched on: straight to the question box
     var b = ev.target.closest('[data-sw="ask"]');
-    if (b && st.ask) setTimeout(function(){ $("ask").scrollIntoView({block: "nearest", behavior: "smooth"}); $("ask-q").focus({preventScroll: true}); }, 0);
+    if (b && st.ask) setTimeout(function(){ $("ask-q").focus({preventScroll: true}); }, 0);
   });
 
   if (AU) document.querySelectorAll('[data-sw="voice"]').forEach(function(b){ b.hidden = false; });
