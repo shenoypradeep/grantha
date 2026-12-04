@@ -169,8 +169,8 @@
     $("stage").lang = lang;
     $("lang-g").textContent = c.glyph; $("lang-c").textContent = CODE[st.script] || "";
     $("lang-btn").title = "Script: " + c.name + (c.own ? " — " + c.own : "");
-    Array.prototype.forEach.call($("pick").options, function(o){ o.textContent = deva(SH[+o.value - 1].label); });
-    Array.prototype.forEach.call($("chap").options, function(o){ o.textContent = deva(o.value); });
+    Array.prototype.forEach.call($("pick").options, function(o){ o.textContent = SH[+o.value - 1].label; });   // English numerals
+    Array.prototype.forEach.call($("chap").options, function(o){ o.textContent = o.value; });
     document.querySelectorAll("#lang-menu [data-v]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.v === st.script ? "true" : "false"); });
     if ($("stage").firstChild) { texts(); fit(); }
   }
@@ -711,10 +711,10 @@
   });
 
   var pick = $("pick");
-  SH.forEach(function(s){ var o = document.createElement("option"); o.value = s.n; o.textContent = deva(s.label); pick.appendChild(o); });
+  SH.forEach(function(s){ var o = document.createElement("option"); o.value = s.n; o.textContent = s.label; pick.appendChild(o); });
   if (PAGE.chapters && PAGE.chapters.length > 1) {         // a text with a page per chapter: the chapter picker
     var chap = $("chap");
-    PAGE.chapters.forEach(function(c){ var o = document.createElement("option"); o.value = c.key; o.textContent = deva(c.key); o.dataset.href = c.href; chap.appendChild(o); });
+    PAGE.chapters.forEach(function(c){ var o = document.createElement("option"); o.value = c.key; o.textContent = c.key; o.dataset.href = c.href; chap.appendChild(o); });
     chap.value = PAGE.chapter; $("ch-pick").hidden = false;
     chap.addEventListener("change", function(){ var o = chap.options[chap.selectedIndex]; stop(); location.href = o.dataset.href; });
   }
@@ -1097,4 +1097,26 @@
   applySize();
   if (PAGE.hasWords === false) document.querySelectorAll('[data-sw="nama"]').forEach(function(b){ b.hidden = true; });
   paintTheme(); applyView(); draw(); applyScript(); steps = plan(); phase(null); progress();
+
+  /* ---------- phones: keep Ask above the on-screen keyboard. The keyboard covers the page without shrinking it
+     (iOS, and Android unless the viewport resizes): the page then takes the height left above the keyboard, and
+     while a field is being typed in, Ask has all of it (the shloka and the dock come back when the keyboard goes). */
+  (function(){
+    var vv = window.visualViewport; if (!vv) return;
+    var tall = window.innerHeight;
+    function typing(){ var a = document.activeElement; return !!a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA"); }
+    function onVV(){
+      if (!typing()) tall = Math.max(window.innerHeight, vv.height);
+      var kb = typing() && tall - vv.height > 120;
+      body.classList.toggle("l-kb", kb);
+      if (kb) { body.style.height = Math.round(vv.height) + "px"; if (window.scrollY) window.scrollTo(0, 0); }
+      else body.style.height = "";
+      if (typeof fit === "function") { clearTimeout(onVV.t); onVV.t = setTimeout(fit, 60); }
+    }
+    vv.addEventListener("resize", onVV);
+    vv.addEventListener("scroll", onVV);
+    document.addEventListener("focusin", function(){ setTimeout(onVV, 30); setTimeout(onVV, 350); });
+    document.addEventListener("focusout", function(){ setTimeout(onVV, 30); setTimeout(onVV, 350); });
+    window.addEventListener("orientationchange", function(){ tall = 0; setTimeout(onVV, 400); });
+  })();
 })();
